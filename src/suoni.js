@@ -1,0 +1,21 @@
+// Tutti i suoni sono sintetizzati al momento: nessun file audio.
+let A, out, rumore; const ultimo = {};
+export function accendi() {
+  if (A) { A.resume(); return; } A = new AudioContext(); const c = A.createDynamicsCompressor(); out = A.createGain(); out.gain.value = .5; out.connect(c).connect(A.destination);
+  rumore = A.createBuffer(1, A.sampleRate, A.sampleRate); const d = rumore.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+}
+export function muto(m) { if (out) out.gain.value = m ? 0 : .5; }
+const env = (v, t, a = .003) => { const g = A.createGain(), n = A.currentTime; g.gain.setValueAtTime(0, n); g.gain.linearRampToValueAtTime(v, n + a); g.gain.exponentialRampToValueAtTime(.0008, n + t); g.connect(out); return g; };
+const fruscio = (v, t, f, tipo = 'lowpass', f2 = f) => { const s = A.createBufferSource(), b = A.createBiquadFilter(); s.buffer = rumore; s.loop = true; b.type = tipo; b.frequency.setValueAtTime(f, A.currentTime); b.frequency.exponentialRampToValueAtTime(f2, A.currentTime + t); s.connect(b).connect(env(v, t)); s.start(0, Math.random()); s.stop(A.currentTime + t); };
+const nota = (f, t, v, tipo = 'sine', f2 = f, dopo = 0) => setTimeout(() => { const o = A.createOscillator(); o.type = tipo; o.frequency.setValueAtTime(f, A.currentTime); o.frequency.exponentialRampToValueAtTime(f2, A.currentTime + t); o.connect(env(v, t)); o.start(); o.stop(A.currentTime + t); }, dopo * 1000);
+const campana = (f, v, d = 0) => [1, 2.01, 2.76, 5.4].forEach((k, i) => nota(f * k, 3.2 / (i + 1), v / (i + 1), 'sine', f * k, d));
+const S = {
+  sparo0: v => { fruscio(.5 * v, .12, 3200, 'lowpass', 400); nota(190, .08, .3 * v, 'triangle', 60); }, sparo1: v => { fruscio(.9 * v, .3, 2200, 'lowpass', 160); nota(120, .16, .5 * v, 'triangle', 38); }, sparo2: v => { fruscio(.32 * v, .07, 4200, 'lowpass', 700); },
+  schioppo: v => { fruscio(.4 * v, .25, 1500, 'lowpass', 200); }, botto: v => { fruscio(1.1 * v, .9, 900, 'lowpass', 50); nota(75, .6, .8 * v, 'sine', 26); }, fischio: () => nota(1500, 2.1, .06, 'sine', 380),
+  fendente: () => fruscio(.25, .14, 1400, 'bandpass', 4200), morte: v => nota(150 + Math.random() * 90, .35, .13 * v, 'sawtooth', 55), ferito: () => { nota(210, .16, .3, 'square', 90); }, barricata: () => { for (const d of [0, .09, .17]) setTimeout(() => fruscio(.5, .1, 600, 'lowpass', 180), d * 1000); }, crollo: () => fruscio(.9, .7, 700, 'lowpass', 90),
+  cassa: () => { nota(520, .12, .2, 'triangle'); nota(780, .2, .2, 'triangle', 780, .09); }, piatto: () => { nota(440, .1, .2, 'triangle'); nota(554, .1, .2, 'triangle', 554, .08); nota(660, .25, .2, 'triangle', 660, .16); }, bandiera: () => [392, 523, 659, 784].forEach((f, i) => nota(f, .35, .2, 'triangle', f, i * .11)),
+  evoca: () => { nota(90, 1.3, .35, 'sawtooth', 210); nota(330, 1.2, .1, 'sine', 495); }, giorno: () => { for (let i = 0; i < 4; i++) campana(i % 2 ? 294 : 349, .16, i * .75); }, perso: () => { nota(300, .9, .25, 'sawtooth', 110); }, boss: () => { nota(70, 2.2, .5, 'sawtooth', 45); campana(147, .3); }, urlo: () => { for (let i = 0; i < 6; i++) nota(420 + i * 40, .16, .2, 'sawtooth', 700, i * .16); },
+  furia: () => { [196, 294, 392, 587].forEach((f, i) => nota(f, .5, .24, 'sawtooth', f * 1.02, i * .06)); fruscio(.5, .6, 300, 'lowpass', 2400); }, partenza: () => { nota(880, .18, .16, 'square'); nota(660, .3, .16, 'square', 660, .2); }, salvo: () => nota(988, .14, .1, 'triangle', 1318), civPerso: () => nota(330, .5, .16, 'triangle', 165), sos: () => { for (const d of [0, .3, .6]) nota(740, .2, .18, 'square', 700, d); }, sosOk: () => [523, 659, 784].forEach((f, i) => nota(f, .3, .2, 'triangle', f, i * .1)), sosNo: () => nota(260, .6, .2, 'triangle', 130), pieno: () => campana(440, .15),
+  dote: () => { [523, 659, 784, 1046].forEach((f, i) => nota(f, .6, .16, 'sine', f, i * .05)); }, parata: () => campana(660, .2), viaggio: () => fruscio(.5, 1, 300, 'lowpass', 1200), no: () => nota(160, .12, .16, 'square', 130), lancio: () => fruscio(.15, .2, 700, 'bandpass', 1600), fine: () => { for (let i = 0; i < 6; i++) campana(196 * (i % 2 ? 1.33 : 1), .22, i * .6); },
+};
+export function suona(n, v = 1) { if (!A || !S[n] || v < .03) return; const t = A.currentTime; if (t - (ultimo[n] ?? -9) < (n === 'morte' ? .07 : n === 'schioppo' ? .05 : .03)) return; ultimo[n] = t; S[n](v); }
