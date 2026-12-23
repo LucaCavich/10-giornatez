@@ -9,7 +9,7 @@ export const LEZIONI = [
     inizia: s => { const p = s.punto(s.L.x - 12, s.L.z + 10); s.s.casse.push(s.cassa = { x: p.x, z: p.z, tipo: 'munizioni', q: 60 }); }, fatto: s => !s.s.casse.includes(s.cassa) },
   { id: 'libera', titolo: 'Libera un rione', testo: 'Batti le tre guardie, poi resta sotto la bandiera finché diventa azzurra.', tasto: 'Stai nel cerchio due secondi', tocco: 'Stai nel cerchio due secondi',
     inizia: s => { s.meta = s.s.rione('vittoria'); }, fatto: s => s.s.rione('vittoria').preso },
-  { id: 'civili', titolo: 'Salva i civili', testo: 'Piazza Vittoria ha la metro: adesso i civili possono scappare. Falli partire.', tasto: 'C', tocco: 'Tocca la scritta blu in alto',
+  { id: 'civili', titolo: 'Salva i civili', testo: 'Piazza Vittoria ha la metro: adesso i civili possono scappare. Falli partire.', tasto: 'C', tocco: 'Fai partire i civili', fai: 'partenza',
     inizia: s => { s.meta = s.s.uscite.find(u => u.rione === 'vittoria'); }, fatto: s => s.s.stat.salvi > 0 || s.s.civ.some(c => c.stato === 'marcia') },
   { id: 'memoria', titolo: 'La memoria', testo: 'La memoria risveglia i bresciani del 1849, che combattono per te. La danno alcuni rioni e i nemici battuti. Svegliane una banda.', tasto: '4, vicino a una tua bandiera', tocco: 'Tocca «Popolani», vicino a una tua bandiera',
     inizia: s => { s.s.ris.memoria = Math.max(s.s.ris.memoria, 60); s.meta = s.s.rione('vittoria'); }, fatto: s => s.s.contaBande() > 0 },

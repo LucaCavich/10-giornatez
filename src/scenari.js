@@ -3,7 +3,7 @@
 //   ritirata  parti con la città in mano e la perdi un pezzo alla volta: conta quanti ne porti fuori
 //   assedio   le macchine d'assedio tirano finché non le smonti
 // Fonti storiche e idee per i prossimi: documenti/scenari-e-sequel.md
-import { ALBA_PRIMA, DURATA, FLASH, GIORNATE, NEMICI } from './regole.js?mxzis07d';
+import { ALBA_PRIMA, DURATA, FLASH, GIORNATE, NEMICI } from './regole.js?mxzl6g0d';
 
 // Cambia nome (e se serve i numeri) ai nemici di base, lasciando intatti i loro ruoli
 const schiera = o => Object.fromEntries(Object.entries(NEMICI).map(([k, v]) => [k, { ...v, ...(typeof o[k] === 'string' ? { nome: o[k] } : o[k]) }]));
@@ -76,4 +76,16 @@ SCENARI.scuola = { ...base, nome: 'Addestramento', anno: '1849', veste: 'austria
   modo: 'scuola', durata: 1e9, alba: 1e9, unita: 'Lezione', civili: 24, nemici: schiera({}), eroe: { id: 'speri', nome: 'Tito Speri' }, bandiera: ['#151515', '#e8b923'], flash: FLASH,
   giornate: [{ data: 'Addestramento', titolo: 'Con calma', testo: 'Segui le istruzioni in alto.', tg: 'Corso accelerato per insorti. Attestato di partecipazione non previsto.', orda: 0, porte: ['soccorso'], mix: { fante: 1 }, bombe: 0 }],
   vinta: 'Adesso sai tutto quello che serve. La città vera però non aspetta: scegli un secolo e difendila.' };
-export const ORDINE = Object.keys(SCENARI).filter(k => k !== 'scuola');
+// Le gare in piazza della Vittoria (src/arena.js)
+const COLORI_ = ['Rosso', 'Blu', 'Verde', 'Giallo', 'Viola', 'Arancio'], gara = { ...base, civili: 0, anno: 'Arena', giornate: null, flash: { ...FLASH }, bandiera: ['#151515', '#e8b923'], eroe: { id: 'speri', nome: 'Tito Speri' } };
+SCENARI.fame = { ...gara, nome: 'Ultimo in piedi', veste: 'arena', nemico: 'concorrenti', modo: 'fame', durataTxt: 'circa un minuto e mezzo', breve: 'Dodici concorrenti, ripari da paintball, una nebbia che stringe.',
+  intro: 'Piazza della Vittoria chiusa con le reti e piena di ripari gonfiabili. Dodici bresciani armati di vernice, uno solo resta in piedi. Le armi buone stanno al centro, attorno al pirlo gigante. La nebbia padana fa il resto.',
+  nemici: Object.fromEntries(COLORI_.map((n, i) => ['c' + i, { nome: n, hp: 100, v: 7, danno: 10, barr: 0, r: .45, punti: 150, budget: 0 }])), giornate: [{ data: 'Piazza della Vittoria', titolo: 'Ultimo in piedi', testo: 'Le armi buone sono al centro', tg: 'Diretta dalla Vittoria: dodici concorrenti, un solo pirlo. Il Comune ricorda che la vernice viene via con acqua tiepida.', orda: 0, porte: ['pile'], mix: { c0: 1 }, bombe: 0 }],
+  vinta: 'Ultimo in piedi su dodici. Il pirlo gigante è tuo, ma va sgonfiato entro mezzanotte.', titoli: ['Hai vinto', 'Eliminato'] };
+SCENARI.ondate = { ...gara, nome: 'Ondate', veste: 'austriaci', nemico: 'austriaci', modo: 'ondate', durataTxt: '12 ondate, una vita sola', breve: 'Stesso campo, ma entrano gli zombie. Quante ondate reggi?',
+  intro: 'Le reti sono chiuse, e dentro ci sei solo tu. Gli austriaci passano sotto a ondate, sempre di più. Una vita sola, dodici ondate, casse nuove a ogni pausa.', nemici: schiera({}), giornate: [{ data: 'Piazza della Vittoria', titolo: 'Ondate', testo: 'Prendi le armi al centro', tg: 'Austriaci sotto le reti della Vittoria. Non hanno pagato il biglietto.', orda: 0, porte: ['pile'], mix: { fante: 1 }, bombe: 0 }],
+  vinta: 'Dodici ondate, e la piazza è ancora tua. Per il Guinness serve un notaio.', titoli: ['La piazza è tua', 'La piazza è loro'] };
+SCENARI.passeggiata = { ...gara, nemici: schiera({}), giornate: [{ data: '', titolo: '', testo: '', tg: '', orda: 0, porte: ['pile'], mix: { fante: 1 }, bombe: 0 }], vinta: '', nome: 'A passeggio nel tempo', veste: 'austriaci', nemico: 'passanti', modo: 'passeggio', durataTxt: 'quanto vuoi, senza nemici', breve: 'Cinque anni, tre piazze, nessuno zombie.', intro: 'Le stesse piazze nel 1849, nel 1910, nel 1932, nel 1955 e oggi. Cambi anno mentre cammini, ascolti la gente e ti metti dove stava chi scattò le foto d\'epoca.' };
+SCENARI.duello = { ...SCENARI.fame, duello: true, nome: 'Duello', anno: 'Duello', durataTxt: 'vince chi arriva a tre round', breve: 'Uno contro uno in piazza Vittoria, con la vernice.', giornate: [{ ...SCENARI.fame.giornate[0], titolo: 'Duello', testo: 'Vince chi arriva a tre round', tg: 'Duello in piazza della Vittoria. I padrini hanno già ordinato il pirlo.' }], vinta: 'La piazza è tua, e la giacca dell\'altro va in lavanderia.', titoli: ['Duello vinto', 'Duello perso'] };
+export const GARE = ['fame', 'ondate'];
+export const ORDINE = Object.keys(SCENARI).filter(k => k !== 'scuola' && k !== 'passeggiata' && k !== 'duello' && !GARE.includes(k));

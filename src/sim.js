@@ -1,15 +1,15 @@
 // Simulazione completa della partita. Non conosce la grafica: gira uguale nel browser e nei test.
-import { Campo } from './mondo.js?mxzis07d';
-import { CIVILI, FURIA, PRESIDIO, REGISTA, SOS, BANDE, ARMI, BARRICATE, DIFESE, PREMI, DIFFICOLTA, PERSONAGGI, PIATTI, TEMPO_SCELTA, MAX_NEMICI } from './regole.js?mxzis07d';
-import { SCENARI } from './scenari.js?mxzis07d';
-import { Scuola } from './scuola.js?mxzis07d';
+import { Campo } from './mondo.js?mxzl6g0d';
+import { CIVILI, FURIA, PRESIDIO, REGISTA, SOS, BANDE, ARMI, BARRICATE, DIFESE, PREMI, DIFFICOLTA, PERSONAGGI, PIATTI, TEMPO_SCELTA, MAX_NEMICI } from './regole.js?mxzl6g0d';
+import { SCENARI } from './scenari.js?mxzl6g0d';
+import { Scuola } from './scuola.js?mxzl6g0d';
 
 export const DT = 1 / 30;
 const H2 = 3; // lato (m) delle caselle usate per cercare i vicini
 
 export class Sim {
   constructor(mondo, { difficolta = 'insorto', personaggio = 'juan', nome = '', seme = 1, scenario = 'giornate' } = {}) {
-    this.w = mondo; mondo.barr.fill(0);
+    this.w = mondo; mondo.ripristina(); mondo.barr.fill(0);
     const sc = this.sc = SCENARI[scenario]; this.idS = scenario; this.diff = { ...DIFFICOLTA[difficolta], persi: Math.round(DIFFICOLTA[difficolta].persi * sc.persi) }; this.meta = sc.obiettivo?.[difficolta] || 0; this.idDiff = difficolta; this.s = seme >>> 0 || 1;
     this.t = 0; this.tg = 0; this.giorno = 0; this.fase = 'gioco'; this.eventi = []; this.uid = 1;
     this.ris = { materiali: 130, munizioni: 110, memoria: 26 };

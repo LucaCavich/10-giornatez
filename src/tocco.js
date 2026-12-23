@@ -1,7 +1,9 @@
 // Comandi per telefono e tablet. Pollice sinistro: movimento (a fondo corri). Mira e tiro sono automatici;
 // trascinando a destra si mira a mano. I pulsanti che non servono in quel momento non si vedono.
-import { ARMI } from './regole.js?mxzis07d';
+import { ARMI } from './regole.js?mxzl6g0d';
 const $ = id => document.getElementById(id), Q = new URLSearchParams(location.search);
+// A chi si mira: i nemici, oppure gli altri giocatori se è un duello
+const bersagli = sim => sim.duello ? sim.gio.filter(o => o !== sim.g && sim.inCampo(o)) : sim.nemici;
 export const TOCCO = Q.has('tocco') || matchMedia('(hover:none) and (pointer:coarse)').matches;
 const IPHONE = /iPhone|iPod/.test(navigator.userAgent), APP = matchMedia('(display-mode:fullscreen),(display-mode:standalone)').matches || navigator.standalone;
 export const consiglioIphone = TOCCO && IPHONE && !APP;
@@ -34,7 +36,7 @@ export class Tocco {
       if (this.barr?.id === e.pointerId) { this.barr = null; if (e.type === 'pointerup' && f.gioca()) f.sim().costruisci(); } this.disegna();
     };
     addEventListener('pointerup', su); addEventListener('pointercancel', su);
-    giu('tDote', () => f.sim().usaDote()); giu('tBomba', () => f.sim().bomba()); giu('tArma', () => { const g = f.sim().g; g.arma = (g.arma + 1) % ARMI.length; });
+    giu('tDote', () => f.sim().usaDote()); giu('tBomba', () => f.sim().bomba()); giu('tArma', () => { const g = f.sim().g; do g.arma = (g.arma + 1) % ARMI.length; while (g.armi && !g.armi.has(g.arma)); });
     giu('tBarr', e => { this.barr = { id: e.pointerId, x0: e.clientX, y0: e.clientY, x: 0, y: 0 }; });
     giu('tOrdina', () => f.elenco('ordini')); giu('tDifese', () => f.elenco('difese')); giu('tViaggia', () => f.elenco('viaggi')); $('tVista').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); f.cambia(); }); giu('meta', () => f.sim().partenza()); giu('mini', () => f.mappa()); giu('tPausa', () => f.pausa());
     giu('azione', e => { this.rinforza = true; this.ripId = e.pointerId; });
@@ -46,7 +48,7 @@ export class Tocco {
   // Il bersaglio più vicino che si può colpire davvero (a tiro e senza muri in mezzo)
   cerca(sim) {
     const g = sim.g, R = ARMI[g.arma].portata * .92; let n = 0;
-    for (const q of sim.nemici.map(q => [Math.hypot(q.x - g.x, q.z - g.z) - (q === this.bers ? 1.5 : 0), q]).filter(q => q[0] < R && q[1].hp > 0).sort((a, b) => a[0] - b[0])) { if (sim.w.vista(g.x, g.z, q[1].x, q[1].z)) return q[1]; if (++n > 7) break; }
+    for (const q of bersagli(sim).map(q => [Math.hypot(q.x - g.x, q.z - g.z) - (q === this.bers ? 1.5 : 0), q]).filter(q => q[0] < R && q[1].hp > 0).sort((a, b) => a[0] - b[0])) { if (sim.w.vista(g.x, g.z, q[1].x, q[1].z)) return q[1]; if (++n > 7) break; }
     return null;
   }
   comandi(sim) {
@@ -58,7 +60,7 @@ export class Tocco {
     else if (b) { v = [(b.x - g.x) / vic, (b.z - g.z) / vic]; L = vic; I.fuoco = true; }
     I.ax = g.x + v[0] * L; I.az = g.z + v[1] * L; I.sciabola = !this.barr && vic < 2.6;
     const V = this.f.vista(); if (V) { // in prima persona si spara a chi sta nel mirino, con un po' d'aiuto
-      if (m > 9) [I.mx, I.mz] = V.verso(-s.y / m, s.x / m); let q = null, best = .2; for (const n of sim.nemici) { const X = n.x - g.x, Z = n.z - g.z, L = Math.hypot(X, Z); if (n.hp <= 0 || L > ARMI[g.arma].portata * .92) continue; let e = Math.abs(Math.atan2(X, Z) - V.a) % 6.2832; if (e > Math.PI) e = 6.2832 - e; e -= Math.min(.25, .7 / L); if (e < best && sim.w.vista(g.x, g.z, n.x, n.z)) { best = e; q = n; } }
+      if (m > 9) [I.mx, I.mz] = V.verso(-s.y / m, s.x / m); let q = null, best = .2; for (const n of bersagli(sim)) { const X = n.x - g.x, Z = n.z - g.z, L = Math.hypot(X, Z); if (n.hp <= 0 || L > ARMI[g.arma].portata * .92) continue; let e = Math.abs(Math.atan2(X, Z) - V.a) % 6.2832; if (e > Math.PI) e = 6.2832 - e; e -= Math.min(.25, .7 / L); if (e < best && sim.w.vista(g.x, g.z, n.x, n.z)) { best = e; q = n; } }
       this.bers = q; I.fuoco = !!q; if (q) { I.ax = q.x; I.az = q.z; } else [I.ax, I.az] = V.punto(g); }
     I.azione = this.rinforza || (a?.tipo === 'ripara' && m <= 9 && md <= 12 && vic > 12); // da fermi, senza nemici addosso, si ripara da soli
   }

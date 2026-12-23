@@ -1,17 +1,17 @@
 // Personaggi, zombie, bandiere, barricate ed effetti.
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { hash } from './mondo.js?mxzis07d';
-import { costumi } from './modelli.js?mxzis07d';
-import { DIFESE, PERSONAGGI } from './regole.js?mxzis07d';
-import { RELIQUIA } from './reliquie.js?mxzis07d';
+import { hash } from './mondo.js?mxzl6g0d';
+import { costumi } from './modelli.js?mxzl6g0d';
+import { DIFESE, PERSONAGGI } from './regole.js?mxzl6g0d';
+import { RELIQUIA } from './reliquie.js?mxzl6g0d';
 
 // Un corpo è un elenco di pezzi [parte, colore, sx, sy, sz, x, y, z, forma, fino]. parte: 0 busto, 1-2 gambe, 3-4 braccia.
 // "fino" = si vede solo col dettaglio alto. Da qui il montaggio ricava ginocchia, gomiti e ciò che sta in mano (lo anima lo shader).
 export const corpo = (pezzi, rigido = false) => ({ pezzi, rigido });
 let LIV = 1; // 0 omini semplici, 1 dettagliati
 const FORME = {
-  sfera: d => new T.SphereGeometry(.5, d ? 12 : 7, d ? 9 : 5), cil: d => new T.CylinderGeometry(.5, .5, 1, d ? 12 : 7), anello: () => new T.TorusGeometry(.42, .06, 6, 20).rotateX(Math.PI / 2),
+  gonna: () => new T.CylinderGeometry(.3, .5, 1, 14, 1), sfera: d => new T.SphereGeometry(.5, d ? 12 : 7, d ? 9 : 5), cil: d => new T.CylinderGeometry(.5, .5, 1, d ? 12 : 7), anello: () => new T.TorusGeometry(.42, .06, 6, 20).rotateX(Math.PI / 2),
   arto: d => d ? new T.CapsuleGeometry(.5, 1, 3, 8).scale(1, .5, 1) : new T.BoxGeometry(.9, 1, .9), tor: d => { if (!d) return new T.BoxGeometry(1, 1, 1); const g = new T.CylinderGeometry(.5, .43, 1, 12, 3), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i), k = y > .4 ? .82 : y > .1 ? 1.06 : 1; p.setX(i, p.getX(i) * k); p.setZ(i, p.getZ(i) * k); } g.computeVertexNormals(); return g; },
 };
 export function monta({ pezzi, rigido }, liv = LIV) {
@@ -102,6 +102,8 @@ class Folla { // un solo disegno per centinaia di personaggi dello stesso tipo
 const O = new T.Object3D(), SCALA = { granatiere: 1.18, nugent: 1.5, haynau: 1.65, ufficiale: 1.05, speri: 1.2 };
 
 const sfumato = g => { const p = g.attributes.position, C = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { const k = (1 - p.getY(i) / 9) ** 1.6; C.set([k, .72 * k, .3 * k], i * 3); } g.setAttribute('color', new T.BufferAttribute(C, 3)); return g; };
+const gara = (g, m, p, c, x) => eroe({ giacca: g, maglia: m, gambe: '#2a2e38', pelle: p, capelli: c, ...x }), maschera = k => { k.pezzi.push([0, '#17191d', .3, .13, .12, 0, 1.7, .13, 'sfera'], [0, '#7fd0e8', .22, .06, .05, 0, 1.71, .175]); return k; };
+COST.vesti.arena = { scala: {}, m: Object.fromEntries([['#e5332a', '#f4f1e8', '#e0b08e', '#2a1a12'], ['#1c62b7', '#f4f1e8', '#c98f64', '#b9b4ac', { lunghi: 1 }], ['#1f9a55', '#f2e6a0', '#8a5a3c', '#17120e', { ricci: 1 }], ['#f2b21b', '#22262e', '#edc4a6', '#7a4a22'], ['#8a3fb0', '#f4f1e8', '#e0b08e', '#17140f', { lunghi: 1 }], ['#f06a1e', '#22262e', '#dba884', '#d9d6cc', { grosso: 1 }]].map((v, i) => ['c' + i, maschera(gara(...v))])) };
 const VESTI = { austriaci: { m: MODELLI, scala: SCALA }, ...COST.vesti };
 export class Attori {
   constructor(scena, mondo) {
@@ -129,7 +131,7 @@ export class Attori {
   // Cambia d'abito gli zombie: un guardaroba per scenario
   vesti(id) {
     if (this.abito === id) return; for (const k of this.tipi || []) { this.s.remove(this.f[k].m); this.f[k].m.dispose(); this.f[k].g.dispose(); delete this.f[k]; } this.abito = id; const V = VESTI[id]; this.scala = { ...V.scala, speri: 1.2, brigida: 1.2, avogadro: 1.2, gambara: 1.2 }; this.tipi = Object.keys(V.m);
-    for (const k of this.tipi) this.f[k] = new Folla(V.m[k], k === 'nugent' || k === 'haynau' ? 4 : k === 'mangano' ? 24 : 460, this.s, k === 'mangano' ? 0 : 1, 'nemico'), this.f[k].o.visible = !this.fp;
+    for (const k of this.tipi) this.f[k] = new Folla(V.m[k], k === 'nugent' || k === 'haynau' ? 4 : k === 'mangano' ? 24 : 460, this.s, k === 'mangano' ? 0 : id === 'arena' ? 2 : 1, 'nemico'), this.f[k].o.visible = !this.fp;
   }
   // Bandiera del nemico, a due fasce
   stendardo([a, b]) { const c = this.tx.au.image, k = c.getContext('2d'); k.fillStyle = a; k.fillRect(0, 0, 96, 32); k.fillStyle = b; k.fillRect(0, 32, 96, 32); this.tx.au.needsUpdate = true; }
@@ -143,12 +145,14 @@ export class Attori {
     this.eroi ??= new Map(); if (this.eroe) this.eroe.m.visible = false; const vivi = new Set(sim.gio.map(g => g.i)); for (const [i, e] of this.eroi) if (!vivi.has(i)) { this.s.remove(e.f.m, e.t); this.eroi.delete(i); }
     for (const g of sim.gio) { let e = this.eroi.get(g.i); if (e && (e.id !== g.idP || e.liv !== LIV)) { this.s.remove(e.f.m, e.t); e = null; } if (!e) { const v = PERSONAGGI[g.idP].veste, f = new Folla(eroe(v), 1, this.s, 2, 'eroe'), t = cartello(g.nome || PERSONAGGI[g.idP].nome); this.s.add(t); this.eroi.set(g.i, e = { f, t, id: g.idP, liv: LIV, s: v.grosso ? 1.08 : 1, fe: 0 }); } }
   }
+  // Nell'arena e nella passeggiata bandiere e fermate non servono
+  segnali(si) { for (const b of this.band) b.o.visible = si; for (const f of this.fer || []) f.s.parent.visible = si; }
   // In prima persona spariscono il proprio corpo e le sagome che si vedono attraverso i muri
   prima(si) { this.fp = si; for (const k in this.f) this.f[k].o.visible = !si; for (const m of this.sopra) m.depthTest = si; this.bar.material.depthTest = si; }
   pulisci() { for (const e of this.eroi?.values() || []) this.s.remove(e.f.m, e.t); this.eroi?.clear(); for (const o of this.dif.values()) this.s.remove(o); this.dif.clear(); for (const o of this.rel.values()) this.s.remove(o); this.rel.clear(); for (const b of this.barr.values()) this.s.remove(b.o); this.barr.clear(); for (const c of this.cas.values()) this.s.remove(c); this.cas.clear(); this.morti.length = 0; }
   spruzza(x, y, z, n, col, { v = 4, su = 3, s = .25, t = .6, g = 9, a = 1 } = {}) { const c = new T.Color(col); n = Math.ceil(n * this.eff); for (let k = 0; k < n; k++) { const i = this.pi = (this.pi + 1) % this.N, q = Math.random() * 6.28, r = Math.random() * v; this.pp.set([x, y, z], i * 3); this.pv.set([Math.cos(q) * r, Math.random() * su, Math.sin(q) * r, t * (.6 + Math.random() * .8), g], i * 5); const l = .7 + Math.random() * .5; this.pc.set([c.r * l, c.g * l, c.b * l, a], i * 4); this.ps[i] = s * (.6 + Math.random() * .8); } }
   traccia(x, y, z, X, Y, Z, col) { const i = this.li = (this.li + 1) % this.L, c = new T.Color(col); this.lp.set([x, y, z, X, Y, Z], i * 6); this.lc.set([c.r * .3, c.g * .3, c.b * .3, c.r, c.g, c.b], i * 6); this.lt[i] = .09; }
-  morte(e) { this.morti.push({ ...e, t: 0 }); if (this.morti.length > 140) this.morti.shift(); const y = this.w.quota(e.x, e.z); this.spruzza(e.x, y + 1.1, e.z, 9, '#5f7a2a', { v: 3.5, su: 3.5, s: .22 }); }
+  morte(e) { this.morti.push({ ...e, t: 0 }); if (this.morti.length > 140) this.morti.shift(); const y = this.w.quota(e.x, e.z); this.spruzza(e.x, y + 1.1, e.z, 9, this.abito === 'arena' ? TINTE[Math.random() * 6 | 0] : '#5f7a2a', { v: 3.5, su: 3.5, s: .22 }); }
   barricata(b) {
     this.via(b.id); const p = [], R = k => hash(b.id * 97 + k), agg = (col, sx, sy, sz, s, y, d, a = 0, rx = 0) => { const g = new T.BoxGeometry(sx, sy, sz).toNonIndexed(); g.rotateX(rx); g.rotateY(a); g.translate(s, y, d); const c = new T.Color(col), n = g.attributes.position.count, C = new Float32Array(n * 3); for (let i = 0; i < n; i++) C.set([c.r, c.g, c.b], i * 3); g.setAttribute('color', new T.BufferAttribute(C, 3)); p.push(g); }, L = b.len + .8; let k = 0;
     if (b.liv === 3) for (let y = 0; y < 5; y++) for (let s = -L / 2 + (y % 2) * .35; s < L / 2; s += .72) for (const d of y < 3 ? [-.35, .35] : [0]) agg(R(++k) > .5 ? '#a8966c' : '#96845c', .7, .3, .46, s, .16 + y * .29, d, (R(k + 9) - .5) * .2);
@@ -197,7 +201,7 @@ export class Attori {
     sim.rioni.forEach((r, i) => { const b = this.band[i], m = r.preso ? this.tx.bs : this.tx.au; if (b.d.material.map !== m) { b.d.material.map = m; b.d.material.needsUpdate = true; } b.d.position.y = r.preso ? 6 : 2 + 4 * (1 - r.alzata / 2); b.an.material.color.set(r.preso ? '#7fc4ff' : sim.inFronte(r) ? '#ff5a2a' : '#8a8a8a'); if (r.preso && r.hp < r.max) BAR(r.x, b.o.position.y + 7.8, r.z, 3, r.hp / r.max, '#7fc4ff'); if (Math.abs(r.x - g.x) < 60) { const p = b.g.attributes.position; for (let k = 0; k < p.count; k++) p.setZ(k, Math.sin(t * 5 - p.getX(k) * 2.2 + i) * .13 * p.getX(k)); p.needsUpdate = true; } });
     // casse e piatti
     const vive = new Set(sim.casse); for (const [c, o] of this.cas) if (!vive.has(c)) { this.s.remove(o); this.cas.delete(c); }
-    for (const c of sim.casse) { let o = this.cas.get(c); if (!o) { const col = { materiali: '#a8743a', munizioni: '#4a5a3a', memoria: '#e9e0c4', piatto: '#ffffff', carro: '#6b4a2c' }[c.tipo]; o = new T.Group(); const M = (geo, k, y) => { const m = new T.Mesh(geo, new T.MeshLambertMaterial({ color: k, emissive: k, emissiveIntensity: .35 })); m.position.y = y; m.castShadow = true; o.add(m); }; if (c.tipo === 'fieno') { M(new T.CylinderGeometry(.6, .6, 1.1, 14).rotateZ(Math.PI / 2), '#e0b83a', 0); M(new T.CylinderGeometry(.62, .62, .1, 14).rotateZ(Math.PI / 2), '#8a5a20', 0); } else if (c.tipo === 'piatto') { M(new T.CylinderGeometry(.8, .5, .14, 20), '#f7f5ee', 0); M(new T.SphereGeometry(.5, 12, 6, 0, 6.3, 0, 1.5), ['#e9c96a', '#8a4a22', '#ff7a2a', '#7a4a2a', '#f0c040', '#d9a860'][c.piatto], .05); } else { if (c.tipo === 'carro') o.scale.setScalar(1.9); M(new T.BoxGeometry(1.1, .8, .8), col, 0); M(new T.BoxGeometry(1.16, .1, .86), '#e8c14a', .2); } o.position.set(c.x, 0, c.z); this.s.add(o); this.cas.set(c, o); } o.position.y = q(c.x, c.z) + .8 + Math.sin(t * 3 + c.x) * .15; o.rotation.y = t * 1.4; }
+    for (const c of sim.casse) { let o = this.cas.get(c); if (!o) { const col = { materiali: '#a8743a', munizioni: '#4a5a3a', memoria: '#e9e0c4', piatto: '#ffffff', carro: '#6b4a2c', doppietta: '#a5281f', mitraglietta: '#1c62b7' }[c.tipo]; o = new T.Group(); const M = (geo, k, y) => { const m = new T.Mesh(geo, new T.MeshLambertMaterial({ color: k, emissive: k, emissiveIntensity: .35 })); m.position.y = y; m.castShadow = true; o.add(m); }; if (c.tipo === 'fieno') { M(new T.CylinderGeometry(.6, .6, 1.1, 14).rotateZ(Math.PI / 2), '#e0b83a', 0); M(new T.CylinderGeometry(.62, .62, .1, 14).rotateZ(Math.PI / 2), '#8a5a20', 0); } else if (c.tipo === 'piatto') { M(new T.CylinderGeometry(.8, .5, .14, 20), '#f7f5ee', 0); M(new T.SphereGeometry(.5, 12, 6, 0, 6.3, 0, 1.5), ['#e9c96a', '#8a4a22', '#ff7a2a', '#7a4a2a', '#f0c040', '#d9a860'][c.piatto], .05); } else { if (c.tipo === 'carro') o.scale.setScalar(1.9); M(new T.BoxGeometry(1.1, .8, .8), col, 0); M(new T.BoxGeometry(1.16, .1, .86), '#e8c14a', .2); } o.position.set(c.x, 0, c.z); this.s.add(o); this.cas.set(c, o); } o.position.y = q(c.x, c.z) + .8 + Math.sin(t * 3 + c.x) * .15; o.rotation.y = t * 1.4; }
     this.cerchi.forEach(([a, b], i) => { const m = sim.bombe[i]; a.visible = b.visible = !!m; if (m) { const y = q(m.x, m.z) + .12, k = 1 - m.t / 2.4; a.position.set(m.x, y, m.z); b.position.copy(a.position); a.scale.setScalar(m.r); b.scale.setScalar(m.r * k); } });
     let ip = 0; for (const m of sim.bombe) if (ip < 10) { const o = this.palle[ip++]; o.visible = true; o.scale.setScalar(1.3); o.position.set(m.x + m.t * 4, q(m.x, m.z) + m.t * 26, m.z - m.t * 12); }
     for (const b of sim.granate) if (ip < 20) { const o = this.palle[ip++], k = b.t / b.T; o.visible = true; o.scale.setScalar(.6); const X = b.x0 + (b.x - b.x0) * k, Z = b.z0 + (b.z - b.z0) * k; o.position.set(X, q(X, Z) + 1.3 + Math.sin(k * 3.14) * 3.4 - k, Z); } while (ip < 20) this.palle[ip++].visible = false;
@@ -227,3 +231,6 @@ const ORO = '#e8c14a', RAME = '#a8743a', SEGNI = {
   casoncello: [[0, '#f0d27a', .8, .28, .5, 0, 0, 0, 'sfera'], [0, '#e2bd5a', .9, .06, .3, 0, -.02, .1], [0, '#5a7a3a', .12, .04, .2, .1, .15, 0]], formaggio: [[0, '#c9862a', .9, .35, .9, 0, 0, 0, 'cil'], [0, '#f2cf5a', .8, .37, .4, .1, 0, .2], [0, '#7a4a1a', .92, .08, .92, 0, .16, 0, 'cil']], carta: [[0, '#f7f2e2', .5, .8, .02, 0, 0, 0], ...[.25, .12, 0, -.12].map(y => [0, '#3a342c', .36, .03, .03, 0, y, 0]), [0, '#c1272d', .2, .14, .03, .08, -.28, 0]],
 };
 function reliquia(id) { const g = new T.Group(), o = new T.Mesh(monta(corpo(SEGNI[RELIQUIA[id].segno] || [[0, RAME, .4, .4, .4, 0, 0, 0]], true), 1), new T.MeshLambertMaterial({ vertexColors: true, emissive: '#fff', emissiveIntensity: .12 })), l = new T.Mesh(new T.SphereGeometry(.95, 16, 12), new T.MeshBasicMaterial({ color: '#ffe08a', transparent: true, opacity: .4, blending: T.AdditiveBlending, depthWrite: false, side: T.BackSide })); o.rotation.z = .25; o.castShadow = true; g.add(o, l); return g; }
+
+export const TINTE = ['#e5332a', '#1c62b7', '#1f9a55', '#f2b21b', '#8a3fb0', '#f06a1e'];
+export { base, chioma, eroe, Folla, CIVILI };

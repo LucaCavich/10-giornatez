@@ -1,11 +1,12 @@
 // Giocare insieme. Un giocatore ospita: nel suo browser gira la partita vera. Gli altri mandano posizione e comandi e ricevono lo stato.
 // Ciò che arriva dalla rete è sempre dato da controllare: nomi ripuliti, numeri forzati, testi presi dalle tabelle locali.
-import { INCONTRI, PONTI } from './config.js?mxzis07d';
-import { Sim, DT } from './sim.js?mxzis07d';
-import { BANDE, DIFFICOLTA, PERSONAGGI, PREMI } from './regole.js?mxzis07d';
-import { SCENARI } from './scenari.js?mxzis07d';
-import { pulisci } from './classifica.js?mxzis07d';
-const VERS = 'bs49e', MASSIMO = 6, LOCALE = ['127.0.0.1', 'localhost'].includes(location.hostname), DOVE = LOCALE && new URLSearchParams(location.search).get('incontri') === 'prova' ? 'ws://127.0.0.1:5861/peerjs' : INCONTRI;
+import { INCONTRI, PONTI } from './config.js?mxzl6g0d';
+import { Sim, DT } from './sim.js?mxzl6g0d';
+import { BANDE, DIFFICOLTA, PERSONAGGI, PREMI } from './regole.js?mxzl6g0d';
+import { SCENARI } from './scenari.js?mxzl6g0d';
+import { Arena, Duello } from './arena.js?mxzl6g0d';
+import { pulisci } from './classifica.js?mxzl6g0d';
+const VERS = 'bs60a', MASSIMO = 6, LOCALE = ['127.0.0.1', 'localhost'].includes(location.hostname), DOVE = LOCALE && new URLSearchParams(location.search).get('incontri') === 'prova' ? 'ws://127.0.0.1:5861/peerjs' : INCONTRI;
 const LETTERE = 'ABCDEFGHJKLMNPQRSTUVWXYZ', caso = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => LETTERE[b % 24]).join(''), N = v => Number.isFinite(+v) ? +v : 0, R1 = v => Math.round(v * 10) / 10, R2 = v => Math.round(v * 100) / 100;
 const VIETATI = /(cazz|merd|stronz|puttan|troi[ae]|vaffa|porco ?d|dio ?(can|porc|bo)|nazi|hitler|negr|froci|ricchion)/i;
 export const bravo = n => { const p = pulisci(n); return p.length < 2 || VIETATI.test(p.replace(/[ ._'-]/g, '')) ? 'Bresciano' : p; };
@@ -78,16 +79,16 @@ export class Rete {
 
   // ---------- chi ospita ----------
   via() { // si comincia: vale anche per "Ancora"
-    const { scenario, livello } = this.f.cfg(); this.seme = (Date.now() & 0xffffff) || 1; const s = this.sim = new Sim(this.f.mondo, { difficolta: livello, personaggio: this.io.idP, nome: this.io.nome, scenario, seme: this.seme }); s.eventi.length = 0; for (const l of this.fili) if (l.posto) this.siede(l); s.iniziaGiorno(); for (const l of this.fili) if (l.posto) this.invita(l); this.k = 0; this.f.via(s);
+    const { scenario, livello } = this.f.cfg(); this.seme = (Date.now() & 0xffffff) || 1; const s = this.sim = new (scenario === 'duello' ? Duello : Sim)(this.f.mondo, { difficolta: livello, personaggio: this.io.idP, nome: this.io.nome, scenario, seme: this.seme }); s.eventi.length = 0; for (const l of this.fili) if (l.posto) this.siede(l); if (s.duello) s.turno(); else s.iniziaGiorno(); for (const l of this.fili) if (l.posto) this.invita(l); this.k = 0; this.f.via(s);
     if (!this.battito) { this.battito = new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),33)'], { type: 'text/javascript' }))); this.battito.onmessage = () => document.hidden && this.f.batti(); } // se chi ospita cambia scheda, la partita degli altri non si ferma
   }
   siede(l) { l.g = this.sim.entra(l.posto.idP, l.posto.nome); }
   invita(l) { const c = this.f.cfg(); l.manda({ k: 'via', ...c, seme: this.seme, io: l.g.i, gio: this.sim.gio.map(g => [g.i, g.idP, g.nome]) }); l.manda(this.istantanea(true)); }
   passo(s) { // dopo ogni passo della simulazione
     if (!this.ospite) return; for (const l of this.fili) if (l.g && performance.now() - l.ora > 1200) { Object.assign(l.g.inp, { fuoco: false, sciabola: false, azione: false, smonta: false }); l.g.vx = l.g.vz = 0; } const ev = s.eventi.filter(e => !['alleatoMorto', 'mira0'].includes(e.t)); this.k = (this.k || 0) + 1;
-    if (ev.length) for (const l of this.fili) if (l.g) { const m = ev.filter(e => (e.t !== 'no' && e.t !== 'ordine') || e.p === l.g.i).map(e => e.t === 'scelta' ? { ...e, sc: s.scelte.map(p => p.id) } : e.t === 'fine' ? { ...e, perche: s.perche } : e.t === 'barricata' ? { ...e, b: { ...e.b } } : e); if (m.length) l.manda({ k: 'e', e: m }); }
+    if (ev.length) for (const l of this.fili) if (l.g) { const m = ev.filter(e => (e.t !== 'no' && e.t !== 'ordine') || e.p === l.g.i).map(e => e.t === 'scelta' ? { ...e, sc: s.scelte.map(p => p.id) } : e.t === 'fine' ? { ...e, perche: s.perche, ok: s.duello ? s.vince === l.g.i : e.ok } : e.t === 'barricata' ? { ...e, b: { ...e.b } } : e); if (m.length) l.manda({ k: 'e', e: m }); }
     if (this.k % 2 === 0) { const t = JSON.stringify({ k: 'p', g: s.gio.map(g => this.scheda(s, g)) }); for (const l of this.fili) if (l.g) l.veloce(t); } else { const b = this.scatta(s); for (const l of this.fili) if (l.g) l.veloce(b); }
-    if (this.k % 6 === 0 || ev.some(e => ['scelta', 'giorno', 'fine', 'scelto', 'cassa', 'piatto', 'evoca', 'difesa'].includes(e.t))) this.tutti(this.istantanea(false));
+    if (this.k % 6 === 0 || ev.some(e => ['scelta', 'giorno', 'fine', 'scelto', 'cassa', 'piatto', 'evoca', 'difesa', 'giro', 'vinceGiro', 'caduto'].includes(e.t))) this.tutti(this.istantanea(false));
   }
   scheda(s, g) { const V = g.viaggio, a = g.azione; return [g.i, R2(g.x), R2(g.z), R2(g.a), R1(g.vx), R1(g.vz), R1(g.hp), g.max, R1(g.morto), R1(g.dote), g.tp, g.arma, V ? [V.tipo, V.nome, R1(V.x0), R1(V.z0), R1(V.x1), R1(V.z1), R2(V.t), R2(V.T), R2(V.attesa)] : 0, [g.cdS, g.cdB, g.cdV, g.cdD, g.cdP, g.brio, g.forza, g.furia, g.serie, g.vite, g.fuori ? 1 : 0, s.t - g.colpito < .15 ? 1 : 0, g.uccisi].map(R1), a ? [a.tipo, a.r?.id || 0, a.b?.liv || 0, a.costo || 0, R2(a.k || 0)] : 0]; }
   scatta(s) { // posizioni di nemici, alleati e civili: 14 byte ciascuno
@@ -95,7 +96,7 @@ export class Rete {
     for (const e of s.nemici) M(T.indexOf(e.tipo), e.id ??= s.uid++, e, (s.t - e.colpito < .12 ? 1 : 0) | (e.base ? 2 : 0), e.max > 1000 ? 1 : 0); for (const e of s.alleati) M(100, e.id ??= s.uid++, e, (e.sotto ? 1 : 0) | (e.sorge > 0 ? 2 : 0), e.b.id & 65535); for (const e of s.civ) M(101, e.id, e, STATI.indexOf(e.stato) | (e.paura ? 4 : 0) | (s.t - e.colpito < .12 ? 8 : 0), Math.floor(e.k * 1000)); return b;
   }
   istantanea(tutto) {
-    const s = this.sim, A = s.asino; return { k: 'st', t: R2(s.t), tg: R2(s.tg), gn: s.giorno, fase: s.fase, ts: R1(s.tScelta || 0), ris: Object.values(s.ris).map(R1), mod: s.mod, stat: Object.fromEntries(Object.entries(s.stat).map(([k, v]) => [k, R1(v)])), gio: s.gio.map(g => [g.i, g.idP, g.nome, g.reliquie, g.p === PERSONAGGI[g.idP] ? 0 : 1]),
+    const s = this.sim, A = s.asino, a = s.anello; return { k: 'st', du: s.duello ? { a: [a.x, a.z, a.r, a.x1, a.z1, a.r1, a.t].map(R2), st: a.stringe ? 1 : 0, via: R2(s.via), pg: R2(s.pausaG), n: s.giro, g: s.gio.map(g => [g.i, g.vinti, [...g.armi], R1(g.ris.munizioni), g.nebbia ? 1 : 0]), re: s.registro.map(q => [R1(s.t - q.t), q.chi, q.da, q.k]) } : 0, t: R2(s.t), tg: R2(s.tg), gn: s.giorno, fase: s.fase, ts: R1(s.tScelta || 0), ris: Object.values(s.ris).map(R1), mod: s.mod, stat: Object.fromEntries(Object.entries(s.stat).map(([k, v]) => [k, R1(v)])), gio: s.gio.map(g => [g.i, g.idP, g.nome, g.reliquie, g.p === PERSONAGGI[g.idP] ? 0 : 1]),
       ri: s.rioni.map(r => [r.preso ? 1 : 0, R1(r.hp), R2(r.alzata), R1(s.t - r.colpito), r.ostili | 0]), us: s.uscite.map(u => [u.salvi, u.posti, u.oggi ? 1 : 0]), ba: s.barricate.map(b => tutto ? { ...b } : [b.id, b.liv, R1(b.hp), b.max, R1(s.t - b.colpita)]), tutto: tutto ? 1 : 0, bo: s.bombe.map(b => [R1(b.x), R1(b.z), R2(b.t), b.r]), gr: s.granate.map(b => [b.x0, b.z0, b.x, b.z, b.t, b.T].map(R2)),
       ca: s.casse.map(c => [c.uid ??= s.uid++, R1(c.x), R1(c.z), c.tipo, c.piatto ?? -1]), di: s.difese.map(d => [d.id, d.k, R2(d.x), R2(d.z), R2(d.a), d.r, R1(d.hp), d.max, R2(d.att), R1(s.t - d.colpito)]), bn: s.bande.map(b => [b.id, b.tipo.id, b.tipo.n, b.capo?.i ?? -1, b.segui ? 1 : 0, b.auto || 0, R1(b.x), R1(b.z), b.dove?.id || 0, b.guardia ? 1 : 0]),
       so: s.sos ? [R1(s.sos.x), R1(s.sos.z), R1(s.sos.t), s.sos.gente ? 1 : 0] : 0, as: A ? [R2(A.x), R2(A.z), R2(A.a), R1(A.v), R1(A.hp), A.stato, R1(A.t), A.casa ? [A.casa.x, A.casa.z] : 0] : 0, po: [...new Set(s.code.map(c => c.porta))], rl: s.reliquie.map(r => r.id), co: s.gio.map(g => { const c = s.con(g, () => s.colonna()); return c ? [g.i, c.r.id, c.u?.rione || 0, c.gr.length, c.inAttesa] : [g.i, 0]; }) };
@@ -108,8 +109,10 @@ export class SimLontana extends Sim {
   constructor(rete, j) {
     const io = j.gio.find(g => g[0] === j.io); super(rete.f.mondo, { difficolta: j.livello, scenario: j.scenario, seme: j.seme >>> 0, personaggio: Object.hasOwn(PERSONAGGI, io?.[1]) ? io[1] : 'juan', nome: bravo(io?.[2]) });
     this.rete = rete; this.g.i = j.io; this.eventi.length = 0; for (const k of ['nemici', 'alleati', 'civ', 'bande', 'barricate', 'casse', 'code', 'difese', 'bombe', 'granate']) this[k] = []; this.gente = new Map(); this.tipi = Object.keys(this.sc.nemici); this.col = new Map(); this.eventi.push({ t: 'giorno', n: 0 });
+    if (this.sc.duello) { this.arena = 'fame'; this.duello = true; Arena.prototype.campo.call(this); this.anello = { x: 0, z: 0, r: 60, x1: 0, z1: 0, r1: 40, t: 9 }; this.registro = []; this.via = 3.2; this.pausaG = 0; this.giro = 1; this.g.armi = new Set([0]); this.g.vinti = 0; this.progetto = this.rioneVicino = this.fermata = () => null; this.mete = () => []; }
     for (const n of COMANDI) this[n] = (...a) => rete.comando(n, ...a.map(q => q && typeof q === 'object' ? q.id : q).filter(q => q !== undefined));
   }
+  get ostili() { return this.nemici; } get vivi() { return this.gio.filter(g => this.inCampo(g)).length; }
   colonna() { const c = this.col.get(this.g.i); return c && c[1] && this.rione(c[1]) ? { r: this.rione(c[1]), u: this.uscite.find(u => u.rione === c[2]), gr: { length: c[3] | 0 }, inAttesa: c[4] | 0 } : null; }
   passo() {
     const l0 = this.rete.fili[0]; if (l0?.ora && performance.now() - l0.ora > 8000) { setTimeout(() => l0.cade()); return; } // chi ospita è sparito senza salutare
@@ -117,7 +120,8 @@ export class SimLontana extends Sim {
     for (const e of this.gente.values()) { const d = Math.hypot(e.tx - e.x, e.tz - e.z), k = d > 8 ? 1 : .34; e.x += (e.tx - e.x) * k; e.z += (e.tz - e.z) * k; let q = (e.ta - e.a) % 6.2832; if (q > 3.1416) q -= 6.2832; if (q < -3.1416) q += 6.2832; e.a += q * .4; e.att = Math.max(0, e.att - dt * 3); }
     for (const p of this.gio) if (p.tx !== undefined && (p !== g || !this.inCampo(g))) { const k = Math.hypot(p.tx - p.x, p.tz - p.z) > 9 ? 1 : .34; p.x += (p.tx - p.x) * k; p.z += (p.tz - p.z) * k; if (p !== g) p.a = p.ta; }
     for (const b of this.bombe) b.t = Math.max(0, b.t - dt); for (const b of this.granate) b.t = Math.min(b.T, b.t + dt); const A = this.asino; if (A?.tx !== undefined) { A.x += (A.tx - A.x) * .3; A.z += (A.tz - A.z) * .3; }
-    if (this.inCampo(g) && this.fase === 'gioco') this.moto(dt); g.cdS = Math.max(0, g.cdS - dt);
+    const fermo = this.duello && (this.via > 0 || this.pausaG > 0); if (this.duello) { this.via = Math.max(0, this.via - dt); this.pausaG = Math.max(0, this.pausaG - dt); if (!g.armi.has(g.arma)) g.arma = 0; }
+    if (fermo) { g.vx = g.vz = 0; g.a = Math.atan2(I.ax - g.x, I.az - g.z); } else if (this.inCampo(g) && this.fase === 'gioco') this.moto(dt); g.cdS = Math.max(0, g.cdS - dt);
     this.rete.fili[0]?.veloce(JSON.stringify({ k: 'p', x: R2(g.x), z: R2(g.z), a: R2(g.a), vx: R1(g.vx), vz: R1(g.vz), f: R1(g.fiato), tp: g.tp, w: g.arma, ax: R2(I.ax), az: R2(I.az), b: (I.fuoco ? 1 : 0) | (I.sciabola ? 2 : 0) | (I.azione ? 4 : 0) | (I.smonta ? 8 : 0) }));
   }
   accadono(l) { for (const e of l.slice(0, 400)) { if (!e || typeof e.t !== 'string') continue; if (e.t === 'barricata') { this.mura(e.b); e.b = this.barricate.at(-1); } if (e.t === 'crollo' || e.t === 'smonta') this.smura(e.id); if (e.t === 'scelta') { this.fase = 'scelta'; this.tScelta = 12; this.scelte = (e.sc || []).map(id => PREMI.find(p => p.id === id)).filter(Boolean); } if (e.t === 'fine') { this.perche = String(e.perche || '').slice(0, 160); this.fase = e.ok ? 'vittoria' : 'sconfitta'; } if (e.t === 'giorno') { this.giorno = Math.max(0, Math.min(this.sc.giornate.length - 1, e.n | 0)); e.n = this.giorno; this.fase = 'gioco'; } this.eventi.push(e); } }
@@ -138,15 +142,21 @@ export class SimLontana extends Sim {
     }
     for (const k of this.gente.keys()) if (!visti.has(k)) this.gente.delete(k); this.nemici = ne; this.alleati = al; this.civ = ci;
   }
+  gara(d) {
+    const A = this.anello; ['x', 'z', 'r', 'x1', 'z1', 'r1', 't'].forEach((k, i) => { A[k] = N(d.a?.[i]); }); A.stringe = !!d.st; this.via = N(d.via); this.pausaG = N(d.pg); this.giro = d.n | 0;
+    for (const q of Array.isArray(d.g) ? d.g.slice(0, MASSIMO) : []) { const g = this.gio.find(g => g.i === q[0]); if (!g) continue; const v = g.armi || new Set([0]); g.vinti = q[1] | 0; g.armi = new Set((Array.isArray(q[2]) ? q[2] : []).filter(i => i === 0 || i === 1 || i === 2)); g.nebbia = !!q[4]; if (g === this.g) { this.ris.munizioni = N(q[3]); for (const i of g.armi) if (!v.has(i)) g.arma = i; } }
+    this.registro = (Array.isArray(d.re) ? d.re.slice(0, 5) : []).map(q => ({ t: this.t - N(q[0]), chi: bravo(q[1]), da: bravo(q[2]), k: q[3] | 0 }));
+  }
   stato(j) {
     this.t += Math.abs(j.t - this.t) > .5 ? j.t - this.t : (j.t - this.t) * .1; this.tg = N(j.tg); this.giorno = Math.max(0, Math.min(this.sc.giornate.length - 1, j.gn | 0)); if (['gioco', 'scelta'].includes(j.fase) && !['sconfitta', 'vittoria'].includes(this.fase)) this.fase = j.fase; this.tScelta = N(j.ts); ['materiali', 'munizioni', 'memoria'].forEach((k, i) => { this.ris[k] = N(j.ris[i]); }); for (const k in this.mod) this.mod[k] = N(j.mod[k]); for (const k in this.stat) this.stat[k] = N(j.stat[k]);
     const ids = new Set(); for (const [i, idP, nome, rel] of j.gio.slice(0, MASSIMO)) { ids.add(i); let g = this.gio.find(g => g.i === i); if (!g) { if (!Object.hasOwn(PERSONAGGI, idP)) continue; g = this.entra(idP, bravo(nome)); g.i = i; } g.reliquie = (Array.isArray(rel) ? rel : []).filter(r => this.w.reliquie.some(q => q.id === r)); } this.gio = this.gio.filter(g => ids.has(g.i) || g === this.g);
     this.rioni.forEach((r, i) => { const q = j.ri[i] || []; r.preso = !!q[0]; r.hp = N(q[1]); r.alzata = N(q[2]); r.colpito = this.t - N(q[3]); r.ostili = q[4] | 0; }); this.uscite.forEach((u, i) => { const q = j.us[i] || []; u.salvi = N(q[0]); u.posti = N(q[1]); u.oggi = !!q[2]; });
     if (j.tutto) for (const b of j.ba) { this.mura(b); this.eventi.push({ t: 'muratura', b: this.barricate.at(-1) }); } else { const v = new Set(); for (const q of j.ba) { v.add(q[0]); const b = this.barricate.find(b => b.id === q[0]); if (!b) continue; const liv = Math.max(1, Math.min(3, q[1] | 0)); if (liv !== b.liv) { b.liv = liv; this.eventi.push({ t: 'muratura', b }); } b.hp = N(q[2]); b.max = N(q[3]) || 1; b.colpita = this.t - N(q[4]); } }
     this.bombe = j.bo.map(b => ({ x: N(b[0]), z: N(b[1]), t: N(b[2]), r: N(b[3]) })); this.granate = j.gr.map(b => ({ x0: N(b[0]), z0: N(b[1]), x: N(b[2]), z: N(b[3]), t: N(b[4]), T: N(b[5]) || 1 }));
-    const TC = ['materiali', 'munizioni', 'memoria', 'piatto', 'carro', 'fieno']; this.casse = j.ca.filter(c => TC.includes(c[3])).map(c => this.casse.find(o => o.uid === c[0]) || { uid: c[0], x: N(c[1]), z: N(c[2]), tipo: c[3], piatto: Math.max(0, c[4] | 0) }); this.difese = j.di.filter(d => d[1] >= 0 && d[1] < 3 && this.rione(d[5])).map(d => Object.assign(this.difese.find(o => o.id === d[0]) || {}, { id: d[0] | 0, k: d[1] | 0, x: N(d[2]), z: N(d[3]), a: N(d[4]), r: d[5], hp: N(d[6]), max: N(d[7]) || 1, att: N(d[8]), colpito: this.t - N(d[9]) }));
+    const TC = ['materiali', 'munizioni', 'memoria', 'piatto', 'carro', 'fieno', 'doppietta', 'mitraglietta']; this.casse = j.ca.filter(c => TC.includes(c[3])).map(c => this.casse.find(o => o.uid === c[0]) || { uid: c[0], x: N(c[1]), z: N(c[2]), tipo: c[3], piatto: Math.max(0, c[4] | 0) }); this.difese = j.di.filter(d => d[1] >= 0 && d[1] < 3 && this.rione(d[5])).map(d => Object.assign(this.difese.find(o => o.id === d[0]) || {}, { id: d[0] | 0, k: d[1] | 0, x: N(d[2]), z: N(d[3]), a: N(d[4]), r: d[5], hp: N(d[6]), max: N(d[7]) || 1, att: N(d[8]), colpito: this.t - N(d[9]) }));
     const E = this.sc.eroe; this.bande = j.bn.map(b => { const T = BANDE.find(t => t.id === b[1]) || (b[1] === E.id ? { ...BANDE[0], id: E.id, nome: E.nome } : null); return T && Object.assign(this.bande.find(o => o.id === b[0]) || {}, { id: b[0], tipo: { ...T, n: b[2] | 0 }, capo: this.gio.find(g => g.i === b[3]) || null, segui: !!b[4], auto: ['difendi', 'attacca'].includes(b[5]) ? b[5] : null, x: N(b[6]), z: N(b[7]), dove: b[8] ? this.rione(b[8]) : null, guardia: !!b[9] }); }).filter(Boolean);
     this.sos = j.so ? { x: N(j.so[0]), z: N(j.so[1]), t: N(j.so[2]), gente: !!j.so[3] } : null; if (this.asino && j.as) { const A = this.asino, q = j.as; A.tx = N(q[0]); A.tz = N(q[1]); A.a = N(q[2]); A.v = N(q[3]); A.hp = N(q[4]); A.stato = ['cammina', 'fermo', 'consegna', 'fuga'].includes(q[5]) ? q[5] : 'cammina'; A.t = N(q[6]); A.casa = q[7] ? { x: N(q[7][0]), z: N(q[7][1]) } : null; if (Math.hypot(A.tx - A.x, A.tz - A.z) > 12) { A.x = A.tx; A.z = A.tz; } }
+    if (this.duello && j.du) this.gara(j.du);
     this.code = j.po.filter(p => this.w.porte.some(q => q.id === p)).map(porta => ({ porta })); this.reliquie = this.w.reliquie.filter(r => j.rl.includes(r.id)); this.col = new Map(j.co.map(c => [c[0], c]));
   }
 }
