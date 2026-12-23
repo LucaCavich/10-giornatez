@@ -1,7 +1,8 @@
 // Le piazze di Brescia costruite pezzo per pezzo: portici, cornici, colonne e finestre in vero rilievo,
 // con proporzioni prese dalle foto (dati/facciate/CREDITI.md). Tutto finisce in un'unica mesh.
 import * as T from 'three';
-import { METRO_VITTORIA, RAMPA } from './piazze-dati.js?mxzwxsaw';
+import { METRO_VITTORIA, RAMPA } from './piazze-dati.js?my05t1mr';
+import { sanFaustino } from './sanfaustino.js?my05t1mr';
 const MAT = { marmo: 0, mattone: 1, ceppo: 2, sasso: 3, conci: 4, intonaco: 5, vetro: 6, tapparella: 7, persiana: 8, vetrina: 9, metallo: 10, buio: 11, rame: 12, piombo: 13, poste: 14, legno: 15, griglia: 16, tegole: 17, soffitto: 18, cristallo: 19 };
 const LETTERE = { A: '75755', V: '55552', U: '55557', P: '75744', O: '75557', S: '74717', T: '72222', E: '74647', L: '44447', G: '74557', R: '75765', F: '74644', I: '22222', C: '74447', M: '57755', N: '57755' };
 const BIANCO = '#e6e0d2', MARMO = '#dcd6c8', GRIGIO = '#a9a79f', CEPPO = '#a08f78', ROSSO = '#6a3029', VERDE = '#2f5a48';
@@ -11,6 +12,7 @@ class Lato { // sistema di riferimento di una facciata: x da sinistra a destra v
   P(x, y, w = 0) { return [this.o[0] + this.r[0] * x + this.n[0] * w, this.y + y, this.o[1] + this.r[1] * x + this.n[1] * w]; }
   N(x, y, w) { return [this.r[0] * x + this.n[0] * w, y, this.r[1] * x + this.n[1] * w]; }
   quad(a, b, c, d, n, mat, col, uv, wh) { this.c.quad([a, b, c, d].map(p => this.P(...p)), this.N(...n), MAT[mat], col, uv || [a, b, c, d].map(p => Math.abs(n[0]) > .5 ? [p[2] || 0, p[1]] : Math.abs(n[1]) > .5 ? [p[0], p[2] || 0] : [p[0], p[1]]), wh); }
+  tri(P, w, s, mat, col) { this.c.tri(P.map(p => this.P(p[0], p[1], w)), this.N(0, 0, s), MAT[mat], col, P); }
   // scatola tra x0-x1, y0-y1, w0-w1 (la faccia contro il muro non serve)
   box(x0, x1, y0, y1, w0, w1, mat, col, dietro) {
     this.quad([x0, y0, w1], [x1, y0, w1], [x1, y1, w1], [x0, y1, w1], [0, 0, 1], mat, col); this.quad([x0, y0, w0], [x0, y0, w1], [x0, y1, w1], [x0, y1, w0], [-1, 0, 0], mat, col); this.quad([x1, y0, w0], [x1, y0, w1], [x1, y1, w1], [x1, y1, w0], [1, 0, 0], mat, col);
@@ -56,6 +58,7 @@ export class Cantiere {
   quad(P, n, m, col, uv, wh) { this.tri([P[0], P[1], P[2]], n, m, col, [uv[0], uv[1], uv[2]], wh); this.tri([P[0], P[2], P[3]], n, m, col, [uv[0], uv[2], uv[3]], wh); }
   // facciata che sostituisce la parete della mappa tra a e b
   lato(a, b, y, copri = true) { if (copri) this.coperte.push([a, b]); const L = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = (b[1] - a[1]) / L, nz = -(b[0] - a[0]) / L; return new Lato(this, a, b, y ?? this.w.quota((a[0] + b[0]) / 2 + nx * 2, (a[1] + b[1]) / 2 + nz * 2)); }
+  cima(n) { const e = this.w.m.edifici[n]; return e.p.reduce((q, p) => q + this.w.quota(...p), 0) / e.p.length + e.h; } // quota del tetto, come in citta.js
   coperta(a, b) { return this.coperte.some(([A, B, raggio = .75]) => { const L = Math.hypot(B[0] - A[0], B[1] - A[1]), ux = (B[0] - A[0]) / L, uz = (B[1] - A[1]) / L; return [a, b].every(p => { const x = p[0] - A[0], z = p[1] - A[1], t = x * ux + z * uz; return t > -.6 - (raggio > 1 ? 1.5 : 0) && t < L + .6 + (raggio > 1 ? 1.5 : 0) && Math.abs(x * uz - z * ux) < raggio; }) && (raggio > 1 || ((b[0] - a[0]) * ux + (b[1] - a[1]) * uz) > 0); }); }
   // torre o corpo rettangolare: quattro lati, orientati come la facciata a→b
   volume(a, b, prof, y) { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = -(b[1] - a[1]) / L * prof, nz = (b[0] - a[0]) / L * prof, c = [b[0] + nx, b[1] + nz], d = [a[0] + nx, a[1] + nz]; return [[a, b], [b, c], [c, d], [d, a]].map(([p, q]) => this.lato(p, q, y, false)); }
@@ -69,7 +72,7 @@ export class Cantiere {
   // Ogni piazza è divisa in parti, perché nelle altre epoche alcune non ci sono (src/epoche.js)
   parte(n) { const p = (this.parti ??= {})[n] ??= { pos: [], nor: [], col: [], uv: [], mat: [] }; Object.assign(this, p); return this; }
   chiudi() { const o = {}; for (const n in this.parti) { this.parte(n); if (!this.pos.length) continue; o[n] = this.geometria(); o[n].computeBoundingSphere(); } this.parti = null; this.pos = this.nor = this.col = this.uv = this.mat = null; return o; }
-  costruisci() { this.parte('novecento').vittoria(); this.parte('loggia').loggia(); this.parte('duomo').duomo(); return this.chiudi(); }
+  costruisci() { this.parte('novecento').vittoria(); this.parte('loggia').loggia(); this.parte('duomo').duomo(); sanFaustino(this); return this.chiudi(); }
 
   /* ---------------- Piazza Vittoria (Piacentini, 1932) ---------------- */
   vittoria() {
@@ -154,9 +157,9 @@ export class Cantiere {
   finestre(f, y0, y1, n, piani, col, t, c, mat = 'marmo') { const d = (y1 - y0 - 1) / piani, F = []; for (let i = 0; i < piani; i++) F.push(...f.fila(n, .8, f.L - .8, { y: y0 + d * i + d * .26, w: 1.2, h: Math.min(2, d * .56), p: .3, t, c, k: .14 })); f.muro(0, f.L, y0, y1, mat, col, F); }
   razionale(f, h, n, piani, col) { f.muro(0, f.L, 0, 4.4, 'marmo', MARMO, f.fila(n, .8, f.L - .8, { y: 0, w: Math.min(2.2, f.L / n * .6), h: 3.3, p: .4, t: 'vetrina' })); f.cornice(4.3, .2, .15); this.finestre(f, 4.4, h, n, piani - 1, col, 'vetro', '#ffffff'); f.cornice(h - .6, .4, .5, 'marmo', MARMO, .8); }
   // casa di città: botteghe sotto, persiane vere sopra
-  casa(f, h, col, per, { conci = false } = {}) {
+  casa(f, h, col, per, { conci = false, varco } = {}) {
     const L = f.L, n = Math.max(1, Math.round(L / 3.2)), piani = Math.max(1, Math.round((h - 4.6) / 3.2)), d = (h - 4.6 - .5) / piani, F = [], pers = []; for (let p = 0; p < piani; p++) for (const a of f.fila(n, .5, L - .5, { y: 4.6 + d * p + .75, w: 1.05, h: Math.min(1.9, d - 1.2), p: .24, k: .13, ks: .05 })) { const r = Math.abs(Math.sin(a.x * 12.9 + p * 78.2 + L * 3.1) * 43758.5) % 1; if (r < .3) { a.t = 'persiana'; a.c = per; a.p = .1; } else pers.push(a); F.push(a); }
-    f.muro(0, L, 0, 4.4, conci ? 'conci' : 'intonaco', conci ? '#cfc6b4' : '#cdbfa6', f.fila(Math.max(1, Math.round(L / 4)), .5, L - .5, { y: 0, w: Math.min(2.5, L * .5), h: 3.2, p: .35, arco: L % 1 > .5, t: 'vetrina', k: .2 })); f.muro(0, L, 4.4, h, 'intonaco', col, F); for (const a of pers) for (const s of [-1, 1]) f.box(a.x + s * (a.w * .5 + .4) - .26, a.x + s * (a.w * .5 + .4) + .26, a.y, a.y + a.h, .02, .09, 'persiana', per); f.cornice(4.35, .2, .16); f.cornice(h - .4, .25, .25);
+    f.muro(0, L, 0, 4.4, conci ? 'conci' : 'intonaco', conci ? '#cfc6b4' : '#cdbfa6', (b => varco === undefined ? b : [...b.filter(a => Math.abs(a.x - varco) > a.w / 2 + 2), { x: Math.max(1.7, Math.min(L - 1.7, varco)), y: 0, w: Math.min(2.8, L - .6), h: 3.6, arco: true, p: .5, t: 'vuoto', k: .2 }])(f.fila(Math.max(1, Math.round(L / 4)), .5, L - .5, { y: 0, w: Math.min(2.5, L * .5), h: 3.2, p: .35, arco: L % 1 > .5, t: 'vetrina', k: .2 }))); f.muro(0, L, 4.4, h, 'intonaco', col, F); for (const a of pers) for (const s of [-1, 1]) f.box(a.x + s * (a.w * .5 + .4) - .26, a.x + s * (a.w * .5 + .4) + .26, a.y, a.y + a.h, .02, .09, 'persiana', per); f.cornice(4.35, .2, .16); f.cornice(h - .4, .25, .25);
     if (piani > 1 && L > 6) f.balcone(L / 2 - 1.3, L / 2 + 1.3, 4.6 + d + .7, .9);
   }
 

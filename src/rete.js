@@ -1,11 +1,11 @@
 // Giocare insieme. Un giocatore ospita: nel suo browser gira la partita vera. Gli altri mandano posizione e comandi e ricevono lo stato.
 // Ciò che arriva dalla rete è sempre dato da controllare: nomi ripuliti, numeri forzati, testi presi dalle tabelle locali.
-import { INCONTRI, PONTI } from './config.js?mxzwxsaw';
-import { Sim, DT } from './sim.js?mxzwxsaw';
-import { BANDE, DIFFICOLTA, PERSONAGGI, PREMI } from './regole.js?mxzwxsaw';
-import { SCENARI } from './scenari.js?mxzwxsaw';
-import { Arena, Duello } from './arena.js?mxzwxsaw';
-import { pulisci } from './classifica.js?mxzwxsaw';
+import { INCONTRI, PONTI } from './config.js?my05t1mr';
+import { Sim, DT } from './sim.js?my05t1mr';
+import { BANDE, DIFFICOLTA, PERSONAGGI, PREMI } from './regole.js?my05t1mr';
+import { SCENARI } from './scenari.js?my05t1mr';
+import { Arena, Duello } from './arena.js?my05t1mr';
+import { pulisci } from './classifica.js?my05t1mr';
 const VERS = 'bs60a', MASSIMO = 6, LOCALE = ['127.0.0.1', 'localhost'].includes(location.hostname), DOVE = LOCALE && new URLSearchParams(location.search).get('incontri') === 'prova' ? 'ws://127.0.0.1:5861/peerjs' : INCONTRI;
 const LETTERE = 'ABCDEFGHJKLMNPQRSTUVWXYZ', caso = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => LETTERE[b % 24]).join(''), N = v => Number.isFinite(+v) ? +v : 0, R1 = v => Math.round(v * 10) / 10, R2 = v => Math.round(v * 100) / 100;
 const VIETATI = /(cazz|merd|stronz|puttan|troi[ae]|vaffa|porco ?d|dio ?(can|porc|bo)|nazi|hitler|negr|froci|ricchion)/i;

@@ -1,7 +1,7 @@
 // L'aspetto dell'arena: reti, ripari gonfiabili, striscioni e il muro di nebbia che si stringe.
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { CAMPO, RIPARI, nelMondo } from './arena.js?mxzwxsaw';
+import { CAMPO, RIPARI, nelMondo } from './arena.js?my05t1mr';
 const TINTE = ['#e5332a', '#1c62b7', '#f2b21b', '#1f9a55', '#8a3fb0', '#f06a1e'];
 export class CampoGara {
   constructor(scena, mondo) { this.s = scena; this.w = mondo; this.g = null; }

@@ -1,6 +1,6 @@
 // Comandi per telefono e tablet. Pollice sinistro: movimento (a fondo corri). Mira e tiro sono automatici;
 // trascinando a destra si mira a mano. I pulsanti che non servono in quel momento non si vedono.
-import { ARMI } from './regole.js?mxzwxsaw';
+import { ARMI } from './regole.js?my05t1mr';
 const $ = id => document.getElementById(id), Q = new URLSearchParams(location.search);
 // A chi si mira: i nemici, oppure gli altri giocatori se è un duello
 const bersagli = sim => sim.duello ? sim.gio.filter(o => o !== sim.g && sim.inCampo(o)) : sim.nemici;
@@ -45,6 +45,8 @@ export class Tocco {
   }
   lascia() { this.sx = this.dx = this.barr = null; this.rinforza = false; this.disegna(); }
   disegna() { for (const [id, s] of [['levaS', this.sx], ['levaD', this.f.vista() ? null : this.dx]]) { const e = $(id); e.hidden = !s; if (!s) continue; e.style.left = s.x0 + 'px'; e.style.top = s.y0 + 'px'; e.classList.toggle('corre', id === 'levaS' && Math.hypot(s.x, s.y) > CORSA); const d = Math.hypot(s.x, s.y) || 1, k = Math.min(1, RAGGIO / d); e.firstElementChild.style.transform = `translate(${s.x * k}px,${s.y * k}px)`; } }
+  // Contro il computer la mira automatica ha i riflessi e la mano di una persona: senza, si vincerebbe stando fermi
+  mano(sim, b) { this.pronto = true; if (!sim.contro) return 0; if (this.visto !== b || sim.t - this.tV > .6 || sim.t < this.tV) this.da = sim.t; this.visto = b; this.tV = sim.t; this.pronto = sim.t - this.da > .35; if (!(sim.t < this.tM) || this.tM - sim.t > 1) { this.tM = sim.t + .25 + Math.random() * .3; this.sba = (Math.random() + Math.random() - 1) * .13; } return this.sba; }
   // Il bersaglio più vicino che si può colpire davvero (a tiro e senza muri in mezzo)
   cerca(sim) {
     const g = sim.g, R = ARMI[g.arma].portata * .92; let n = 0;
@@ -57,11 +59,11 @@ export class Tocco {
     this.bers = this.cerca(sim); const b = this.bers, md = d ? Math.hypot(d.x, d.y) : 0, vic = b ? Math.hypot(b.x - g.x, b.z - g.z) : 99; let v = this.passo, L = 10; I.fuoco = false;
     if (this.barr) { const k = Math.hypot(this.barr.x, this.barr.y); if (k > 24) v = [this.barr.x / k, this.barr.y / k]; } // trascinando il pulsante si gira la barricata
     else if (md > 12) { v = [d.x / md, d.y / md]; L = 6 + 11 * md / MAX; I.fuoco = true; }
-    else if (b) { v = [(b.x - g.x) / vic, (b.z - g.z) / vic]; L = vic; I.fuoco = true; }
+    else if (b) { const e = this.mano(sim, b), c = Math.cos(e), k = Math.sin(e), X = (b.x - g.x) / vic, Z = (b.z - g.z) / vic; v = [X * c + Z * k, Z * c - X * k]; L = vic; I.fuoco = this.pronto; }
     I.ax = g.x + v[0] * L; I.az = g.z + v[1] * L; I.sciabola = !this.barr && vic < 2.6;
     const V = this.f.vista(); if (V) { // in prima persona si spara a chi sta nel mirino, con un po' d'aiuto
       if (m > 9) [I.mx, I.mz] = V.verso(-s.y / m, s.x / m); let q = null, best = .2; for (const n of bersagli(sim)) { const X = n.x - g.x, Z = n.z - g.z, L = Math.hypot(X, Z); if (n.hp <= 0 || L > ARMI[g.arma].portata * .92) continue; let e = Math.abs(Math.atan2(X, Z) - V.a) % 6.2832; if (e > Math.PI) e = 6.2832 - e; e -= Math.min(.25, .7 / L); if (e < best && sim.w.vista(g.x, g.z, n.x, n.z)) { best = e; q = n; } }
-      this.bers = q; I.fuoco = !!q; if (q) { I.ax = q.x; I.az = q.z; } else [I.ax, I.az] = V.punto(g); }
+      this.bers = q; const e = q ? this.mano(sim, q) : 0; I.fuoco = !!q && (!sim.contro || this.pronto); if (q) { const c = Math.cos(e), k = Math.sin(e), X = q.x - g.x, Z = q.z - g.z; I.ax = g.x + X * c + Z * k; I.az = g.z + Z * c - X * k; } else [I.ax, I.az] = V.punto(g); }
     I.azione = this.rinforza || (a?.tipo === 'ripara' && m <= 9 && md <= 12 && vic > 12); // da fermi, senza nemici addosso, si ripara da soli
   }
   hud(sim) {

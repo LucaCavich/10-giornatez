@@ -1,27 +1,27 @@
 import * as T from 'three';
-import { Mondo } from './mondo.js?mxzwxsaw';
-import { Sim, DT } from './sim.js?mxzwxsaw';
-import { Bot } from './bot.js?mxzwxsaw';
-import { Citta, uni, caricaMateriali } from './citta.js?mxzwxsaw';
-import { Attori, TINTE } from './attori.js?mxzwxsaw';
-import { Tocco, TOCCO, consiglioIphone, schermoIntero } from './tocco.js?mxzwxsaw';
-import { accendi, muto, suona } from './suoni.js?mxzwxsaw';
-import { CIVILI, TEMPO_SCELTA, ARMI, BANDE, BARRICATE, DIFESE, DIFFICOLTA, PERSONAGGI } from './regole.js?mxzwxsaw';
-import { Opzioni } from './opzioni.js?mxzwxsaw';
-import { Vista } from './vista.js?mxzwxsaw';
-import { Sotto } from './sotto.js?mxzwxsaw';
-import { LEZIONI } from './scuola.js?mxzwxsaw';
-import { RELIQUIA, RELIQUIE } from './reliquie.js?mxzwxsaw';
-import { bravo, codiceBuono, Rete } from './rete.js?mxzwxsaw';
-import { GARE, ORDINE, SCENARI } from './scenari.js?mxzwxsaw';
-import { condivisa, esc, linkSfida, migliori, nome, pulisci, reclama, riga, salva, sfida, tesori } from './classifica.js?mxzwxsaw';
-import { Clima } from './clima.js?mxzwxsaw';
-import { Arena, BotArena, CAMPO, RIPARI, nelMondo } from './arena.js?mxzwxsaw';
-import { CampoGara } from './campo.js?mxzwxsaw';
-import { EPOCHE, Passeggiata } from './tempo.js?mxzwxsaw';
-import { CENTRO, FOTO, FUORI, MAPPE, SUOLO, TUTTI } from './luoghi.js?mxzwxsaw';
-import { fotoAerea, indice, Trasloco } from './zone.js?mxzwxsaw';
-import { Epoche } from './epoche.js?mxzwxsaw';
+import { Mondo } from './mondo.js?my05t1mr';
+import { Sim, DT } from './sim.js?my05t1mr';
+import { Bot } from './bot.js?my05t1mr';
+import { Citta, uni, caricaMateriali } from './citta.js?my05t1mr';
+import { Attori, TINTE } from './attori.js?my05t1mr';
+import { Tocco, TOCCO, consiglioIphone, schermoIntero } from './tocco.js?my05t1mr';
+import { accendi, muto, suona } from './suoni.js?my05t1mr';
+import { CIVILI, TEMPO_SCELTA, ARMI, BANDE, BARRICATE, DIFESE, DIFFICOLTA, PERSONAGGI } from './regole.js?my05t1mr';
+import { Opzioni } from './opzioni.js?my05t1mr';
+import { Vista } from './vista.js?my05t1mr';
+import { Sotto } from './sotto.js?my05t1mr';
+import { LEZIONI } from './scuola.js?my05t1mr';
+import { RELIQUIA, RELIQUIE } from './reliquie.js?my05t1mr';
+import { bravo, codiceBuono, Rete } from './rete.js?my05t1mr';
+import { GARE, ORDINE, SCENARI } from './scenari.js?my05t1mr';
+import { condivisa, esc, linkSfida, migliori, nome, pulisci, reclama, riga, salva, sfida, tesori } from './classifica.js?my05t1mr';
+import { Clima } from './clima.js?my05t1mr';
+import { Arena, BotArena, CAMPO, Duello, RIPARI, SFIDANTI, Sfidante, nelMondo } from './arena.js?my05t1mr';
+import { CampoGara } from './campo.js?my05t1mr';
+import { EPOCHE, Passeggiata } from './tempo.js?my05t1mr';
+import { CENTRO, FOTO, FUORI, MAPPE, SUOLO, TUTTI } from './luoghi.js?my05t1mr';
+import { fotoAerea, indice, Trasloco } from './zone.js?my05t1mr';
+import { Epoche } from './epoche.js?my05t1mr';
 
 const $ = id => document.getElementById(id), Q = new URLSearchParams(location.search), foglio = $('foglio');
 const CREDITI = 'Facciate da foto su Wikimedia Commons: Torre dell\'Orologio di Gianluca Cogoli (CC BY 3.0), Santa Maria dei Miracoli di Allan Parsons (CC BY 2.0), Torre della Pallata di Photo2023 (CC BY 4.0), raddrizzate e ritagliate.';
@@ -40,7 +40,7 @@ const lampada = new T.PointLight('#ffcf94', 0, 26, 1.4); scena.add(lampada);
 caricaMateriali(Math.min(8, R.capabilities.getMaxAnisotropy())); const clima = new Clima(scena); const citta = new Citta(mondo), attori = new Attori(scena, mondo); scena.add(citta.gruppo); attori.bandiere(mondo.rioni); attori.vie(mondo.uscite);
 function misura() { R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); attori.punti.material.uniforms.k.value = innerHeight * R.getPixelRatio() * 1.37; } addEventListener('resize', misura); misura();
 
-let sim = null, bot = null, stato = 'menu', pg = Q.get('eroe') || 'juan', diff = Q.get('diff') || 'recluta', sc = SCENARI[Q.get('scenario')] && Q.get('scenario') !== 'duello' ? Q.get('scenario') : 'giornate', gara = sfida(), seme = 0, zoom = TOCCO ? .92 : 1.12, scossa = 0, superato = false, gradi = 0, acc = 0, prima = performance.now(), mapAperta = false, muta = false, bandaSel = null, tgT = 0, avT = 0;
+let sim = null, bot = null, rivale = null, stato = 'menu', pg = Q.get('eroe') || 'juan', diff = Q.get('diff') || 'recluta', sc = SCENARI[Q.get('scenario')] && Q.get('scenario') !== 'duello' ? Q.get('scenario') : 'giornate', gara = sfida(), seme = 0, zoom = TOCCO ? .92 : 1.12, scossa = 0, superato = false, gradi = 0, acc = 0, prima = performance.now(), mapAperta = false, muta = false, bandaSel = null, tgT = 0, avT = 0;
 const regia = Q.has('regia') ? {} : null, tasti = new Set(), mouse = { x: innerWidth / 2, y: innerHeight / 2, sx: false, dx: false }, fuoco = new T.Vector3(), raggio = new T.Raycaster(), piano = new T.Plane(new T.Vector3(0, 1, 0), 0), mira = new T.Vector3();
 const dita = TOCCO ? new Tocco({ gioca: () => stato === 'gioco' && !mapAperta && sim.fase === 'gioco', sim: () => sim, pausa: () => pausa(true), mappa: () => mappa(true), elenco: t => apri(t), vista: () => vista.on ? vista : null, cambia: () => { opz.metti({ vista: vista.on ? 'alto' : 'prima' }); guarda(!vista.on); } }) : null;
 const epoche = new Epoche(scena, citta, mondo), trasloco = new Trasloco(mondo, citta, scena); const campo = new CampoGara(scena, mondo), inGara = () => GARE.includes(sc); const vista = new Vista(scena, cam, mondo), sotto = new Sotto(mondo); let rete = null, elenco = null, lontano = 1;
@@ -106,11 +106,14 @@ async function tabellone(mio) {
   $('tavola').innerHTML = (righe.length ? `<div class="scorri"><table><thead><tr><th></th><th>Nome</th><th>Punti</th><th>Esito</th><th>Con</th><th>In salvo</th><th>Quando</th></tr></thead><tbody>${righe.map((v, i) => riga(v, i, mio ? v.punti === mio.punti && v.nome === mio.nome : v.nome === io)).join('')}</tbody></table></div>` : '<p>Ancora nessuno. Il primo posto è lì che aspetta.</p>') + `<p class="fonte">${dove === 'tutti' ? 'Punteggi di tutti i giocatori.' : errore ? 'La classifica condivisa non risponde: questi sono i punteggi salvati su questo dispositivo.' : 'Punteggi salvati su questo dispositivo. Per sfidare un amico, a fine partita mandagli il link.'}</p>`; const T_ = (await tesori()).mappa; if ($('tavola')) $('tavola').querySelectorAll('tbody tr').forEach((tr, i) => { const q = Object.entries(T_).filter(([, o]) => o.nome.toLowerCase() === righe[i].nome.toLowerCase()).map(([k]) => RELIQUIA[k]?.nome).filter(Boolean); if (q.length) tr.children[1].insertAdjacentHTML('beforeend', `<small class="tes">${q.join(', ')}</small>`); });
 }
 function inizia() {
-  if (rete) { if (sc === 'duello' && rete.posti.length < 2) { avviso('Manca lo sfidante', 3); return; } rete.via(); return; } if (sc === 'duello') sc = 'giornate';
+  if (rete) { if (sc === 'duello' && rete.posti.length < 2) { avviso('Manca lo sfidante', 3); return; } rete.via(); return; }
+  if (sc === 'duello') { // da soli: contro il giocatore automatico, senza collegamento
+    const altri = Object.keys(PERSONAGGI).filter(k => k !== pg), s = new Duello(mondo, { difficolta: diff, personaggio: pg, nome: nome(), scenario: sc, seme: seme = +Q.get('seme') || (Date.now() & 0xffffff) || 1 }), k = altri[Math.floor(Math.random() * altri.length)]; s.eventi.length = 0; const g = s.entra(k, PERSONAGGI[k].nome); s.turno(); schermoIntero(); prepara(s); s.contro = g; rivale = new Sfidante(s, g, diff); return;
+  }
   schermoIntero(); prepara(new (sc === 'passeggiata' ? Passeggiata : inGara() ? Arena : Sim)(mondo, { anno: annoP, posto: Q.get('posto') || undefined, difficolta: diff, personaggio: pg, scenario: sc, seme: seme = gara?.seme || +Q.get('seme') || (Date.now() & 0xffffff) || 1 }));
 }
 function prepara(nuova) {
-  $('dita').hidden = !dita; dita?.lascia(); accendi(); ambiente(); attori.pulisci(); sim = nuova; attori.segna(null); chiudi(); visti.clear(); bot = Q.has('bot') && !sim.passeggio && !(sim.duello && !rete?.ospite) ? new (sim.arena ? BotArena : Bot)(sim, sim.duello ? { bravura: +Q.get('bravura') || .8 } : undefined) : null; campo.mostra(!!sim.arena); attori.segnali(!sim.arena && !sim.passeggio); document.body.classList.toggle('passeggio', !!sim.passeggio); if (!sim.passeggio) epoche.imposta(null); document.body.classList.toggle('arena', !!sim.arena);
+  rivale = null; $('dita').hidden = !dita; dita?.lascia(); accendi(); ambiente(); attori.pulisci(); sim = nuova; attori.segna(null); chiudi(); visti.clear(); bot = Q.has('bot') && !sim.passeggio && !(sim.duello && rete && !rete.ospite) ? new (sim.arena ? BotArena : Bot)(sim, sim.duello ? { bravura: +Q.get('bravura') || .8 } : undefined) : null; campo.mostra(!!sim.arena); attori.segnali(!sim.arena && !sim.passeggio); document.body.classList.toggle('passeggio', !!sim.passeggio); if (!sim.passeggio) epoche.imposta(null); document.body.classList.toggle('arena', !!sim.arena);
   fuoco.set(sim.g.x, mondo.quota(sim.g.x, sim.g.z), sim.g.z); citta.zone(sim.rioni); foglio.innerHTML = ''; $('hud').hidden = false; stato = 'gioco'; mappa(false); bandaSel = null; superato = false; acc = 0; tasti.clear(); mouse.sx = mouse.dx = false;
   $('eNome').textContent = PERSONAGGI[sim.idP].nome; $('lezione').hidden = true; for (const g of sim.gio) { g.rx = g.x; g.rz = g.z; } vista.arma = -1; guarda((opz.o.vista === 'prima' || !!sim.passeggio) && !regia); if (sim.passeggio) { vista.a = sim.g.a; $('tempo').hidden = false; } window.gioco = { sim, mondo, attori, bot, uni, R, cam, scena, vista, opz, rete, guarda, apri, citta, parti, viaggi, dallAlto, trasloco };
 }
@@ -398,11 +401,11 @@ $('elenco').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPro
 function lascia() { rete?.chiudi(); rete = null; if (sim) sim.eventi.length = 0; }
 function insieme(cod = '', duello = false) {
   stato = 'menu'; if (duello) sc = 'duello'; else if (sc === 'duello' || sc === 'scuola' || sc === 'passeggiata' || inGara()) sc = 'giornate'; cod = String(cod).toUpperCase();
-  foglietto('Gioca insieme', `<p>Fino a sei nella stessa città: stesse risorse, stesse bandiere, più zombie. Chi cade per l'ultima volta rientra all'alba dopo.</p>
+  foglietto(duello ? 'Duello' : 'Gioca insieme', `${duello ? `<div class="solo"><h2>Contro il computer</h2><p>Da solo, senza collegamento. Giochi con ${PERSONAGGI[pg].nome}; vince chi arriva a tre round.</p><div class="riga"><div class="seg">${Object.entries(SFIDANTI).map(([k, l]) => `<button data-l="${k}" class="${k === diff ? 'on' : ''}">${l.nome}</button>`).join('')}</div><button class="via" id="contro">Sfida il computer</button></div></div><h2>Contro una persona</h2>` : ''}<p>${duello?'Da due a sei persone, tutti contro tutti. Vince chi arriva a tre round.':'Fino a sei nella stessa città: stesse risorse, stesse bandiere, più zombie. Chi cade per l\'ultima volta rientra all\'alba dopo.'}</p>
   <div class="riga" id="chiSono"><label for="chi">Come ti chiami</label><input id="chi" maxlength="16" autocomplete="off" placeholder="Il tuo soprannome" value="${esc(nome())}"></div>
   <div class="due"><div><h2>La piazza</h2><p>Una sola, aperta a chiunque. Il primo che entra la ospita.</p><button class="via" id="piazza">Entra in piazza</button></div>
   <div><h2>La tua compagnia</h2><p>Privata: entra solo chi ha il codice o il link.</p><button class="via" id="crea">Crea</button><form class="riga" id="unisci"><input id="cod" maxlength="5" autocomplete="off" placeholder="Codice di 5 lettere" value="${codiceBuono(cod) ? cod : ''}"><button class="via">Unisciti</button></form></div></div><div id="attesa"></div>
-  <p class="fonte">Il collegamento è diretto tra i giocatori: chi è in partita con te può vedere il tuo indirizzo IP. Per trovarvi si passa dal servizio pubblico PeerJS, che riceve solo i dati del primo contatto.</p>`, 'insieme'); $('chiudi').onclick = menu;
+  <p class="fonte">Il collegamento è diretto tra i giocatori: chi è in partita con te può vedere il tuo indirizzo IP. Per trovarvi si passa dal servizio pubblico PeerJS, che riceve solo i dati del primo contatto.</p>`, 'insieme'); $('chiudi').onclick = menu; if (duello) { foglio.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { diff = b.dataset.l; foglio.querySelectorAll('[data-l]').forEach(q => q.classList.toggle('on', q === b)); }); $('contro').onclick = () => { rete?.chiudi(); rete = null; gara = null; sc = 'duello'; inizia(); }; }
   const vai = async f => { const n = pulisci($('chi').value); if (n.length < 2) { $('attesa').innerHTML = '<p>Scrivi prima il tuo soprannome, almeno due lettere.</p>'; $('chi').focus(); return; } nome(n); $('attesa').innerHTML = '<p>Mi collego…</p>'; foglio.querySelectorAll('.via').forEach(b => { b.disabled = true; }); gara = null; rete?.chiudi(); rete = new Rete({ nome: bravo(n), idP: pg }, RF); await f(rete); };
   $('piazza').onclick = () => vai(r => r.entra(null)); $('crea').onclick = () => vai(r => r.crea()); $('unisci').onsubmit = e => { e.preventDefault(); const c = $('cod').value.trim().toUpperCase(); if (!codiceBuono(c)) { $('attesa').innerHTML = '<p>Il codice è di cinque lettere.</p>'; return; } vai(r => r.raggiungi(c)); };
 }
@@ -459,7 +462,7 @@ function giro(ora, nascosto) {
   }
   if (stato === 'gioco' || stato === 'fine' || (rete && stato === 'pausa')) {
     if (stato === 'gioco' || rete) {
-      acc += dt * (mapAperta && !rete ? .25 : 1) * (+Q.get('vel') || 1); let n = 0; while (acc >= DT && n++ < 40) { acc -= DT; for (const l of [sim.nemici, sim.alleati, sim.civ, sim.gente || [], sim.mezzi || [], sim.asino ? [...sim.gio, sim.asino] : sim.gio]) for (const e of l) { e.ox = e.x; e.oz = e.z; } if (bot) bot.passo(); else comandi(); if (sim.fase !== 'fine') sim.passo(); rete?.passo(sim); eventi(); if (stato !== 'gioco' && !rete) break; }
+      acc += dt * (mapAperta && !rete ? .25 : 1) * (+Q.get('vel') || 1); let n = 0; while (acc >= DT && n++ < 40) { acc -= DT; for (const l of [sim.nemici, sim.alleati, sim.civ, sim.gente || [], sim.mezzi || [], sim.asino ? [...sim.gio, sim.asino] : sim.gio]) for (const e of l) { e.ox = e.x; e.oz = e.z; } if (bot) bot.passo(); else comandi(); rivale?.passo(); if (sim.fase !== 'fine') sim.passo(); rete?.passo(sim); eventi(); if (stato !== 'gioco' && !rete) break; }
     }
     const al = Math.min(1, acc / DT); for (const l of [sim.nemici, sim.alleati, sim.civ, sim.gente || [], sim.mezzi || [], sim.asino ? [...sim.gio, sim.asino] : sim.gio]) for (const e of l) { const salto = e.ox === undefined || Math.hypot(e.x - e.ox, e.z - e.oz) > 4; e.rx = salto ? e.x : e.ox + (e.x - e.ox) * al; e.rz = salto ? e.z : e.oz + (e.z - e.oz) * al; }
     const g = sim.g, ax = bot || dita ? 0 : (mouse.x / innerWidth - .5) * 9, az = bot || dita ? 0 : (mouse.y / innerHeight - .5) * 7, k = 1 - Math.exp(-dt * 9), y = mondo.quota(g.rx, g.rz); if (Math.hypot(g.rx - fuoco.x, g.rz - fuoco.z) > 60) fuoco.set(g.rx, y, g.rz); fuoco.x += (g.rx + ax - fuoco.x) * k; fuoco.z += (g.rz + az - fuoco.z) * k; fuoco.y += (y - fuoco.y) * k;

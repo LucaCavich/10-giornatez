@@ -1,5 +1,5 @@
 // Impostazioni di grafica e visuale, salvate sul dispositivo. Il suggerimento guarda la scheda video e i fotogrammi misurati nel menu.
-import { TOCCO } from './tocco.js?mxzwxsaw';
+import { TOCCO } from './tocco.js?my05t1mr';
 export const VOCI = {
   nitidezza: { nome: 'Nitidezza', nota: 'La voce che pesa di più', v: [[.6, 'Bassa'], [.8, 'Media'], [1, 'Piena'], [1.4, 'Extra']] },
   ombre: { nome: 'Ombre', v: [[0, 'Spente'], [1024, 'Semplici'], [2048, 'Nitide'], [4096, 'Finissime']] },

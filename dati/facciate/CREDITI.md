@@ -15,3 +15,12 @@ Le facciate in rilievo di piazza Vittoria, piazza Loggia e piazza Paolo VI (`src
 
 ## Materiali dei muri (`dati/materiali.webp`)
 Poly Haven, licenza CC0: painted_plaster_wall, brown_brick_02, old_stone_wall, white_sandstone_blocks_02, concrete_wall_008, clay_roof_tiles_02, cobblestone_floor_04. Preparati con `strumenti/materiali.mjs`.
+
+## San Faustino
+Nessuna foto è copiata nel gioco: queste, da Wikimedia Commons, sono servite solo a misurare le proporzioni.
+- Brescia Chiesa San Faustino e Giovita.JPG (Moroder, CC BY-SA 3.0)
+- Chiesa di San Faustino a Brescia facciata.jpg (Moroder, CC BY-SA 3.0)
+- Portone laterale chiesa San Faustino e Giovita Brescia.jpg (Moroder, CC BY-SA 3.0)
+- Monastero di San Faustino Universitá di Brescia.jpg (Moroder, CC BY-SA 3.0)
+- Chiesa di San Giacomo e San Faustino Brescia.jpg (Moroder, CC BY-SA 3.0)
+- Brescia San Faustino campanile by Stefano Bolognini.JPG (Stefano Bolognini, CC BY 3.0)

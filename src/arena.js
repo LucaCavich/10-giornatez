@@ -2,9 +2,9 @@
 //   fame     dodici concorrenti, uno solo resta in piedi; la nebbia stringe il campo
 //   ondate   zombie a ondate sempre più grosse, dentro lo stesso campo
 // Non conosce la grafica (quella sta in campo.js): gira uguale nel browser e nelle prove.
-import { Sim, DT } from './sim.js?mxzwxsaw';
-import { ARMI, PIATTI } from './regole.js?mxzwxsaw';
-import { CELLA } from './mondo.js?mxzwxsaw';
+import { Sim, DT } from './sim.js?my05t1mr';
+import { ARMI, PIATTI } from './regole.js?my05t1mr';
+import { CELLA } from './mondo.js?my05t1mr';
 
 // Il campo: centro, metà larghezza e metà lunghezza, allineato alla piazza
 export const CAMPO = { x: -165, z: 104, U: 23, V: 46, a: .124 };
@@ -191,4 +191,14 @@ export class Duello extends Arena {
 export class BotArena {
   constructor(s, { bravura = 1 } = {}) { this.s = s; this.b = bravura; s.g.mente = { t: 0, reaz: .5, giro: 1, sparo: 0, pausa: 0 }; }
   passo() { const s = this.s, g = s.g; if (!s.inCampo(g) || s.via > 0 || s.pausaG > 0) return; const I = s.pensa(g, DT), e = (1 - this.b) * 6; Object.assign(g.inp, { mx: I.mx, mz: I.mz, ax: I.ax + (s.rnd() - .5) * e, az: I.az + (s.rnd() - .5) * e, fuoco: I.fuoco, scatto: g.mente.dest?.p === 9, sciabola: !!g.mente.vede && Math.hypot(g.mente.vede.x - g.x, g.mente.vede.z - g.z) < 2.6 }); if (s.arena === 'ondate' && g.mente.vede) { const v = g.mente.vede, d = Math.hypot(v.x - g.x, v.z - g.z); if (d < 9) { g.inp.mx = g.x - v.x + (s.anello.x - g.x) * .5; g.inp.mz = g.z - v.z + (s.anello.z - g.z) * .5; g.inp.scatto = d < 5; } } }
+}
+// Il duello da soli: un avversario automatico con le stesse regole, armi e vita del giocatore. Cambiano solo mira e riflessi.
+export const SFIDANTI = { recluta: { nome: 'Facile', mira: .3, attesa: 1.5, calma: .5 }, insorto: { nome: 'Medio', mira: .17, attesa: 1, calma: .75 }, leonessa: { nome: 'Difficile', mira: .045, attesa: .5, calma: 1 } };
+export class Sfidante {
+  constructor(s, g, livello) { this.s = s; this.g = g; this.L = SFIDANTI[livello] || SFIDANTI.insorto; this.err = 0; this.tE = 0; this.giro = -1; }
+  passo() {
+    const s = this.s, g = this.g, I = g.inp, L = this.L; if (this.giro !== s.giro) { this.giro = s.giro; g.mente = { t: 0, reaz: .5, giro: 1, sparo: 0, pausa: 0 }; } if (!s.inCampo(g) || s.via > 0 || s.pausaG > 0) { I.fuoco = I.sciabola = false; I.mx = I.mz = 0; return; }
+    const prima = g.mente.vede, P = s.con(g, () => s.pensa(g, DT)), v = g.mente.vede; if (v && !prima) g.mente.reaz *= L.attesa; if ((this.tE -= DT) <= 0) { this.tE = .25 + s.rnd() * .3; this.err = (s.rnd() + s.rnd() - 1) * L.mira; if (s.rnd() > L.calma) g.mente.reaz = Math.max(g.mente.reaz, .3); }
+    const X = P.ax - g.x, Z = P.az - g.z, c = Math.cos(this.err), k = Math.sin(this.err), d = v ? Math.hypot(v.x - g.x, v.z - g.z) : 99; Object.assign(I, { mx: P.mx, mz: P.mz, ax: g.x + X * c + Z * k, az: g.z - X * k + Z * c, fuoco: P.fuoco, scatto: g.mente.dest?.p === 9, sciabola: d < 2.6 && g.mente.reaz <= 0 });
+  }
 }
