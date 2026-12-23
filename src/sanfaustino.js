@@ -1,6 +1,6 @@
 // San Faustino: la chiesa dei Santi Faustino e Giovita, il campanile, San Giacomo, l'ex monastero e le case della via.
 // Proporzioni della facciata misurate sulle foto (dati/facciate/CREDITI.md); altezza del campanile e case della via sono stime.
-export const ALTEZZE = { 75: 11.6, 3: 10.6, 369: 11, 365: 9.4, 1388: 29 }; // numero dell'edificio nella mappa -> altezza corretta
+export const ALTEZZE = { 75: 11.6, 3: 10.6, 369: 11, 365: 9.4, 1388: 29, 1361: 16.8 /* Torre dell'Orologio: il corpo finisce al cornicione, sopra c'è solo la cima della foto */ }; // numero dell'edificio nella mappa -> altezza corretta
 const MARMO = '#dcd6c8', CHIARO = '#e8e3d6', CREMA = '#ecd9a4', BIANCO = '#eeeae0', COTTO = '#a8654a', SASSO = '#c3b698';
 
 // piastra con contorno qualsiasi (convesso o quasi), spessa da w0 a w1

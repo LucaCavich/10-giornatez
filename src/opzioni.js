@@ -1,5 +1,5 @@
 // Impostazioni di grafica e visuale, salvate sul dispositivo. Il suggerimento guarda la scheda video e i fotogrammi misurati nel menu.
-import { TOCCO } from './tocco.js?my05t1mr';
+import { TOCCO } from './tocco.js?my0dlrfp';
 export const VOCI = {
   nitidezza: { nome: 'Nitidezza', nota: 'La voce che pesa di più', v: [[.6, 'Bassa'], [.8, 'Media'], [1, 'Piena'], [1.4, 'Extra']] },
   ombre: { nome: 'Ombre', v: [[0, 'Spente'], [1024, 'Semplici'], [2048, 'Nitide'], [4096, 'Finissime']] },
@@ -20,7 +20,7 @@ export class Opzioni {
     this.R = R; this.applica = applica; this.ms = 0; const gl = R.getContext(), x = gl.getExtension('WEBGL_debug_renderer_info');
     this.scheda = String(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || ''); this.base = this.stima();
     let s = {}; try { s = JSON.parse(localStorage.getItem(CH)) || {}; } catch { /* niente memoria nel browser */ }
-    this.o = { livello: 'auto', auto: 1, vista: 'alto', mouse: 1, ...s }; if (this.o.livello !== 'mia') Object.assign(this.o, this.valori(this.o.livello));
+    this.o = { livello: 'auto', auto: 1, vista: 'alto', verso: 'auto', mouse: 1, ...s }; if (this.o.livello !== 'mia') Object.assign(this.o, this.valori(this.o.livello));
   }
   valori(l) { return LIVELLI[l === 'auto' ? this.consiglio().id : l]?.v || LIVELLI.media.v; }
   stima() {
@@ -39,7 +39,7 @@ export class Opzioni {
     ${Object.entries(VOCI).map(([k, V]) => `<div class="voce"><span>${V.nome}${V.nota ? `<small>${V.nota}</small>` : ''}</span>${seg(k, V.v, o[k])}</div>`).join('')}
     <div class="voce"><span>Se il gioco rallenta<small>Abbassa la nitidezza da solo</small></span>${seg('auto', [[1, 'Sì'], [0, 'No']], o.auto)}</div>
     <div class="voce"><span>Visuale<small>${TOCCO ? 'Si cambia anche in pausa' : 'In partita si cambia con V'}</small></span>${seg('vista', [['alto', 'Dall\'alto'], ['prima', 'Prima persona']], o.vista)}</div>
-    ${TOCCO ? '' : `<div class="voce"><span>Velocità del mouse<small>In prima persona</small></span>${seg('mouse', [[.5, 'Lenta'], [1, 'Normale'], [1.7, 'Veloce']], o.mouse)}</div>`}`;
+    ${TOCCO ? `<div class="voce"><span>Telefono<small>Su iPhone basta girarlo</small></span>${seg('verso', [['auto', 'Come lo tengo'], ['alto', 'Verticale'], ['lato', 'Orizzontale']], o.verso)}</div>` : `<div class="voce"><span>Velocità del mouse<small>In prima persona</small></span>${seg('mouse', [[.5, 'Lenta'], [1, 'Normale'], [1.7, 'Veloce']], o.mouse)}</div>`}`;
   }
-  lega(el, poi) { el.querySelectorAll('[data-k] button').forEach(b => b.onclick = () => { const k = b.parentElement.dataset.k, v = isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v; this.metti(['livello', 'auto', 'vista', 'mouse'].includes(k) ? { [k]: v } : { [k]: v, livello: 'mia' }); poi(); }); }
+  lega(el, poi) { el.querySelectorAll('[data-k] button').forEach(b => b.onclick = () => { const k = b.parentElement.dataset.k, v = isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v; this.metti(['livello', 'auto', 'vista', 'mouse', 'verso'].includes(k) ? { [k]: v } : { [k]: v, livello: 'mia' }); poi(); }); }
 }

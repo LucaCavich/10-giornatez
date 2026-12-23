@@ -1,8 +1,8 @@
 // Le piazze di Brescia costruite pezzo per pezzo: portici, cornici, colonne e finestre in vero rilievo,
 // con proporzioni prese dalle foto (dati/facciate/CREDITI.md). Tutto finisce in un'unica mesh.
 import * as T from 'three';
-import { METRO_VITTORIA, RAMPA } from './piazze-dati.js?my05t1mr';
-import { sanFaustino } from './sanfaustino.js?my05t1mr';
+import { METRO_VITTORIA, RAMPA } from './piazze-dati.js?my0dlrfp';
+import { sanFaustino } from './sanfaustino.js?my0dlrfp';
 const MAT = { marmo: 0, mattone: 1, ceppo: 2, sasso: 3, conci: 4, intonaco: 5, vetro: 6, tapparella: 7, persiana: 8, vetrina: 9, metallo: 10, buio: 11, rame: 12, piombo: 13, poste: 14, legno: 15, griglia: 16, tegole: 17, soffitto: 18, cristallo: 19 };
 const LETTERE = { A: '75755', V: '55552', U: '55557', P: '75744', O: '75557', S: '74717', T: '72222', E: '74647', L: '44447', G: '74557', R: '75765', F: '74644', I: '22222', C: '74447', M: '57755', N: '57755' };
 const BIANCO = '#e6e0d2', MARMO = '#dcd6c8', GRIGIO = '#a9a79f', CEPPO = '#a08f78', ROSSO = '#6a3029', VERDE = '#2f5a48';
@@ -199,7 +199,7 @@ export class Cantiere {
       g.cornice(6.2, .3, .28); const F = [7.4, 10.6].filter(v => v + 2 < h).flatMap(v => g.fila(n, 0, L, { y: v, w: 1.05, h: 1.85, p: .25, k: .18, ks: .06 })); g.muro(0, L, 6.3, h, 'marmo', '#e3dccb', F); for (const q of F) for (const s of [-1, 1]) g.box(q.x + s * .98 - .27, q.x + s * .98 + .27, q.y, q.y + q.h, .03, .1, 'persiana', '#24493a'); g.cornice(9.9, .16, .12, 'marmo', '#8f8f8a'); g.cornice(h - .5, .35, .5, 'marmo', MARMO, .7); };
     const yp = this.w.quota(-72, -70); portici([-73.4, -37], [-70.2, -55.2], 14.4, yp); portici([-69.4, -60.2], [-66.9, -76.9], 14.4, yp); portici([-66.9, -76.9], [-63.8, -100.3], 14.4, yp);
     portici([-76.2, -20.1], [-73.4, -37], 14.4); portici([-80.7, 11.4], [-76.2, -20.1], 14.4); portici([-84.9, 39.8], [-80.7, 11.4], 14.4);
-    { f = this.lato([-70.2, -55.2], [-69.4, -60.2], yp); f.muro(-.8, f.L + .8, 0, 20, 'marmo', BIANCO, [{ x: f.L / 2, y: 0, w: 3.4, h: 6, arco: true, p: .9, t: 'vuoto', k: .3 }]); f.cornice(6.9, .3, .4, 'marmo', MARMO, 0, -.8, f.L + .8); f.quad([-.8, 6.6, 0], [f.L + .8, 6.6, 0], [f.L + .8, 6.6, -4], [-.8, 6.6, -4], [0, -1, 0], 'soffitto', '#cfc6b4'); }
+    { f = this.lato([-70.2, -55.2], [-69.4, -60.2], yp); f.muro(-.8, f.L + .8, 0, 16.8, 'marmo', BIANCO, [{ x: f.L / 2, y: 0, w: 3.4, h: 6, arco: true, p: .9, t: 'vuoto', k: .3 }]); f.cornice(6.9, .3, .4, 'marmo', MARMO, 0, -.8, f.L + .8); f.quad([-.8, 6.6, 0], [f.L + .8, 6.6, 0], [f.L + .8, 6.6, -4], [-.8, 6.6, -4], [0, -1, 0], 'soffitto', '#cfc6b4'); }
     for (const [x, z] of [[-121, -73], [-97, -69], [-126, -56], [-101, -52]]) this.lampione(x, z);
   }
   disco(g, x, y, r, col, w) { const N = 12; for (let i = 0; i < N; i++) { const a = i / N * 6.2832, b = (i + 1) / N * 6.2832; this.tri([g.P(x, y, w), g.P(x + Math.cos(a) * r, y + Math.sin(a) * r, w), g.P(x + Math.cos(b) * r, y + Math.sin(b) * r, w)], g.N(0, 0, 1), MAT.marmo, col, [[0, 0], [1, 0], [0, 1]]); } }

@@ -1,8 +1,8 @@
 // Il resto di Brescia, fuori dal centro storico: si carica a riquadri attorno al punto scelto (dati/citta, fatti da strumenti/importa-citta.mjs).
 // Nel 1975 il terreno è la foto aerea vera; nel 1954 i campi, i boschi e i filari rilevati dal volo GAI. Quali case c'erano è una stima nostra.
 import * as T from 'three';
-import { hash, Mondo } from './mondo.js?my05t1mr';
-import { Citta, materiale, uni } from './citta.js?my05t1mr';
+import { hash, Mondo } from './mondo.js?my0dlrfp';
+import { Citta, materiale, uni } from './citta.js?my0dlrfp';
 
 export const RAGGIO = 330, LATO = 500;
 export const EPOCHE_ZONA = [

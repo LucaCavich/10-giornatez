@@ -33,7 +33,7 @@ kbd{font:inherit;font-size:.88em;background:#15130fcc;color:var(--marmo);border:
 #meta:not(:empty){display:inline-block;background:#15130fb8;padding:3px 12px 4px}#frecce span{background:#15130fb8;padding:1px 7px 2px}
 .conMappa #loggia,.conMappa #frecce,.conMappa #serie,.conMappa #tg{visibility:hidden}
 .conMappa #avviso{background:#15130fd0;padding:4px 14px}kbd.n{background:none;border:0;padding:0}
-#pulsanti,#tPausa,.perTocco,#mChiudi,#gira{display:none}#dita{position:fixed;inset:0;z-index:1}
+#pulsanti,#tPausa,.perTocco,#mChiudi{display:none}#dita{position:fixed;inset:0;z-index:1}
 /* ---------- telefono e tablet ---------- */
 .tocco{touch-action:none;overscroll-behavior:none;-webkit-touch-callout:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;--l:max(12px,env(safe-area-inset-left));--r:max(12px,env(safe-area-inset-right));--b:max(12px,env(safe-area-inset-bottom));position:fixed;inset:0}
 .tocco kbd,.tocco .com:not(.perTocco),.tocco #mappa p:not(.perTocco),.tocco #armi,.tocco #via,.tocco #dote,.tocco #eNome,.tocco #gTit{display:none}.tocco .perTocco{display:block}
@@ -57,7 +57,6 @@ kbd{font:inherit;font-size:.88em;background:#15130fcc;color:var(--marmo);border:
 .tocco #foglio{touch-action:pan-y;padding:8px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left));align-items:flex-start;-webkit-overflow-scrolling:touch}.tocco .proclama{padding:14px 18px}.tocco .proclama *{touch-action:pan-y}
 .tocco .proclama h1{font-size:34px}.tocco .proclama h2{font-size:24px}.tocco .proclama p{font-size:14px;line-height:1.35;margin:6px 0;max-width:none}.tocco .eroi{grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}.tocco .eroi canvas{aspect-ratio:1.9;object-fit:cover;object-position:50% 25%;margin-bottom:5px}.tocco .eroi b{font-size:16px}.tocco .eroi small{font-size:11.5px;line-height:1.25;margin-top:2px}.tocco .eroi small.d{padding-top:4px}.tocco .eroi button{padding-bottom:7px}.tocco .eroi button>*{margin-left:8px;margin-right:8px}.tocco .eroi canvas{margin-left:0;margin-right:0}
 .tocco .riga{position:sticky;bottom:-8px;background:var(--carta);padding:8px 0}.tocco .seg button{font-size:14px;padding:12px}.tocco .via{font-size:20px;padding:13px 24px}.tocco .com{columns:2;font-size:13px;margin-top:8px;padding-top:8px}.tocco .scelte{gap:8px;margin:10px 0}.tocco .scelte button{padding:14px}.tocco .scelte b{font-size:18px}.tocco .tab{gap:8px;margin:8px 0;grid-template-columns:repeat(4,1fr);font-size:13px}.tocco .tab b{font-size:24px}.iph{background:#fffaf0;padding:8px 12px}
-@media(orientation:portrait){.tocco #gira{display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;position:fixed;inset:0;z-index:10;border:0;background:#15130f;color:var(--marmo);font:16px/1.4 var(--sans);padding:40px}.tocco #gira b{font:400 34px/1 var(--serif)}}
 .tocco .riga>span{flex:1;font-size:13px;text-align:center}
 .tocco #tOrdina{right:var(--r)!important;bottom:calc(var(--b) + 166px)!important}
 .tocco.mappaSu #eroe,.tocco.mappaSu #ris,.tocco.mappaSu #giorno{visibility:hidden}
@@ -125,3 +124,28 @@ body.passeggio #tempo::before{content:'';position:fixed;left:0;top:0;width:620px
 .pianta{height:62vh;overflow:auto;background:#1d1913;cursor:zoom-in}.pianta img{display:block;width:100%;height:100%;object-fit:contain}.pianta.grande{cursor:zoom-out}.pianta.grande img{width:auto;height:auto;max-width:none}.alto{position:relative}.alto canvas{display:block;width:100%;max-height:60vh;object-fit:cover}.alto canvas+canvas{position:absolute;inset:0;height:100%}.alto span{position:absolute;top:10px;left:10px;background:#15130fc8;color:#fff;padding:3px 10px}.alto span+span{left:auto;right:10px}#lama{width:100%;margin:12px 0 4px;height:28px;accent-color:var(--rosso)}
 body.passeggio:has(#foglio>*) #tempo,body.passeggio:has(#foglio>*) #fotona{display:none}
 .tocco .solo{padding:8px 12px;margin:8px 0}.tocco .solo .riga{position:static;background:none;box-shadow:none}
+
+/* ---------- telefono in piedi ---------- */
+@media(orientation:portrait){
+.tocco{--t:max(10px,env(safe-area-inset-top))}
+.tocco #giorno{top:var(--t);width:150px}.tocco #eroe{top:calc(var(--t) + 52px);width:150px}.tocco #mini{top:var(--t);width:96px;height:96px}
+.tocco #tPausa{top:var(--t);right:calc(var(--r) + 104px)}.tocco #pulsanti #tVista{top:calc(var(--t) + 52px);right:calc(var(--r) + 104px)}
+.tocco #ris{top:calc(var(--t) + 118px);gap:18px}
+.tocco #loggia{top:calc(var(--t) + 160px);left:var(--l);right:var(--r);width:auto;transform:none}
+.tocco #tg{top:calc(var(--t) + 268px);width:auto;right:var(--r)}
+.tocco #boss{top:calc(var(--t) + 272px);width:min(280px,72vw)}.tocco #avviso{top:37%;width:86vw;max-width:none}.tocco #serie{top:33%}
+.tocco #compagni{top:auto;bottom:calc(var(--b) + 250px)}
+.tocco #pulsanti #tDifese,.tocco #pulsanti #tOrdina,.tocco #pulsanti #tViaggia{right:var(--r)!important}.tocco #pulsanti #tViaggia{bottom:calc(var(--b) + 172px)!important}.tocco #pulsanti #tDifese{bottom:calc(var(--b) + 222px)!important}.tocco #pulsanti #tOrdina{bottom:calc(var(--b) + 272px)!important}
+.tocco #bande{left:var(--l);transform:none;flex-direction:column;align-items:flex-start;bottom:calc(var(--b) + 172px)}
+.tocco #azione{bottom:calc(var(--b) + 326px);max-width:92vw;white-space:normal}.tocco #azione i{width:160px}
+.tocco #elenco{width:min(420px,92vw)}.tocco #lezione{top:calc(var(--t) + 160px);width:94vw}.tocco #trovata{top:calc(var(--t) + 270px)}
+.tocco .eroi,.tocco .secoli,.tocco .tab{grid-template-columns:1fr 1fr}.tocco .scelte,.tocco .due,.tocco .tre,.tocco .ieri{grid-template-columns:1fr}.tocco .com{columns:1}.tocco .anni{grid-template-columns:1fr 1fr}.tocco .posti{grid-template-columns:1fr 1fr}
+.tocco .testa{flex-direction:column;gap:4px}.tocco .testa nav{justify-content:flex-start}
+.tocco #tempo{top:var(--t);left:14px;width:calc(100vw - 86px)}.tocco #tempo strong{font-size:46px}.tocco #tempo>b{font-size:18px;margin-top:4px}.tocco #tempo p{font-size:13px}
+.tocco #tempo nav{width:94vw;bottom:var(--b)}.tocco #fotona{width:auto;left:12px;right:12px;bottom:calc(var(--b) + 110px)}.tocco #fumetto{font-size:18px;padding:10px 16px;width:88vw}
+.tocco.passeggio #tPausa{right:var(--r)}
+.tocco .seg{flex-wrap:wrap}.tocco .riga:has(>#gioca)>.seg{flex-wrap:nowrap}.tocco .voce .seg button{padding:11px 9px}
+.tocco .seg:not([hidden])~#gioca,.tocco .riga:has(>#gioca)>.seg{width:100%}.tocco .riga:has(>#gioca)>.seg button{flex:1;padding:12px 4px}.tocco .riga:has(>#gioca)>.seg:not([hidden])~span{display:none}
+.tocco #avviso{top:calc(var(--t) + 276px)}body.tocco:has(#tg:not([hidden])) #avviso{top:calc(var(--t) + 338px)}body.tocco:has(#lezione:not([hidden])) #avviso{top:calc(var(--t) + 350px)}.tocco.mappaSu #avviso{top:12vh!important}
+}
+@media(orientation:portrait) and (max-height:720px){.tocco #bande{bottom:calc(var(--b) + 84px)}.tocco #azione{bottom:calc(var(--b) + 300px)}.tocco #avviso{font-size:13.5px}.tocco #ris{top:calc(var(--t) + 112px)}.tocco #loggia{top:calc(var(--t) + 150px)}}

@@ -2,9 +2,9 @@
 //   fame     dodici concorrenti, uno solo resta in piedi; la nebbia stringe il campo
 //   ondate   zombie a ondate sempre più grosse, dentro lo stesso campo
 // Non conosce la grafica (quella sta in campo.js): gira uguale nel browser e nelle prove.
-import { Sim, DT } from './sim.js?my05t1mr';
-import { ARMI, PIATTI } from './regole.js?my05t1mr';
-import { CELLA } from './mondo.js?my05t1mr';
+import { Sim, DT } from './sim.js?my0dlrfp';
+import { ARMI, PIATTI } from './regole.js?my0dlrfp';
+import { CELLA } from './mondo.js?my0dlrfp';
 
 // Il campo: centro, metà larghezza e metà lunghezza, allineato alla piazza
 export const CAMPO = { x: -165, z: 104, U: 23, V: 46, a: .124 };

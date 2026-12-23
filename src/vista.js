@@ -1,9 +1,15 @@
 // Prima persona: sguardo, mani con l'arma, cielo. La simulazione non cambia, cambia solo da dove si guarda.
 import * as T from 'three';
-import { PORTICI } from './piazze-dati.js?my05t1mr';
-import { corpo, monta } from './attori.js?my05t1mr';
-import { uni } from './citta.js?my05t1mr';
+import { PORTICI } from './piazze-dati.js?my0dlrfp';
+import { corpo, monta } from './attori.js?my0dlrfp';
+import { uni } from './citta.js?my0dlrfp';
+import { inPiedi } from './tocco.js?my0dlrfp';
 const LIM = 1.25;
+// Ampiezza dell'inquadratura. Col telefono in piedi si allarga, e dall'alto il personaggio sale un po': sotto ci sono i pollici
+export function ottica(cam) {
+  const p = inPiedi(), io = cam.userData.prima; cam.fov = io ? (p ? 94 : 74) : p ? 52 : 40; cam.aspect = innerWidth / innerHeight;
+  if (p && !io) cam.setViewOffset(innerWidth, innerHeight, 0, innerHeight * .05, innerWidth, innerHeight); else cam.clearViewOffset(); cam.updateProjectionMatrix();
+}
 export class Vista {
   constructor(scena, cam, mondo) {
     this.cam = cam; this.w = mondo; this.a = 0; this.p = 0; this.on = false; this.rin = 0; this.passo = 0; this.arma = -1; this.occhio = new T.Vector3(); this.lati = null;
@@ -16,7 +22,7 @@ export class Vista {
           #include <colorspace_fragment>
         }` })); this.cielo.visible = false; this.cielo.renderOrder = -10; this.cielo.frustumCulled = false; scena.add(this.cielo); scena.add(cam);
   }
-  accendi(si, a) { this.on = si; this.mani.visible = this.cielo.visible = si; if (si && a !== undefined) this.a = a; this.p = 0; this.cam.fov = si ? 74 : 40; this.cam.near = si ? .07 : 5; this.cam.far = 600; this.cam.updateProjectionMatrix(); }
+  accendi(si, a) { this.on = si; this.mani.visible = this.cielo.visible = si; if (si && a !== undefined) this.a = a; this.p = 0; this.cam.userData.prima = si; this.cam.near = si ? .07 : 5; this.cam.far = 600; ottica(this.cam); }
   gira(dx, dy) { this.a -= dx; this.p = Math.max(-LIM, Math.min(LIM, this.p - dy)); }
   // avanti/destra rispetto allo sguardo -> direzione nel mondo
   verso(av, de) { const s = Math.sin(this.a), c = Math.cos(this.a); return [s * av - c * de, c * av + s * de]; }

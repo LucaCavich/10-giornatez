@@ -1,27 +1,27 @@
 import * as T from 'three';
-import { Mondo } from './mondo.js?my05t1mr';
-import { Sim, DT } from './sim.js?my05t1mr';
-import { Bot } from './bot.js?my05t1mr';
-import { Citta, uni, caricaMateriali } from './citta.js?my05t1mr';
-import { Attori, TINTE } from './attori.js?my05t1mr';
-import { Tocco, TOCCO, consiglioIphone, schermoIntero } from './tocco.js?my05t1mr';
-import { accendi, muto, suona } from './suoni.js?my05t1mr';
-import { CIVILI, TEMPO_SCELTA, ARMI, BANDE, BARRICATE, DIFESE, DIFFICOLTA, PERSONAGGI } from './regole.js?my05t1mr';
-import { Opzioni } from './opzioni.js?my05t1mr';
-import { Vista } from './vista.js?my05t1mr';
-import { Sotto } from './sotto.js?my05t1mr';
-import { LEZIONI } from './scuola.js?my05t1mr';
-import { RELIQUIA, RELIQUIE } from './reliquie.js?my05t1mr';
-import { bravo, codiceBuono, Rete } from './rete.js?my05t1mr';
-import { GARE, ORDINE, SCENARI } from './scenari.js?my05t1mr';
-import { condivisa, esc, linkSfida, migliori, nome, pulisci, reclama, riga, salva, sfida, tesori } from './classifica.js?my05t1mr';
-import { Clima } from './clima.js?my05t1mr';
-import { Arena, BotArena, CAMPO, Duello, RIPARI, SFIDANTI, Sfidante, nelMondo } from './arena.js?my05t1mr';
-import { CampoGara } from './campo.js?my05t1mr';
-import { EPOCHE, Passeggiata } from './tempo.js?my05t1mr';
-import { CENTRO, FOTO, FUORI, MAPPE, SUOLO, TUTTI } from './luoghi.js?my05t1mr';
-import { fotoAerea, indice, Trasloco } from './zone.js?my05t1mr';
-import { Epoche } from './epoche.js?my05t1mr';
+import { Mondo } from './mondo.js?my0dlrfp';
+import { Sim, DT } from './sim.js?my0dlrfp';
+import { Bot } from './bot.js?my0dlrfp';
+import { Citta, uni, caricaMateriali } from './citta.js?my0dlrfp';
+import { Attori, TINTE } from './attori.js?my0dlrfp';
+import { Tocco, TOCCO, consiglioIphone, inPiedi, schermoIntero as intero } from './tocco.js?my0dlrfp';
+import { accendi, muto, suona } from './suoni.js?my0dlrfp';
+import { CIVILI, TEMPO_SCELTA, ARMI, BANDE, BARRICATE, DIFESE, DIFFICOLTA, PERSONAGGI } from './regole.js?my0dlrfp';
+import { Opzioni } from './opzioni.js?my0dlrfp';
+import { ottica, Vista } from './vista.js?my0dlrfp';
+import { Sotto } from './sotto.js?my0dlrfp';
+import { LEZIONI } from './scuola.js?my0dlrfp';
+import { RELIQUIA, RELIQUIE } from './reliquie.js?my0dlrfp';
+import { bravo, codiceBuono, Rete } from './rete.js?my0dlrfp';
+import { GARE, ORDINE, SCENARI } from './scenari.js?my0dlrfp';
+import { condivisa, esc, linkSfida, migliori, nome, pulisci, reclama, riga, salva, sfida, tesori } from './classifica.js?my0dlrfp';
+import { Clima } from './clima.js?my0dlrfp';
+import { Arena, BotArena, CAMPO, Duello, RIPARI, SFIDANTI, Sfidante, nelMondo } from './arena.js?my0dlrfp';
+import { CampoGara } from './campo.js?my0dlrfp';
+import { EPOCHE, Passeggiata } from './tempo.js?my0dlrfp';
+import { CENTRO, FOTO, FUORI, MAPPE, SUOLO, TUTTI } from './luoghi.js?my0dlrfp';
+import { fotoAerea, indice, Trasloco } from './zone.js?my0dlrfp';
+import { Epoche } from './epoche.js?my0dlrfp';
 
 const $ = id => document.getElementById(id), Q = new URLSearchParams(location.search), foglio = $('foglio');
 const CREDITI = 'Facciate da foto su Wikimedia Commons: Torre dell\'Orologio di Gianluca Cogoli (CC BY 3.0), Santa Maria dei Miracoli di Allan Parsons (CC BY 2.0), Torre della Pallata di Photo2023 (CC BY 4.0), raddrizzate e ritagliate.';
@@ -38,13 +38,14 @@ sole.castShadow = true; sole.shadow.mapSize.setScalar(TOCCO ? 1024 : 2048); Obje
 scena.add(sole, sole.target, cielo); scena.fog = new T.Fog('#c8d2d8', 140, 420); scena.background = new T.Color('#c8d2d8');
 const lampada = new T.PointLight('#ffcf94', 0, 26, 1.4); scena.add(lampada);
 caricaMateriali(Math.min(8, R.capabilities.getMaxAnisotropy())); const clima = new Clima(scena); const citta = new Citta(mondo), attori = new Attori(scena, mondo); scena.add(citta.gruppo); attori.bandiere(mondo.rioni); attori.vie(mondo.uscite);
-function misura() { R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); attori.punti.material.uniforms.k.value = innerHeight * R.getPixelRatio() * 1.37; } addEventListener('resize', misura); misura();
+function misura() { R.setSize(innerWidth, innerHeight, false); ottica(cam); attori.punti.material.uniforms.k.value = innerHeight * R.getPixelRatio() * 1.37; } addEventListener('resize', misura); misura();
 
 let sim = null, bot = null, rivale = null, stato = 'menu', pg = Q.get('eroe') || 'juan', diff = Q.get('diff') || 'recluta', sc = SCENARI[Q.get('scenario')] && Q.get('scenario') !== 'duello' ? Q.get('scenario') : 'giornate', gara = sfida(), seme = 0, zoom = TOCCO ? .92 : 1.12, scossa = 0, superato = false, gradi = 0, acc = 0, prima = performance.now(), mapAperta = false, muta = false, bandaSel = null, tgT = 0, avT = 0;
 const regia = Q.has('regia') ? {} : null, tasti = new Set(), mouse = { x: innerWidth / 2, y: innerHeight / 2, sx: false, dx: false }, fuoco = new T.Vector3(), raggio = new T.Raycaster(), piano = new T.Plane(new T.Vector3(0, 1, 0), 0), mira = new T.Vector3();
 const dita = TOCCO ? new Tocco({ gioca: () => stato === 'gioco' && !mapAperta && sim.fase === 'gioco', sim: () => sim, pausa: () => pausa(true), mappa: () => mappa(true), elenco: t => apri(t), vista: () => vista.on ? vista : null, cambia: () => { opz.metti({ vista: vista.on ? 'alto' : 'prima' }); guarda(!vista.on); } }) : null;
 const epoche = new Epoche(scena, citta, mondo), trasloco = new Trasloco(mondo, citta, scena); const campo = new CampoGara(scena, mondo), inGara = () => GARE.includes(sc); const vista = new Vista(scena, cam, mondo), sotto = new Sotto(mondo); let rete = null, elenco = null, lontano = 1;
-const opz = new Opzioni(R, applica); function applica(o) {
+const opz = new Opzioni(R, applica), schermoIntero = () => intero(opz.o.verso); let versoP = opz.o.verso, pronto = false; function applica(o) {
+  if (pronto && o.verso !== versoP) { versoP = o.verso; intero(versoP); }
   PR = Math.min(devicePixelRatio, TOCCO ? 1.3 : 1.5) * o.nitidezza; gradi = 0; R.setPixelRatio(PR); misura(); lontano = o.orizzonte; attori.dettaglio(o.omini); attori.eff = o.effetti; clima.eff = Math.min(1, o.effetti); clima.scegli(S().clima); citta.dettagli(o.palazzi);
   const m = sole.shadow.mapSize; sole.castShadow = o.ombre > 0; if (o.ombre && m.x !== o.ombre) { m.setScalar(o.ombre); sole.shadow.map?.dispose(); sole.shadow.map = null; }
 }
@@ -53,7 +54,7 @@ const blocca = () => { if (vista.on && !dita && !document.pointerLockElement) $(
 function guarda(si) { vista.accendi(si, sim ? sim.g.a : 0); attori.prima(si); document.body.classList.toggle('prima', si); if (si) blocca(); else if (document.pointerLockElement) document.exitPointerLock(); }
 let annoP = +Q.get('anno') || 1910; const S = () => SCENARI[sc]; if (gara) { sc = gara.scenario; diff = gara.livello; }
 function ambiente() { attori.vesti(S().veste); attori.stendardo(S().bandiera); clima.scegli(S().clima); uni.uNeve.value = S().clima === 'neve' ? 1 : 0; } ambiente();
-applica(opz.o); const L0 = mondo.rioni[0]; fuoco.set(L0.x, mondo.quota(L0.x, L0.z), L0.z);
+applica(opz.o); pronto = true; const L0 = mondo.rioni[0]; fuoco.set(L0.x, mondo.quota(L0.x, L0.z), L0.z);
 
 // ---------- ritratti dei personaggi per il menu ----------
 function ritratti() {
@@ -90,7 +91,7 @@ function guida() {
   const K = (k, t) => `<div><kbd>${k}</kbd> ${t}</div>`; foglietto('Come si gioca', `<div class="tre"><div><b>Vinci se</b>la Loggia è ancora in piedi dopo l'ultima giornata. Ogni scenario aggiunge un suo obiettivo, scritto in alto.</div><div><b>Perdi se</b>la barra della Loggia arriva a zero, finisci le vite o muoiono troppi civili.</div><div><b>Ogni giornata</b>libera un rione, fai partire i civili, lascia qualcuno di guardia. All'alba scegli un vantaggio.</div></div>
   <h2>A cosa servono le tre risorse</h2><div class="tre ris"><div><b>Materiali</b>Barricate, difese fisse e riparazioni. Arrivano da casse, Pallata, Carmine, Zanardelli e Brusato.</div><div><b>Munizioni</b>Doppietta, mitraglietta, bombe e volontari. La pistola non ne consuma. Arrivano da casse, Vittoria, San Faustino, Magenta, Martiri e Castello.</div><div><b>Memoria</b>Risveglia i bresciani del 1849, che combattono per te. Cresce battendo nemici e tenendo Tito Speri, piazza Paolo VI e il Foro.</div></div>
   <h2>Chi difende mentre sei via</h2><div class="tre">${DIFESE.map(d => `<div><b>${d.nome}</b>${d.desc}. ${costo(d.costo)}.</div>`).join('')}<div><b>Le bande</b>Seguono, restano, attaccano o difendono da sole dove serve. Si comandano ${dita ? 'dal pulsante Ordini' : 'con F'}.</div><div><b>Barricate</b>Chiudono una via e rallentano le orde. Si rinforzano due volte.</div><div><b>Viaggi</b>Dalle fermate con la M prendi la metro, dalle tue bandiere passi nei canali sotterranei.</div></div>
-  <h2>Comandi</h2>${dita ? `<div class="com perTocco"><div><b>Pollice sinistro</b>: muoviti. Spingi a fondo per correre</div><div><b>Mira e tiro</b> sono automatici. Trascina a destra per mirare tu o, in prima persona, per girarti</div><div><b>Barricata</b>: tieni premuto per vederla, trascina per girarla, lascia per alzarla</div><div><b>Civili</b>: tocca la scritta blu in alto per farli partire</div><div><b>Riparare</b>: fermati accanto, senza nemici vicini</div><div><b>Ordini, Difese, Viaggia</b>: compaiono quando servono</div><div><b>Mappa</b>: tocca quella piccola</div></div>` : `<div class="com">${K('W A S D', 'muoviti, con <kbd>Maiusc</kbd> corri')}${K('Clic', 'spara')}${K('Spazio', 'o clic destro: lama')}${K('1 2 3', 'cambia arma')}${K('G', 'bomba')}${K('Q', 'dote speciale')}${K('B', 'tieni premuto per vedere la barricata, rilascia per alzarla')}${K('R', 'difese fisse')}${K('E', 'tieni premuto: ripara, rinforza')}${K('X', 'tieni premuto: smonta, o lascia un rione')}${K('C', 'fai partire i civili')}${K('4 5 6', 'risveglia una banda (memoria)')}${K('7', 'arma cinque civili (munizioni)')}${K('F', 'ordini alle bande')}${K('T', 'metro e canali')}${K('V', 'dall\'alto o in prima persona')}${K('M', 'mappa')}${K('Rotella', 'zoom')}${K('P', 'pausa')}${K('N', 'muto')}</div>`}`, 'guida'); $('chiudi').onclick = menu;
+  <h2>Comandi</h2>${dita ? `<div class="com perTocco"><div><b>In piedi o sdraiato</b>: il telefono funziona in verticale e in orizzontale. Il verso si blocca quando parti; per cambiarlo, Grafica e visuale.</div><div><b>Pollice sinistro</b>: muoviti. Spingi a fondo per correre</div><div><b>Mira e tiro</b> sono automatici. Trascina a destra per mirare tu o, in prima persona, per girarti</div><div><b>Barricata</b>: tieni premuto per vederla, trascina per girarla, lascia per alzarla</div><div><b>Civili</b>: tocca la scritta blu in alto per farli partire</div><div><b>Riparare</b>: fermati accanto, senza nemici vicini</div><div><b>Ordini, Difese, Viaggia</b>: compaiono quando servono</div><div><b>Mappa</b>: tocca quella piccola</div></div>` : `<div class="com">${K('W A S D', 'muoviti, con <kbd>Maiusc</kbd> corri')}${K('Clic', 'spara')}${K('Spazio', 'o clic destro: lama')}${K('1 2 3', 'cambia arma')}${K('G', 'bomba')}${K('Q', 'dote speciale')}${K('B', 'tieni premuto per vedere la barricata, rilascia per alzarla')}${K('R', 'difese fisse')}${K('E', 'tieni premuto: ripara, rinforza')}${K('X', 'tieni premuto: smonta, o lascia un rione')}${K('C', 'fai partire i civili')}${K('4 5 6', 'risveglia una banda (memoria)')}${K('7', 'arma cinque civili (munizioni)')}${K('F', 'ordini alle bande')}${K('T', 'metro e canali')}${K('V', 'dall\'alto o in prima persona')}${K('M', 'mappa')}${K('Rotella', 'zoom')}${K('P', 'pausa')}${K('N', 'muto')}</div>`}`, 'guida'); $('chiudi').onclick = menu;
 }
 const costo = c => Object.entries(c).map(([k, v]) => `${v} ${k}`).join(', ');
 async function museo() {
@@ -152,7 +153,7 @@ addEventListener('keydown', e => {
 addEventListener('keyup', e => { tasti.delete(e.code); if (e.code === 'KeyB' && stato === 'gioco' && sim.fase === 'gioco' && !mapAperta) sim.costruisci(); });
 addEventListener('blur', () => { tasti.clear(); mouse.sx = mouse.dx = false; if (!bot && !rete) pausa(true); });
 document.addEventListener('visibilitychange', () => { if (document.hidden && !bot && !rete) pausa(true); }); document.addEventListener('fullscreenchange', () => { if (TOCCO && !document.fullscreenElement && !bot) pausa(true); });
-const dritto = matchMedia('(orientation:portrait)'); if (TOCCO) dritto.addEventListener('change', () => { if (dritto.matches) pausa(true); }); $('gira').onclick = schermoIntero; $('mChiudi').onclick = () => mappa(false);
+if (dita) matchMedia('(orientation:portrait)').addEventListener('change', () => { dita.lascia(); if (mapAperta) mappa(true); }); $('mChiudi').onclick = () => mappa(false);
 addEventListener('mousemove', e => { if (vista.on && stato === 'gioco' && !mapAperta) { if (document.pointerLockElement || e.buttons) vista.gira(e.movementX * .0022 * opz.o.mouse, e.movementY * .0022 * opz.o.mouse); mouse.x = innerWidth / 2; mouse.y = innerHeight / 2; return; } mouse.x = e.clientX; mouse.y = e.clientY; });
 let preso = false; // il browser annuncia il rilascio del mouse anche se non l'aveva mai preso: in quel caso niente pausa
 document.addEventListener('pointerlockchange', () => { const era = preso; preso = !!document.pointerLockElement; if (era && !preso && vista.on && stato === 'gioco' && !mapAperta && !bot && sim.fase === 'gioco') pausa(true); }); addEventListener('contextmenu', e => e.preventDefault());
@@ -334,7 +335,7 @@ const FRECCIA = a => `<svg viewBox="-13 -13 26 26"><path d="M11 0 L-7 -8 L-3 0 L
 // Le frecce attorno al giocatore dicono sempre dov'è l'azione
 function freccia(id, o, testo, vicino = 24) {
   const e = $(id), g = sim.g; if (!o || g.morto) { e.hidden = true; return; } const X = o.x - g.x, Z = (o.z - g.z) * .84, d = Math.hypot(o.x - g.x, o.z - g.z); if (d < vicino) { e.hidden = true; return; }
-  const a = vista.on ? Math.atan2(o.x - g.x, o.z - g.z) * -1 + vista.a - Math.PI / 2 : Math.atan2(Z, X), r = { fMeta: .36, fSos: .43, fNem: .29, fCas: .36 }[id] * innerHeight; e.hidden = false; e.style.left = innerWidth / 2 + Math.cos(a) * r * 1.25 + 'px'; e.style.top = innerHeight / 2 + Math.sin(a) * r * .82 + 'px'; e.innerHTML = `${FRECCIA(a)}<span>${testo} ${Math.round(d)} m</span>`;
+  const a = vista.on ? Math.atan2(o.x - g.x, o.z - g.z) * -1 + vista.a - Math.PI / 2 : Math.atan2(Z, X), r = { fMeta: .36, fSos: .43, fNem: .29, fCas: .36 }[id] * innerHeight, p = inPiedi(); e.hidden = false; e.style.left = innerWidth / 2 + Math.cos(a) * (p ? Math.min(innerWidth * .36, r) : r * 1.25) + 'px'; e.style.top = (p ? Math.max(290, innerHeight * .45 + Math.sin(a) * r * .42) : innerHeight / 2 + Math.sin(a) * r * .82) + 'px'; e.innerHTML = `${FRECCIA(a)}<span>${testo} ${Math.round(d)} m</span>`;
 }
 const segna = () => [sim.g, ...sim.gio.filter(o => o !== sim.g)].map(o => o.vinti | 0).join(' a ');
 function gara_(g) {
@@ -466,10 +467,10 @@ function giro(ora, nascosto) {
     }
     const al = Math.min(1, acc / DT); for (const l of [sim.nemici, sim.alleati, sim.civ, sim.gente || [], sim.mezzi || [], sim.asino ? [...sim.gio, sim.asino] : sim.gio]) for (const e of l) { const salto = e.ox === undefined || Math.hypot(e.x - e.ox, e.z - e.oz) > 4; e.rx = salto ? e.x : e.ox + (e.x - e.ox) * al; e.rz = salto ? e.z : e.oz + (e.z - e.oz) * al; }
     const g = sim.g, ax = bot || dita ? 0 : (mouse.x / innerWidth - .5) * 9, az = bot || dita ? 0 : (mouse.y / innerHeight - .5) * 7, k = 1 - Math.exp(-dt * 9), y = mondo.quota(g.rx, g.rz); if (Math.hypot(g.rx - fuoco.x, g.rz - fuoco.z) > 60) fuoco.set(g.rx, y, g.rz); fuoco.x += (g.rx + ax - fuoco.x) * k; fuoco.z += (g.rz + az - fuoco.z) * k; fuoco.y += (y - fuoco.y) * k;
-    scossa = Math.max(0, scossa - dt * 2.2); const s = scossa * .9; if (vista.on) { if (!g.viaggio) fuoco.set(g.rx, y, g.rz); vista.scegli(g.arma, PERSONAGGI[g.idP].veste.giacca, PERSONAGGI[g.idP].veste.pelle); vista.aggiorna(g, dt, scossa, { su: cielo.color, giu: scena.fog.color, sole: dirSole }); } else { cam.position.set(fuoco.x + (Math.random() - .5) * s, fuoco.y + 33 * zoom, fuoco.z + 21 * zoom + (Math.random() - .5) * s); cam.lookAt(fuoco.x, fuoco.y + 1, fuoco.z); cam.updateMatrixWorld(); }
-    if (vista.on) uni.uGio.value.set(1e6, 1e6, 1e6); else uni.uGio.value.set(g.rx, y, g.rz); uni.uRaggio.value = 46 * zoom; campo.aggiorna(sim, dt); epoche.aggiorna(sim, dt); attori.aggiorna(sim, stato === 'gioco' ? dt : dt * .3, cam, uni.uT.value);
+    scossa = Math.max(0, scossa - dt * 2.2); const s = scossa * .9, Z = zoom * (inPiedi() ? 1.25 : 1); if (vista.on) { if (!g.viaggio) fuoco.set(g.rx, y, g.rz); vista.scegli(g.arma, PERSONAGGI[g.idP].veste.giacca, PERSONAGGI[g.idP].veste.pelle); vista.aggiorna(g, dt, scossa, { su: cielo.color, giu: scena.fog.color, sole: dirSole }); } else { cam.position.set(fuoco.x + (Math.random() - .5) * s, fuoco.y + 33 * Z, fuoco.z + 21 * Z + (Math.random() - .5) * s); cam.lookAt(fuoco.x, fuoco.y + 1, fuoco.z); cam.updateMatrixWorld(); }
+    if (vista.on) uni.uGio.value.set(1e6, 1e6, 1e6); else uni.uGio.value.set(g.rx, y, g.rz); uni.uRaggio.value = 46 * Z; campo.aggiorna(sim, dt); epoche.aggiorna(sim, dt); attori.aggiorna(sim, stato === 'gioco' ? dt : dt * .3, cam, uni.uT.value);
     const f = attori.fant, p = (tasti.has('KeyB') || dita?.barr) && !g.morto ? sim.progetto() : null; f.visible = !!p; if (p) { f.position.set(p.x, mondo.quota(p.x, p.z) + .8, p.z); f.rotation.y = -Math.atan2(p.dz, p.dx); f.scale.set(p.len, 1.6, 1.2); f.material.color.set(p.ok ? '#6fd3ff' : '#ff4a2a'); } else if (elenco === 'difese') { const p = sim.postoDifesa(); f.visible = true; f.position.set(p.x, mondo.quota(p.x, p.z) + .8, p.z); f.rotation.y = 0; f.scale.set(1.5, 1.6, 1.5); f.material.color.set(p.ok ? '#6fd3ff' : '#ff4a2a'); }
-    luce(sim.passeggio ? sim.E.luce : sim.arena ? .3 : sim.sc.cielo === 'notte' ? (sim.giorno + sim.tg / sim.sc.durata) / sim.sc.giornate.length : sim.tg / sim.sc.durata, !!sim.G.nebbia); clima.aggiorna(fuoco, vista.on ? 26 : 34 * zoom, dt); hud(dt); if (sim.g.viaggio && !(sim.g.viaggio.attesa > 0)) { sotto.disegna(R, scena, cam, sim.g.viaggio, sim.g, vista, dt, partito); return; }
+    luce(sim.passeggio ? sim.E.luce : sim.arena ? .3 : sim.sc.cielo === 'notte' ? (sim.giorno + sim.tg / sim.sc.durata) / sim.sc.giornate.length : sim.tg / sim.sc.durata, !!sim.G.nebbia); clima.aggiorna(fuoco, vista.on ? 26 : 34 * Z, dt); hud(dt); if (sim.g.viaggio && !(sim.g.viaggio.attesa > 0)) { sotto.disegna(R, scena, cam, sim.g.viaggio, sim.g, vista, dt, partito); return; }
   }
   regia?.cam?.(cam, sim, fuoco); R.render(scena, cam);
 }

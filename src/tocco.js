@@ -1,17 +1,20 @@
 // Comandi per telefono e tablet. Pollice sinistro: movimento (a fondo corri). Mira e tiro sono automatici;
 // trascinando a destra si mira a mano. I pulsanti che non servono in quel momento non si vedono.
-import { ARMI } from './regole.js?my05t1mr';
+import { ARMI } from './regole.js?my0dlrfp';
 const $ = id => document.getElementById(id), Q = new URLSearchParams(location.search);
 // A chi si mira: i nemici, oppure gli altri giocatori se è un duello
 const bersagli = sim => sim.duello ? sim.gio.filter(o => o !== sim.g && sim.inCampo(o)) : sim.nemici;
 export const TOCCO = Q.has('tocco') || matchMedia('(hover:none) and (pointer:coarse)').matches;
 const IPHONE = /iPhone|iPod/.test(navigator.userAgent), APP = matchMedia('(display-mode:fullscreen),(display-mode:standalone)').matches || navigator.standalone;
 export const consiglioIphone = TOCCO && IPHONE && !APP;
-// Schermo intero e orizzontale. Vale solo dentro a un tocco; dove il browser non lo permette (iPhone) non succede niente
-export async function schermoIntero() {
-  if (!TOCCO) return; const d = document.documentElement;
+// Telefono in piedi: inquadratura più larga, pulsanti e scritte in un'altra disposizione (stile.css)
+export const inPiedi = () => TOCCO && innerHeight > innerWidth;
+// Schermo intero, bloccato nel verso scelto ('auto' = come si tiene il telefono adesso, così non si gira per sbaglio a metà partita).
+// Vale solo dentro a un tocco; dove il browser non lo permette (iPhone) non succede niente
+export async function schermoIntero(verso = 'auto') {
+  if (!TOCCO) return; const d = document.documentElement, dritto = inPiedi();
   try { if (!document.fullscreenElement && !APP) await Promise.race([new Promise(r => setTimeout(r, 1200)), d.requestFullscreen?.({ navigationUI: 'hide' }) ?? d.webkitRequestFullscreen?.()]); } catch { /* non permesso */ }
-  try { await screen.orientation?.lock?.('landscape'); } catch { /* non permesso */ }
+  try { await screen.orientation?.lock?.(verso === 'alto' || (verso === 'auto' && dritto) ? 'portrait' : 'landscape'); } catch { /* non permesso */ }
 }
 const RAGGIO = 44, CORSA = 66, MAX = 80;
 export class Tocco {
