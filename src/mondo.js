@@ -1,6 +1,6 @@
 // Mondo di gioco: trasforma la mappa in una griglia calpestabile. Nessuna dipendenza dalla grafica.
-import { RELIQUIE } from './reliquie.js?mxzl6g0d';
-import { ritocca, PORTICI, fascia, METRO_VITTORIA, RAMPA } from './piazze-dati.js?mxzl6g0d';
+import { RELIQUIE } from './reliquie.js?mxzwxsaw';
+import { ritocca, PORTICI, fascia, METRO_VITTORIA, RAMPA } from './piazze-dati.js?mxzwxsaw';
 export const CELLA = 1.5;
 export const hash = n => { let h = Math.imul(n | 0, 2654435761) >>> 0; h ^= h >>> 15; h = Math.imul(h, 2246822519) >>> 0; return ((h ^ (h >>> 13)) >>> 0) / 4294967296; };
 
@@ -53,7 +53,7 @@ export const PORTE = [
 
 export class Mondo {
   constructor(m) {
-    ritocca(m);
+    if (!m.zona) ritocca(m); // le piazze rifatte a mano stanno solo nel centro
     this.m = m;
     [this.x0, this.z0, this.x1, this.z1] = m.box;
     this.W = Math.ceil((this.x1 - this.x0) / CELLA); this.H = Math.ceil((this.z1 - this.z0) / CELLA);
@@ -82,6 +82,7 @@ export class Mondo {
   }
   // Le quote pubbliche hanno un punto ogni 15 m e "sciolgono" le mura: qui si ricostruiscono i salti veri
   rilievo() {
+    if (this.m.zona) { this.cinta = []; this.mastio = []; this.varchi = []; this.ril = null; return; }
     const o = this.m.orig, X0 = (CAST0.lon - o.lon) * o.mlon, Z0 = -(CAST0.lat - o.lat) * o.mlat, met = l => l.map(([a, b]) => [X0 + a * 1e-5 * o.mlon, Z0 + b * 1e-5 * o.mlat]);
     const c1 = this.cinta = met(CINTA), c2 = this.mastio = met(MASTIO), xs = c1.map(p => p[0]), zs = c1.map(p => p[1]), p = 1.5;
     const R = { p, x0: Math.min(...xs) - 24, z0: Math.min(...zs) - 24, x1: Math.max(...xs) + 24, z1: Math.max(...zs) + 24 };
@@ -144,9 +145,9 @@ export class Mondo {
     const { m, g } = this;
     for (const e of m.edifici) this.riempi([e.p, ...(e.b || [])], c => { g[c] = 1; });
     for (const w of m.muri) this.linea(w.p, w.m ? 1 : .5, c => { if (!g[c]) g[c] = 2; });
-    for (const r of [this.cinta, this.mastio]) this.linea([...r, r[0]], 1.2, c => { if (!g[c]) g[c] = 2; });
+    for (const r of [this.cinta, this.mastio]) if (r.length) this.linea([...r, r[0]], 1.2, c => { if (!g[c]) g[c] = 2; });
     for (const a of m.acqua) this.riempi([a], c => { if (!g[c]) g[c] = 4; });
-    for (const q of PORTICI) this.riempi([fascia(q)], c => { g[c] = 0; }); // i portici delle piazze si attraversano davvero
+    if (!m.zona) for (const q of PORTICI) this.riempi([fascia(q)], c => { g[c] = 0; }); // i portici delle piazze si attraversano davvero
     // le strade aprono varchi: larghi nei passaggi coperti e nei muri, minimi se sfiorano un edificio
     for (const s of m.strade) {
       if (s.g) this.linea(s.p, Math.max(1.5, s.l / 2), c => { g[c] = 0; });
@@ -159,8 +160,8 @@ export class Mondo {
       this.linea(s.p, giro ? s.l / 2 : s.l / 2 + 4, c => { if (giro || !this.via[c]) this.via[c] = id; });
     }
     for (const p of m.piazze) if (p.n) { if (!nomi.has(p.n)) { nomi.set(p.n, this.nomi.length); this.nomi.push(p.n); } const id = nomi.get(p.n); this.riempi([p.p], c => { this.via[c] = id; }); }
-    for (const { a, b, l } of [METRO_VITTORIA, RAMPA]) this.linea([a, b], l / 2, c => { g[c] = 2; });
-    const [lx, lz] = this.xy(RIONI[0]);
+    if (!m.zona) for (const { a, b, l } of [METRO_VITTORIA, RAMPA]) this.linea([a, b], l / 2, c => { g[c] = 2; });
+    const [lx, lz] = m.zona ? [(this.x0 + this.x1) / 2, (this.z0 + this.z1) / 2] : this.xy(RIONI[0]);
     this.parcheggia();
     // tieni solo ciò che si raggiunge a piedi da piazza della Loggia
     const visto = new Uint8Array(g.length), q = [this.vicino(lx, lz)]; visto[q[0]] = 1;

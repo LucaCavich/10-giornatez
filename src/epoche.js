@@ -1,10 +1,10 @@
 // L'aspetto delle epoche: cosa si vede e cosa no, il quartiere delle Pescherie, banchi, tram, automobili e abiti.
 import * as T from 'three';
-import { Cantiere, BIANCO, MARMO } from './piazze.js?mxzl6g0d';
-import { uni } from './citta.js?mxzl6g0d';
-import { hash } from './mondo.js?mxzl6g0d';
-import { nuovi } from './tempo.js?mxzl6g0d';
-import { monta, base, chioma, corpo, eroe, Folla, CIVILI } from './attori.js?mxzl6g0d';
+import { Cantiere, BIANCO, MARMO } from './piazze.js?mxzwxsaw';
+import { uni } from './citta.js?mxzwxsaw';
+import { hash } from './mondo.js?mxzwxsaw';
+import { nuovi } from './tempo.js?mxzwxsaw';
+import { monta, base, chioma, corpo, eroe, Folla, CIVILI } from './attori.js?mxzwxsaw';
 
 const P = ['#e0b08e', '#d2a07c', '#edc4a6', '#c98f64'], occhi = [[0, '#241c16', .036, .042, .03, -.065, 1.69, .158], [0, '#241c16', .036, .042, .03, .065, 1.69, .158]], baffi = c => [0, c, .17, .04, .05, 0, 1.605, .17];
 const gonna = (c, giu = .05, l = .72) => [[0, c, l, .98 - giu, l * .92, 0, giu + (.98 - giu) / 2, 0, 'gonna'], [0, c, l * 1.03, .06, l * .95, 0, giu + .05, 0, 'cil', 1]];
@@ -22,6 +22,7 @@ const ABITI = {
 };
 const DIVISA = corpo([...base('#e9e7dc', '#5b7ca3', P[2]), ...occhi, [0, '#c9c4b0', .09, .8, .37, -.1, 1.14, 0], [0, '#c9c4b0', .09, .8, .37, .12, 1.14, 0], [0, '#17171a', .36, .34, .36, 0, 1.98, 0, 'cil'], [0, '#e8c14a', .1, .1, .04, 0, 1.98, .18], [0, '#111', .34, .03, .16, 0, 1.82, .16], baffi('#7a5a34'), [4, '#3a2615', .06, 1.5, .06, .4, 1.1, .1], [4, '#cfd4da', .02, .45, .02, .4, 2.05, .1]]);
 const TUTA = U('#f0eee6', '#f0eee6', P[1], pz(0, '#b3161a', .3, .1, .39, 0, 1.3, 0), coppola('#f0eee6')), OSTE = U('#e9e2cf', '#4a4238', P[0], pz(0, '#f4f0e4', .46, .75, .07, 0, .85, .2), pz(0, '#7a5a3a', .4, .13, .41, 0, 1.88, 0, 'sfera'), [baffi('#3a2412')]);
+ABITI[1954] = ABITI[1955]; ABITI[1975] = [...ABITI[1955].slice(0, 3), ...ABITI[2026].slice(0, 4)];
 const bimbo = (g, c) => U(g, c, P[2], coppola('#5a5348'), chioma('#4a2f1c')), BIMBI = { 1849: bimbo('#8a7a5a', '#5a4a38'), 1910: bimbo('#3a4a6a', '#3a4a6a'), 1932: bimbo('#6a6a6a', '#4a4a4a'), 1955: bimbo('#c9473f', '#33507a'), 2026: U('#3fa0d8', '#33415c', P[2], chioma('#4a2f1c'), pz(0, '#f2b21b', .34, .4, .2, 0, 1.2, -.24)) };
 
 class Banco { // sistema locale di un oggetto: x avanti-indietro lungo a, z di lato, y in alto
@@ -81,13 +82,13 @@ export class Epoche {
   binari(c, P) { for (let i = 0; i + 1 < P.length; i++) { const [a, b] = [P[i], P[i + 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L]; for (let t = 0; t < L; t += 2) for (const s of [-.72, .72]) { const p = (T_, S) => { const x = a[0] + u[0] * T_ - u[1] * S, z = a[1] + u[1] * T_ + u[0] * S; return [x, this.w.quota(x, z) + .03, z]; }, t1 = Math.min(L, t + 2); c.quad([p(t, s - .04), p(t1, s - .04), p(t1, s + .04), p(t, s + .04)], [0, 1, 0], 10, '#6d6a62', [[0, 0], [1, 0], [1, 1], [0, 1]]); } }
     for (let i = 0; i < P.length; i++) { const [x, z] = P[i], y = this.w.quota(x, z) + 5.45; if (i) { const [X, Z] = P[i - 1], L = Math.hypot(X - x, Z - z), g = c.lato([x, z], [X, Z], 0, false); g.box(0, L, y - .015, y + .015, -.015, .015, 'metallo', '#1b1c1a', 1); } } }
   imposta(sim) { // sim = passeggiata in corso, oppure null per tornare alla città di oggi
-    const a = sim ? sim.E.anno : 2026, v = this.ci.parti; this.att = !!sim; uni.uEpoca.value = a; for (const [n, si] of Object.entries({ novecento: a > 1930, oggi: a > 2000, bigio: a > 1930 && a < 1945, attico: a < 1914, cupola: a > 1914 })) if (v[n]) v[n].visible = si; this.ci.auto.visible = this.ci.tavolini.visible = a > 2000; this.ci.togli(a < 1929 ? nuovi(this.w) : []);
+    const a = sim ? sim.E.anno : 2026, v = this.ci.parti; this.att = !!sim; uni.uEpoca.value = a; for (const [n, si] of Object.entries({ novecento: a > 1930, oggi: a > 2000, bigio: a > 1930 && a < 1945, attico: a < 1914, cupola: a > 1914 })) if (v[n]) v[n].visible = si; this.ci.auto.visible = this.ci.tavolini.visible = a > 2000; if (this.w.m.zona) { if (sim) this.ci.epoca(a, sim.tolte); } else this.ci.togli(a < 1929 ? nuovi(this.w) : []);
     this.g.traverse(o => { if (o.isMesh) o.geometry.dispose(); }); this.g.clear(); this.m = []; for (const f of Object.values(this.f)) { this.s.remove(f.m); f.g.dispose(); f.m.dispose(); } this.f = {}; const st = document.getElementById('scena').style; st.filter = sim ? sim.E.filtro : ''; if (!sim) return;
     if (this.w.case.length) for (let i = 0; i < this.w.case.length; i += 24) { const c = this.cantiere(); for (const h of this.w.case.slice(i, i + 24)) this.casa(c, h); const m = this.mesh(c); m.geometry.computeBoundingSphere(); this.g.add(m); }
     const c = this.cantiere(); for (const q of sim.arredi) COSE[q.tipo]?.(new Banco(c, q.x, this.w.quota(q.x, q.z), q.z, q.a), q); for (const m of sim.mezzi) if (m.tipo === 'tram') this.binari(c, m.p); this.g.add(this.mesh(c));
     for (const m of sim.mezzi) { const k = this.cantiere(); MEZZI[m.tipo](new Banco(k, 0, 0, 0, 0)); const o = this.mesh(k); this.g.add(o); this.m.push(o); }
     if (a > 1930 && a < 1945) { const V = '#f6f2ea', m = new T.Mesh(monta(corpo(base(V, V, V, 1.12).filter(p => p[4] > .1 || p[2] > .15).map(p => Object.assign([...p], { 1: V, b: p.b }))), 1), new T.MeshLambertMaterial({ vertexColors: true })), [x, z] = [-183.4, 107.6]; m.scale.setScalar(3.6); m.position.set(x, this.w.quota(x, z) + 2.2, z); m.rotation.y = 1.45; m.castShadow = m.receiveShadow = true; this.g.add(m); }
-    const N = (k, g, n) => { const f = this.f[k] = new Folla(g, n, this.s, 0, 'civile'); f.o.visible = false; }; ABITI[a].forEach((g, i) => N(i, g, 60)); N('bimbo', BIMBI[a], 24); if (a === 1849) N('divisa', DIVISA, 24); if (a === 1955) N('tuta', TUTA, 16); if (a < 1950) N('oste', OSTE, 24); this.n = ABITI[a].length; this.lunghe = new Set(ABITI[a].map((g, i) => g.pezzi.some(p => p[8] === 'gonna') ? i : -1));
+    const N = (k, g, n) => { const f = this.f[k] = new Folla(g, n, this.s, 0, 'civile'); f.o.visible = false; }; ABITI[a].forEach((g, i) => N(i, g, 60)); N('bimbo', BIMBI[a] || BIMBI[1955], 24); if (a === 1849) N('divisa', DIVISA, 24); if (a === 1955) N('tuta', TUTA, 16); if (a < 1950) N('oste', OSTE, 24); this.n = ABITI[a].length; this.lunghe = new Set(ABITI[a].map((g, i) => g.pezzi.some(p => p[8] === 'gonna') ? i : -1));
   }
   aggiorna(sim, dt) {
     if (!this.att || !sim.passeggio) return; for (const k in this.f) this.f[k].inizio();

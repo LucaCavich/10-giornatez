@@ -1,13 +1,10 @@
 // Passeggiata nel tempo: la stessa Brescia in cinque anni diversi, senza nemici. Qui i dati e la vita della gente, in src/epoche.js l'aspetto.
-import { Sim, DT } from './sim.js?mxzl6g0d';
-import { hash } from './mondo.js?mxzl6g0d';
-import { METRO_VITTORIA, RAMPA } from './piazze-dati.js?mxzl6g0d';
+import { Sim, DT } from './sim.js?mxzwxsaw';
+import { hash } from './mondo.js?mxzwxsaw';
+import { METRO_VITTORIA, RAMPA } from './piazze-dati.js?mxzwxsaw';
 
-export const POSTI = {
-  vittoria: { nome: 'Piazza della Vittoria', x: -168, z: 108, sx: -165, sz: 128, a: Math.PI },
-  loggia: { nome: 'Piazza della Loggia', x: -112, z: -68, sx: -98, sz: -64, a: -Math.PI / 2 - .15 },
-  duomo: { nome: 'Piazza del Duomo', x: -16, z: 48, sx: -29, sz: 72, a: 2.1 },
-};
+import { CENTRO, FOTO, SUOLO } from './luoghi.js?mxzwxsaw';
+import { EPOCHE_ZONA } from './zone.js?mxzwxsaw';
 // n = com'era il posto in quell'anno. "libera" = ricostruzione nostra, senza una foto a cui appoggiarsi
 export const EPOCHE = [
   { anno: 1849, titolo: 'Vigilia delle Dieci Giornate', filtro: 'sepia(.25) saturate(.9) brightness(.94)', luce: .3, n: {
@@ -21,23 +18,14 @@ export const EPOCHE = [
   { anno: 2026, titolo: 'Oggi', filtro: '', luce: .4, n: {
     vittoria: 'Sotto i piedi hai il parcheggio e accanto la fermata della metro, aperta nel 2013.', loggia: 'Il palazzo è il municipio della città.', duomo: 'Oggi si chiama piazza Paolo VI, dal papa bresciano.' } },
 ];
-// Le foto vere. p = dove si mise più o meno il fotografo e dove guardava (stima nostra)
-export const FOTO = [
-  { f: 'loggia-1902b', posto: 'loggia', anno: 1910, t: 'La Loggia con l\'attico, 22 giugno 1902', c: 'Mario Gabinio, CC BY 3.0 IT', p: [-104, -64, -1.72] },
-  { f: 'loggia-1902', posto: 'loggia', anno: 1910, t: 'Dalla Loggia verso l\'Orologio, 22 giugno 1902', c: 'Mario Gabinio, CC BY 3.0 IT', p: [-146, -71, 1.45] },
-  { f: 'loggia-tram', posto: 'loggia', anno: 1910, t: 'Il tram in piazza, tra il 1908 e il 1914', c: 'Cartolina, pubblico dominio', p: [-101, -63, -1.72] },
-  { f: 'loggia-1910', posto: 'loggia', anno: 1910, t: 'Piazza Vecchia, guida del 1910 circa', c: 'Guide Lampugnani, pubblico dominio', p: [-108, -66, -1.72] },
-  { f: 'duomo-1910', posto: 'duomo', anno: 1910, t: 'Il Duomo nuovo e la torre del Pégol, guida del 1910 circa', c: 'Guide Lampugnani, pubblico dominio', p: [-27, 80, 2.35] },
-  { f: 'vittoria-1935', posto: 'vittoria', anno: 1932, t: 'Gente della Mille Miglia sotto il Torrione, aprile 1935', c: 'Autore ignoto, pubblico dominio', p: [-178, 92, -2.4] },
-  { f: 'vittoria-1941', posto: 'vittoria', anno: 1932, t: 'Il palazzo delle Poste, cartolina del 1941', c: 'Autore ignoto, pubblico dominio', p: [-148, 78, -2.72] },
-  { f: 'vittoria-1955', posto: 'vittoria', anno: 1955, t: 'Le auto in piazza, 30 aprile 1955', c: 'Yves Debraine, pubblico dominio', p: [-160, 96, -2.9] },
-];
 export const FRASI = {
   1849: ['Hai sentito? Il Piemonte ha rotto l\'armistizio.', 'Parla piano, che quelli in divisa bianca capiscono più di quel che sembra.', 'In Castello contano i cannoni. Noi contiamo le barricate.', 'C\'è un giovane, lo Speri, che parla a tutti in piazza.', 'Pesce fresco del lago! Di oggi, massimo di ieri.', 'Se suonano le campane a martello, tu corri in Loggia.', 'Io ho nascosto due schioppi sotto la legna. Tu non hai sentito niente.', 'Dieci giorni? Ma no, durerà un pomeriggio.'],
   divisa: ['Circolare! In piazza non si sta fermi in tre.', 'Bella città. Troppe campane.', 'Il generale dice che qui sono tranquilli. Il generale non esce mai.'],
   1910: ['Va da solo, senza cavalli! Mia nonna si fa il segno della croce ogni volta.', 'Quell\'attico sulla Loggia sembra un cappello di un altro.', 'Alle Pescherie si trova tutto, anche quello che non cercavi.', 'In stazione arrivano i forestieri col libretto rosso e chiedono della Vittoria alata.', 'Mio fratello lavora il ferro in Valtrompia. Torna la domenica, nero come il tram.', 'Un bianco e una fetta di formaggella, poi si ragiona.', 'Attento alle rotaie, che ci si incastra il tacco.'],
   1932: ['Fino a poco fa qui c\'erano le Pescherie. Mia zia ci abitava, adesso sta fuori porta.', 'La statua? Noi la chiamiamo il Bigio.', 'Un grattacielo a Brescia. Mio papà non ci vuole salire.', 'Bella è bella. Ma il vicolo dove sono nato non c\'è più.', 'Hanno messo l\'orologio sulla torre: adesso arrivo in ritardo e lo so.', 'Tutto questo marmo d\'estate scotta e d\'inverno si scivola.'],
   1955: ['Quella con il numero sul muso è una Ferrari. Senti che voce.', 'C\'è un inglese, un certo Moss, con la Mercedes. Mah.', 'Brescia, Roma, Brescia. In un giorno. Io a Roma ci ho messo due giorni in treno.', 'Mio figlio ha saltato la scuola. Anche il maestro.', 'Il Bigio? È in un magazzino del Comune, da dieci anni.', 'Stanotte non dorme nessuno, tanto vale stare in piazza.', 'Ho messo via i soldi per la Seicento.'],
+  1954: ['Qui si va in bicicletta, e si torna quando fa buio.', 'Mio cugino è entrato in fabbrica. Il campo lo guarda mio padre.', 'La mattina il latte arriva ancora con il carretto.', 'Dicono che costruiranno anche da queste parti. Dicono.', 'La domenica si va in centro col vestito buono.', 'La televisione? Ce l\'hanno al bar. La guardiamo in quaranta.', 'I gelsi? Una volta c\'erano i bachi da seta in ogni cascina.'],
+  1975: ['Qui è tutto un cantiere: ogni mese spunta un tetto nuovo.', 'Ho preso la casa a rate. Quando finisco, mio figlio si sposa.', 'Dove adesso c\'è il palazzo andavo a rane.', 'La domenica senza macchine non era mica male.', 'I bambini stanno in strada finché li chiamano dal balcone.', 'La fabbrica fa tre turni. Il quarto lo fa mia moglie, a casa.', 'Il bar ha messo il biliardino. Addio compiti.'],
   2026: ['Un pirlo in piazza e passa tutto.', 'Pota, il parcheggio è pieno anche oggi.', 'La metro è comoda, ma alle otto siamo in troppi.', 'Mia nonna è nata dove adesso c\'è la piazza.', 'Il Bigio? Non parliamone, che facciamo sera.', 'Prima lo spiedo, poi le discussioni.', 'Ma sei un turista? Vai in Castello, si vede tutto.'],
 };
 // Edifici della mappa nati con la piazza, tra il 1929 e il 1932
@@ -66,12 +54,13 @@ export function pescherie(w) {
 
 export class Passeggiata extends Sim {
   constructor(w, o) {
-    super(w, o); this.passeggio = true; this.casse = []; this.code = []; this.reliquie = []; this.sos = null; this.civ = []; this.nemici = []; for (const r of this.rioni) r.preso = true; this.g.turista = true; this.g.vite = 1; this.gente = []; this.mezzi = []; this.visti = new Set(); this.eventi.length = 0;
-    const k = o.posto || 'loggia'; this.vai(k, false); this.epoca(EPOCHE.findIndex(e => e.anno === (o.anno || 1910))); this.vai(k);
+    super(w, o); this.passeggio = true; this.zona = !!w.m.zona; this.epoche = this.zona ? EPOCHE_ZONA : EPOCHE; this.casse = []; this.code = []; this.reliquie = []; this.sos = null; this.civ = []; this.nemici = []; for (const r of this.rioni) r.preso = true; this.g.turista = true; this.g.vite = 1; this.gente = []; this.mezzi = []; this.visti = new Set(); this.eventi.length = 0;
+    const k = o.posto || 'loggia', p = o.punto, y = o.anno || 1910, ie = this.epoche.reduce((b, e, i) => Math.abs(e.anno - y) < Math.abs(this.epoche[b].anno - y) ? i : b, 0), va = q => p ? this.metti(...this.strada(p), q) : this.vai(k, q); va(false); this.epoca(ie); va(true);
   }
   // cambio d'anno: si rifà la griglia, poi la gente
   epoca(i) {
-    i = Math.max(0, Math.min(EPOCHE.length - 1, i)); if (i === this.ie) return; const w = this.w, E = EPOCHE[i], a = E.anno; this.ie = i; this.E = E; w.ripristina(); w.tolti = null; w.case = [];
+    i = Math.max(0, Math.min(this.epoche.length - 1, i)); if (i === this.ie) return; const w = this.w, E = this.epoche[i], a = E.anno; this.ie = i; this.E = E; w.ripristina(); w.tolti = null; w.case = [];
+    if (this.zona) { this.epocaZona(a); return; }
     if (a < 2000) { for (const m of [METRO_VITTORIA, RAMPA]) { const dx = (m.b[0] - m.a[0]), dz = m.b[1] - m.a[1], L = Math.hypot(dx, dz); for (let t = -1; t <= L + 1; t += .7) for (let s = -m.l / 2 - 1; s <= m.l / 2 + 1; s += .7) { const c = w.i(m.a[0] + dx / L * t - dz / L * s, m.a[1] + dz / L * t + dx / L * s); if (c >= 0 && w.g[c] !== 1) w.cambia(c, 0); } }
       for (const q of w.auto) for (let z = -2.7; z <= 2.7; z += .9) for (let x = -2.7; x <= 2.7; x += .9) { const c = w.i(q.x + x, q.z + z); if (c >= 0 && w.g[c] === 3) w.cambia(c, 0); } }
     if (a < 1929) {
@@ -82,17 +71,33 @@ export class Passeggiata extends Sim {
     this.arredi = arredi(a, w); for (const q of this.arredi) if (q.r) for (let z = -q.r; z <= q.r; z += .7) for (let x = -(q.l || q.r); x <= (q.l || q.r); x += .7) { const C = Math.cos(q.a || 0), S = Math.sin(q.a || 0), c = w.i(q.x + x * C - z * S, q.z + x * S + z * C); if (c >= 0 && !w.g[c]) w.cambia(c, 3); }
     const g = this.g, c = w.vicino(g.x, g.z, 80); if (!w.libero(g.x, g.z) && c >= 0) { g.x = w.cx(c); g.z = w.cz(c); } this.popola(); this.ev('epoca', { i });
   }
-  vai(k, avvisa = true) { const p = POSTI[k], S = k === 'vittoria' && this.w.case?.length ? [SLARGO[0] + 13, SLARGO[1] + 7] : [p.sx, p.sz], c = this.w.vicino(...S, 40), g = this.g, A = S[0] === p.sx ? p.a : -1.9; g.x = this.w.cx(c); g.z = this.w.cz(c); g.a = A; if (avvisa) { this.popola(); this.ev('posto', { k, a: A }); } }
-  foto(i) { const f = FOTO[i], e = EPOCHE.findIndex(e => e.anno === f.anno), c = this.w.vicino(f.p[0], f.p[1], 20), g = this.g; g.x = this.w.cx(c); g.z = this.w.cz(c); this.epoca(e); this.popola(); this.ev('posto', { a: f.p[2] }); }
-  qui() { const g = this.g; let k = null, d = 105; for (const [n, p] of Object.entries(POSTI)) { const V = n === 'vittoria' && this.w.case?.length, D = V ? Math.min(Math.hypot(p.x + 20 - g.x, p.z - 15 - g.z), Math.hypot(SLARGO[0] - g.x, SLARGO[1] - g.z)) : Math.hypot(p.x - g.x, p.z - g.z); if (D < d) { d = D; k = n; } } return k; }
+  // Fuori dal centro: via le case che allora non c'erano, e le auto di oggi
+  epocaZona(a) {
+    const w = this.w; this.tolte = []; if (a < 2000) { w.m.edifici.forEach((e, n) => { if (!(a < 1960 ? e.c54 : e.c75)) { this.tolte.push(n); celle(w, e.p, c => { if (w.g[c] === 1) w.cambia(c, 0); }); } });
+      for (const q of w.auto) for (let z = -2.7; z <= 2.7; z += .9) for (let x = -2.7; x <= 2.7; x += .9) { const c = w.i(q.x + x, q.z + z); if (c >= 0 && w.g[c] === 3) w.cambia(c, 0); } }
+    const R = ['#9fc4b8', '#e9e2cc', '#7d99b5', '#c9b68a', '#a3392f', '#d8d4c8', '#5f7f5a']; this.arredi = []; if (a < 2000) w.auto.forEach((q, n) => { if (hash(n * 17) < (a < 1960 ? .05 : .4) && this.arredi.length < 34 && w.libero(q.x, q.z)) this.arredi.push({ tipo: 'auto50', x: q.x, z: q.z, a: q.a - Math.PI / 2, r: 1, l: 1.8, col: R[n % 7] }); });
+    for (const q of this.arredi) for (let z = -1; z <= 1; z += .7) for (let x = -1.8; x <= 1.8; x += .7) { const C = Math.cos(q.a), S = Math.sin(q.a), c = w.i(q.x + x * C - z * S, q.z + x * S + z * C); if (c >= 0 && !w.g[c]) w.cambia(c, 3); }
+    const g = this.g, c = w.vicino(g.x, g.z, 80); if (!w.libero(g.x, g.z) && c >= 0) { g.x = w.cx(c); g.z = w.cz(c); } this.popola(); this.ev('epoca', { i: this.ie });
+  }
+  uso(x, z) { const u = this.w.m.usi?.find(u => { let s = false; for (const P of u.r) if (dentro(P, x, z)) s = !s; return s; }); return u ? u.c : null; }
+  conta() { if (this.conto) return this.conto; const E = this.w.m.edifici.filter(e => e.h > 4); return this.conto = { n: E.length, c54: E.filter(e => e.c54).length, c75: E.filter(e => e.c75).length }; }
+  // Il punto di strada più vicino, con lo sguardo lungo la via: si arriva sempre in un posto da cui si vede qualcosa
+  strada(p) {
+    let b = null, bd = 130; const T = p.via && this.w.m.strade.some(s => s.n === p.via); for (const s of this.w.m.strade) if (T ? s.n === p.via : !/service|footway|steps|motorway|trunk/.test(s.c)) for (let i = 0; i + 1 < s.p.length; i++) { const [x0, z0] = s.p[i], dx = s.p[i + 1][0] - x0, dz = s.p[i + 1][1] - z0, L = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((p.x - x0) * dx + (p.z - z0) * dz) / L)), x = x0 + dx * t, z = z0 + dz * t, d = Math.hypot(x - p.x, z - p.z); if (d < bd) { bd = d; b = [x, z, Math.atan2(dx, dz)]; } }
+    return b ? [b[0], b[1], p.a || b[2]] : [p.x, p.z, p.a || 0];
+  }
+  metti(x, z, a, avvisa = true) { const c = this.w.vicino(x, z, 40), g = this.g; g.x = this.w.cx(c); g.z = this.w.cz(c); g.a = a; if (avvisa) { this.popola(); this.ev('posto', { a }); } }
+  vai(k, avvisa = true) { const p = CENTRO[k], S = k === 'vittoria' && this.w.case?.length ? [SLARGO[0] + 13, SLARGO[1] + 7] : [p.sx, p.sz], c = this.w.vicino(...S, 40), g = this.g, A = S[0] === p.sx ? p.a : -1.9; g.x = this.w.cx(c); g.z = this.w.cz(c); g.a = A; if (avvisa) { this.popola(); this.ev('posto', { k, a: A }); } }
+  foto(i) { const f = FOTO[i], e = this.epoche.findIndex(e => e.anno === f.anno); if (!f.p) { this.epoca(e); return; } const c = this.w.vicino(f.p[0], f.p[1], 20), g = this.g; g.x = this.w.cx(c); g.z = this.w.cz(c); this.epoca(e); this.popola(); this.ev('posto', { a: f.p[2] }); }
+  qui() { if (this.zona) return this.w.m.k || null; const g = this.g; let k = null, d = 105; for (const [n, p] of Object.entries(CENTRO)) { const V = n === 'vittoria' && this.w.case?.length, D = V ? Math.min(Math.hypot(p.x + 20 - g.x, p.z - 15 - g.z), Math.hypot(SLARGO[0] - g.x, SLARGO[1] - g.z)) : Math.hypot(p.x - g.x, p.z - g.z); if (D < d) { d = D; k = n; } } return k; }
 
   // ---------- la gente ----------
   popola() {
     const w = this.w, a = this.E.anno; this.gente = []; this.mezzi = []; let n = 0; const metti = (x, z, st, x2 = {}) => { const e = { x, z, a: this.rnd() * 6.28, v: 0, st, t: this.rnd() * 5, k: Math.floor(this.rnd() * 100), s: .94 + this.rnd() * .12, f: this.rnd() * 6, n: n++, ...x2 }; this.gente.push(e); return e; };
     for (const q of this.arredi) for (const p of q.gente || []) { const C = Math.cos(q.a || 0), S = Math.sin(q.a || 0); metti(q.x + p[0] * C - p[1] * S, q.z + p[0] * S + p[1] * C, 'fermo', { a: p[2] + -(q.a || 0), ...p[3] }); }
-    for (let i = 0; i < 74; i++) { const p = this.punto(6, 60); if (p) metti(p[0], p[1], 'cammina', { ragazzo: i % 9 === 0, divisa: a === 1849 && i % 8 === 1 }); }
-    for (let i = 0; i < 11; i++) { const p = this.punto(5, 45); if (!p) continue; const A = this.rnd() * 6.28, m = 2 + (this.rnd() < .4); for (let j = 0; j < m; j++) { const b = A + j * 6.2832 / m, x = p[0] + Math.sin(b) * .75, z = p[1] + Math.cos(b) * .75; if (w.libero(x, z)) metti(x, z, 'parla', { a: b + Math.PI }); } }
-    const giro = PERCORSI[a]; if (giro) for (const [k, q] of giro.entries()) this.mezzi.push({ ...q, i: 0, x: q.p[0][0], z: q.p[0][1], a: Math.atan2(q.p[1][0] - q.p[0][0], q.p[1][1] - q.p[0][1]), v: 0, sosta: k, s: q.da || 0, verso: 1 });
+    const M = this.zona ? (a < 1960 ? 16 : 30) : 74; for (let i = 0; i < M; i++) { const p = this.punto(6, 60); if (p) metti(p[0], p[1], 'cammina', { ragazzo: i % 9 === 0, divisa: a === 1849 && i % 8 === 1 }); }
+    for (let i = 0; i < (this.zona ? 4 : 11); i++) { const p = this.punto(5, 45); if (!p) continue; const A = this.rnd() * 6.28, m = 2 + (this.rnd() < .4); for (let j = 0; j < m; j++) { const b = A + j * 6.2832 / m, x = p[0] + Math.sin(b) * .75, z = p[1] + Math.cos(b) * .75; if (w.libero(x, z)) metti(x, z, 'parla', { a: b + Math.PI }); } }
+    const giro = !this.zona && PERCORSI[a]; if (giro) for (const [k, q] of giro.entries()) this.mezzi.push({ ...q, i: 0, x: q.p[0][0], z: q.p[0][1], a: Math.atan2(q.p[1][0] - q.p[0][0], q.p[1][1] - q.p[0][1]), v: 0, sosta: k, s: q.da || 0, verso: 1 });
   }
   punto(r0, r1) { const g = this.g, w = this.w; for (let k = 0; k < 14; k++) { const a = this.rnd() * 6.28, d = r0 + this.rnd() * (r1 - r0), x = g.x + Math.sin(a) * d, z = g.z + Math.cos(a) * d; if (w.libero(x, z) && w.libero(x + 1.5, z) && w.libero(x, z + 1.5)) return [x, z]; } return null; }
   prossima(e) { // un tratto dritto e libero, di preferenza davanti a sé

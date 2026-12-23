@@ -1,25 +1,27 @@
 import * as T from 'three';
-import { Mondo } from './mondo.js?mxzl6g0d';
-import { Sim, DT } from './sim.js?mxzl6g0d';
-import { Bot } from './bot.js?mxzl6g0d';
-import { Citta, uni, caricaMateriali } from './citta.js?mxzl6g0d';
-import { Attori, TINTE } from './attori.js?mxzl6g0d';
-import { Tocco, TOCCO, consiglioIphone, schermoIntero } from './tocco.js?mxzl6g0d';
-import { accendi, muto, suona } from './suoni.js?mxzl6g0d';
-import { CIVILI, TEMPO_SCELTA, ARMI, BANDE, BARRICATE, DIFESE, DIFFICOLTA, PERSONAGGI } from './regole.js?mxzl6g0d';
-import { Opzioni } from './opzioni.js?mxzl6g0d';
-import { Vista } from './vista.js?mxzl6g0d';
-import { Sotto } from './sotto.js?mxzl6g0d';
-import { LEZIONI } from './scuola.js?mxzl6g0d';
-import { RELIQUIA, RELIQUIE } from './reliquie.js?mxzl6g0d';
-import { bravo, codiceBuono, Rete } from './rete.js?mxzl6g0d';
-import { GARE, ORDINE, SCENARI } from './scenari.js?mxzl6g0d';
-import { condivisa, esc, linkSfida, migliori, nome, pulisci, reclama, riga, salva, sfida, tesori } from './classifica.js?mxzl6g0d';
-import { Clima } from './clima.js?mxzl6g0d';
-import { Arena, BotArena, CAMPO, RIPARI, nelMondo } from './arena.js?mxzl6g0d';
-import { CampoGara } from './campo.js?mxzl6g0d';
-import { EPOCHE, FOTO, Passeggiata, POSTI } from './tempo.js?mxzl6g0d';
-import { Epoche } from './epoche.js?mxzl6g0d';
+import { Mondo } from './mondo.js?mxzwxsaw';
+import { Sim, DT } from './sim.js?mxzwxsaw';
+import { Bot } from './bot.js?mxzwxsaw';
+import { Citta, uni, caricaMateriali } from './citta.js?mxzwxsaw';
+import { Attori, TINTE } from './attori.js?mxzwxsaw';
+import { Tocco, TOCCO, consiglioIphone, schermoIntero } from './tocco.js?mxzwxsaw';
+import { accendi, muto, suona } from './suoni.js?mxzwxsaw';
+import { CIVILI, TEMPO_SCELTA, ARMI, BANDE, BARRICATE, DIFESE, DIFFICOLTA, PERSONAGGI } from './regole.js?mxzwxsaw';
+import { Opzioni } from './opzioni.js?mxzwxsaw';
+import { Vista } from './vista.js?mxzwxsaw';
+import { Sotto } from './sotto.js?mxzwxsaw';
+import { LEZIONI } from './scuola.js?mxzwxsaw';
+import { RELIQUIA, RELIQUIE } from './reliquie.js?mxzwxsaw';
+import { bravo, codiceBuono, Rete } from './rete.js?mxzwxsaw';
+import { GARE, ORDINE, SCENARI } from './scenari.js?mxzwxsaw';
+import { condivisa, esc, linkSfida, migliori, nome, pulisci, reclama, riga, salva, sfida, tesori } from './classifica.js?mxzwxsaw';
+import { Clima } from './clima.js?mxzwxsaw';
+import { Arena, BotArena, CAMPO, RIPARI, nelMondo } from './arena.js?mxzwxsaw';
+import { CampoGara } from './campo.js?mxzwxsaw';
+import { EPOCHE, Passeggiata } from './tempo.js?mxzwxsaw';
+import { CENTRO, FOTO, FUORI, MAPPE, SUOLO, TUTTI } from './luoghi.js?mxzwxsaw';
+import { fotoAerea, indice, Trasloco } from './zone.js?mxzwxsaw';
+import { Epoche } from './epoche.js?mxzwxsaw';
 
 const $ = id => document.getElementById(id), Q = new URLSearchParams(location.search), foglio = $('foglio');
 const CREDITI = 'Facciate da foto su Wikimedia Commons: Torre dell\'Orologio di Gianluca Cogoli (CC BY 3.0), Santa Maria dei Miracoli di Allan Parsons (CC BY 2.0), Torre della Pallata di Photo2023 (CC BY 4.0), raddrizzate e ritagliate.';
@@ -41,7 +43,7 @@ function misura() { R.setSize(innerWidth, innerHeight, false); cam.aspect = inne
 let sim = null, bot = null, stato = 'menu', pg = Q.get('eroe') || 'juan', diff = Q.get('diff') || 'recluta', sc = SCENARI[Q.get('scenario')] && Q.get('scenario') !== 'duello' ? Q.get('scenario') : 'giornate', gara = sfida(), seme = 0, zoom = TOCCO ? .92 : 1.12, scossa = 0, superato = false, gradi = 0, acc = 0, prima = performance.now(), mapAperta = false, muta = false, bandaSel = null, tgT = 0, avT = 0;
 const regia = Q.has('regia') ? {} : null, tasti = new Set(), mouse = { x: innerWidth / 2, y: innerHeight / 2, sx: false, dx: false }, fuoco = new T.Vector3(), raggio = new T.Raycaster(), piano = new T.Plane(new T.Vector3(0, 1, 0), 0), mira = new T.Vector3();
 const dita = TOCCO ? new Tocco({ gioca: () => stato === 'gioco' && !mapAperta && sim.fase === 'gioco', sim: () => sim, pausa: () => pausa(true), mappa: () => mappa(true), elenco: t => apri(t), vista: () => vista.on ? vista : null, cambia: () => { opz.metti({ vista: vista.on ? 'alto' : 'prima' }); guarda(!vista.on); } }) : null;
-const epoche = new Epoche(scena, citta, mondo); const campo = new CampoGara(scena, mondo), inGara = () => GARE.includes(sc); const vista = new Vista(scena, cam, mondo), sotto = new Sotto(mondo); let rete = null, elenco = null, lontano = 1;
+const epoche = new Epoche(scena, citta, mondo), trasloco = new Trasloco(mondo, citta, scena); const campo = new CampoGara(scena, mondo), inGara = () => GARE.includes(sc); const vista = new Vista(scena, cam, mondo), sotto = new Sotto(mondo); let rete = null, elenco = null, lontano = 1;
 const opz = new Opzioni(R, applica); function applica(o) {
   PR = Math.min(devicePixelRatio, TOCCO ? 1.3 : 1.5) * o.nitidezza; gradi = 0; R.setPixelRatio(PR); misura(); lontano = o.orizzonte; attori.dettaglio(o.omini); attori.eff = o.effetti; clima.eff = Math.min(1, o.effetti); clima.scegli(S().clima); citta.dettagli(o.palazzi);
   const m = sole.shadow.mapSize; sole.castShadow = o.ombre > 0; if (o.ombre && m.x !== o.ombre) { m.setScalar(o.ombre); sole.shadow.map?.dispose(); sole.shadow.map = null; }
@@ -63,7 +65,7 @@ function ritratti() {
 const record = () => { try { return JSON.parse(localStorage.getItem('giornatez') || '{}'); } catch { return {}; } };
 const chiave = () => (sc === 'giornate' ? '' : sc + '-') + diff;
 function menu() { if (sc === 'duello') sc = 'giornate';
-  stato = 'menu'; guarda(false); chiudi(); mondo.ripristina(); campo.mostra(false); epoche.imposta(null); delete mondo.tolti; mondo.case = []; vista.lati = null; $('tempo').hidden = $('fumetto').hidden = $('fotona').hidden = true; attori.segnali(true); document.body.classList.remove('arena', 'passeggio'); if (sc === 'scuola') { sc = 'giornate'; ambiente(); } $('hud').hidden = true; $('dita').hidden = true; const rec = record()[chiave()], X = S();
+  trasloco.torna(); stato = 'menu'; guarda(false); chiudi(); mondo.ripristina(); campo.mostra(false); epoche.imposta(null); delete mondo.tolti; mondo.case = []; vista.lati = null; $('tempo').hidden = $('fumetto').hidden = $('fotona').hidden = true; attori.segnali(true); document.body.classList.remove('arena', 'passeggio'); if (sc === 'scuola') { sc = 'giornate'; ambiente(); } $('hud').hidden = true; $('dita').hidden = true; const rec = record()[chiave()], X = S();
   foglio.innerHTML = `<div class="proclama"><div class="testa"><h1>10 GiornateZ</h1><nav><button class="link" id="mInsieme">Gioca insieme</button><button class="link" id="mGuida">Come si gioca</button><button class="link" id="mOpz">Grafica e visuale</button><button class="link" id="mTes">Oggetti nascosti</button><button class="link" id="cla">Classifica</button></nav></div>
   ${rete ? '' : `<button class="scuola${fattaScuola() ? ' fatta' : ''}" id="mScuola"><b>${fattaScuola() ? 'Ripassa l\'addestramento' : 'Prima volta? Parti dall\'addestramento'}</b><span>12 lezioni brevi, cinque minuti, nessuna fretta.</span></button>`}
   ${gara ? `<p class="gara"><b>${esc(gara.nome)}</b> ti sfida: ${gara.punti.toLocaleString('it')} punti in «${SCENARI[gara.scenario].nome}», ${DIFFICOLTA[gara.livello].nome}. Stessa partita, stesse ondate. <button class="link" id="noGara">Lascia perdere</button></p>` : ''}
@@ -73,7 +75,7 @@ function menu() { if (sc === 'duello') sc = 'giornate';
   ${sc === 'passeggiata' ? `<div class="anni">${EPOCHE.map(e => `<button data-y="${e.anno}" class="${e.anno === annoP ? 'on' : ''}"><strong>${e.anno}</strong><small>${e.titolo}</small></button>`).join('')}</div>` : ''}<div class="eroi"${sc === 'passeggiata' ? ' hidden' : ''}>${Object.entries(PERSONAGGI).map(([k, p]) => `<button data-p="${k}" class="${k === pg ? 'on' : ''}"><canvas id="rit-${k}" width="320" height="256"></canvas><b>${p.nome}</b><small>${p.chi}</small><small class="d">${p.dote.nome}: ${p.dote.desc}</small></button>`).join('')}</div>
   <div class="riga"><div class="seg"${sc === 'passeggiata' ? ' hidden' : ''}>${Object.entries(DIFFICOLTA).map(([k, d]) => `<button data-d="${k}" class="${k === diff ? 'on' : ''}">${d.nome}</button>`).join('')}</div><span>${rec ? `Il tuo record: ${rec.punti.toLocaleString('it')} punti` : TOCCO ? 'Pollice sinistro per muoverti: mira e spara da solo' : ''}</span><button class="via" id="gioca">${X.modo === 'asino' ? 'In cammino' : inGara() ? 'In campo' : sc === 'passeggiata' ? 'A passeggio' : 'Alle barricate'}</button></div>
   ${consiglioIphone ? '<p class="iph"><b>iPhone a tutto schermo:</b> tocca Condividi, poi «Aggiungi alla schermata Home», e apri il gioco da lì.</p>' : ''}
-  <p class="fonte">Mappa © OpenStreetMap contributors (ODbL). Quote: Terrain Tiles, AWS Open Data. ${CREDITI} Personaggi e notiziario sono inventati.</p></div>`;
+  <p class="fonte">Mappa © OpenStreetMap contributors (ODbL). Quote: Terrain Tiles, AWS Open Data. Foto aerea 1975 e uso del suolo 1954: Regione Lombardia, CC BY 4.0, rielaborati; quali case c'erano è una stima nostra. ${CREDITI} Personaggi e notiziario sono inventati.</p></div>`;
   ritratti(); foglio.querySelectorAll('[data-y]').forEach(b => b.onclick = () => { annoP = +b.dataset.y; foglio.querySelectorAll('[data-y]').forEach(q => q.classList.toggle('on', q === b)); });
   foglio.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { pg = b.dataset.p; foglio.querySelectorAll('[data-p]').forEach(q => q.classList.toggle('on', q === b)); });
   const via = f => { const y = foglio.scrollTop; if (gara) { gara = null; } f(); menu(); foglio.scrollTop = y; };
@@ -110,7 +112,7 @@ function inizia() {
 function prepara(nuova) {
   $('dita').hidden = !dita; dita?.lascia(); accendi(); ambiente(); attori.pulisci(); sim = nuova; attori.segna(null); chiudi(); visti.clear(); bot = Q.has('bot') && !sim.passeggio && !(sim.duello && !rete?.ospite) ? new (sim.arena ? BotArena : Bot)(sim, sim.duello ? { bravura: +Q.get('bravura') || .8 } : undefined) : null; campo.mostra(!!sim.arena); attori.segnali(!sim.arena && !sim.passeggio); document.body.classList.toggle('passeggio', !!sim.passeggio); if (!sim.passeggio) epoche.imposta(null); document.body.classList.toggle('arena', !!sim.arena);
   fuoco.set(sim.g.x, mondo.quota(sim.g.x, sim.g.z), sim.g.z); citta.zone(sim.rioni); foglio.innerHTML = ''; $('hud').hidden = false; stato = 'gioco'; mappa(false); bandaSel = null; superato = false; acc = 0; tasti.clear(); mouse.sx = mouse.dx = false;
-  $('eNome').textContent = PERSONAGGI[sim.idP].nome; $('lezione').hidden = true; for (const g of sim.gio) { g.rx = g.x; g.rz = g.z; } vista.arma = -1; guarda((opz.o.vista === 'prima' || !!sim.passeggio) && !regia); if (sim.passeggio) { vista.a = sim.g.a; $('tempo').hidden = false; } window.gioco = { sim, mondo, attori, bot, uni, R, cam, scena, vista, opz, rete, guarda, apri, citta };
+  $('eNome').textContent = PERSONAGGI[sim.idP].nome; $('lezione').hidden = true; for (const g of sim.gio) { g.rx = g.x; g.rz = g.z; } vista.arma = -1; guarda((opz.o.vista === 'prima' || !!sim.passeggio) && !regia); if (sim.passeggio) { vista.a = sim.g.a; $('tempo').hidden = false; } window.gioco = { sim, mondo, attori, bot, uni, R, cam, scena, vista, opz, rete, guarda, apri, citta, parti, viaggi, dallAlto, trasloco };
 }
 function pausa(si) { if (si && stato === 'gioco') { stato = 'pausa'; chiudi(); if (document.pointerLockElement) document.exitPointerLock(); dita?.lascia(); foglio.innerHTML = `<div class="proclama" style="max-width:520px"><h2>Pausa</h2><p>${sim.passeggio ? 'Il tempo aspetta. Per una volta.' : `${S().nemico[0].toUpperCase() + S().nemico.slice(1)} in attesa. Con puntualità.`}</p><div class="riga"><button class="via" id="rip">Riprendi</button><div class="seg"><button id="pOpz">Grafica e visuale</button><button id="esci">${rete ? 'Lascia la partita' : 'Torna al menu'}</button></div></div>${rete ? '<p>Gli altri continuano a giocare: fai in fretta.</p>' : ''}</div>`; $('rip').onclick = () => { accendi(); schermoIntero(); pausa(false); }; $('esci').onclick = () => { if (rete) lascia(); menu(); }; $('pOpz').onclick = () => pannello(() => { stato = 'gioco'; pausa(true); }); } else if (!si && stato === 'pausa') { stato = 'gioco'; foglio.innerHTML = ''; if (sim.fase === 'scelta') scelta(); if (!sim.passeggio && vista.on !== (opz.o.vista === 'prima')) guarda(opz.o.vista === 'prima'); else blocca(); } }
 function fine(ok) {
@@ -149,13 +151,14 @@ addEventListener('blur', () => { tasti.clear(); mouse.sx = mouse.dx = false; if 
 document.addEventListener('visibilitychange', () => { if (document.hidden && !bot && !rete) pausa(true); }); document.addEventListener('fullscreenchange', () => { if (TOCCO && !document.fullscreenElement && !bot) pausa(true); });
 const dritto = matchMedia('(orientation:portrait)'); if (TOCCO) dritto.addEventListener('change', () => { if (dritto.matches) pausa(true); }); $('gira').onclick = schermoIntero; $('mChiudi').onclick = () => mappa(false);
 addEventListener('mousemove', e => { if (vista.on && stato === 'gioco' && !mapAperta) { if (document.pointerLockElement || e.buttons) vista.gira(e.movementX * .0022 * opz.o.mouse, e.movementY * .0022 * opz.o.mouse); mouse.x = innerWidth / 2; mouse.y = innerHeight / 2; return; } mouse.x = e.clientX; mouse.y = e.clientY; });
-document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && vista.on && stato === 'gioco' && !mapAperta && !bot && sim.fase === 'gioco') pausa(true); }); addEventListener('contextmenu', e => e.preventDefault());
+let preso = false; // il browser annuncia il rilascio del mouse anche se non l'aveva mai preso: in quel caso niente pausa
+document.addEventListener('pointerlockchange', () => { const era = preso; preso = !!document.pointerLockElement; if (era && !preso && vista.on && stato === 'gioco' && !mapAperta && !bot && sim.fase === 'gioco') pausa(true); }); addEventListener('contextmenu', e => e.preventDefault());
 $('scena').addEventListener('mousedown', e => { blocca(); if (e.button === 0) mouse.sx = true; if (e.button === 2) mouse.dx = true; }); addEventListener('mouseup', e => { if (e.button === 0) mouse.sx = false; if (e.button === 2) mouse.dx = false; });
-addEventListener('wheel', e => { if (sim?.passeggio && stato === 'gioco') { if (performance.now() - ruotaT > 260) { ruotaT = performance.now(); cambiaAnno(sim.ie + (e.deltaY > 0 ? 1 : -1)); } return; } zoom = Math.max(.6, Math.min(1.7, zoom * (e.deltaY > 0 ? 1.1 : .9))); });
+addEventListener('wheel', e => { if (stato !== 'gioco') return; if (sim?.passeggio) { if (performance.now() - ruotaT > 260) { ruotaT = performance.now(); cambiaAnno(sim.ie + (e.deltaY > 0 ? 1 : -1)); } return; } zoom = Math.max(.6, Math.min(1.7, zoom * (e.deltaY > 0 ? 1.1 : .9))); });
 
 // ---------- mappe ----------
-const mini = $('mini').getContext('2d'), gr = $('grande'), MW = citta.tavola.width, MH = citta.tavola.height, DM = TOCCO ? 2 : 1; // sul telefono la mappa grande si disegna al doppio, per restare nitida
-function mappa(si) { mapAperta = si; chiudi(); if (si) { dita?.lascia(); if (document.pointerLockElement) document.exitPointerLock(); } else blocca(); $('hud').classList.toggle('conMappa', si); document.body.classList.toggle('mappaSu', si); $('mappa').hidden = !si; if (si) { const k = Math.min(innerWidth * .92 / MW, innerHeight * (TOCCO ? .74 : .82) / MH); gr.width = MW * k * DM; gr.height = MH * k * DM; if (TOCCO) gr.style.width = MW * k + 2 * gr.clientLeft + 'px'; } }
+const mini = $('mini').getContext('2d'), gr = $('grande'), DM = TOCCO ? 2 : 1; // sul telefono la mappa grande si disegna al doppio, per restare nitida
+function mappa(si) { mapAperta = si; chiudi(); if (si) { dita?.lascia(); if (document.pointerLockElement) document.exitPointerLock(); } else blocca(); $('hud').classList.toggle('conMappa', si); document.body.classList.toggle('mappaSu', si); $('mappa').hidden = !si; if (si) { const k = Math.min(innerWidth * .92 / citta.tavola.width, innerHeight * (TOCCO ? .74 : .82) / citta.tavola.height); gr.width = citta.tavola.width * k * DM; gr.height = citta.tavola.height * k * DM; if (TOCCO) gr.style.width = citta.tavola.width * k + 2 * gr.clientLeft + 'px'; } }
 function disegna(c, k, ox, oz, tutto) { // stessi segni per minimappa e mappa grande
   const P = (x, z) => [(x - mondo.x0) * k - ox, (z - mondo.z0) * k - oz], tondo = (x, z, r, f, b) => { c.beginPath(); c.arc(...P(x, z), r, 0, 7); c.fillStyle = f; c.fill(); if (b) { c.strokeStyle = b; c.lineWidth = 1.5; c.stroke(); } };
   c.lineWidth = tutto ? 3 : 2; if (!sim.arena) for (const r of sim.rioni) for (const v of r.vic) { const o = sim.rione(v); if (r.id > v) continue; c.strokeStyle = r.preso && o.preso ? '#1c62b7' : r.preso || o.preso ? '#d8412c' : '#0003'; c.setLineDash(r.preso && o.preso ? [] : [6, 5]); c.beginPath(); c.moveTo(...P(r.x, r.z)); c.lineTo(...P(o.x, o.z)); c.stroke(); } c.setLineDash([]);
@@ -182,16 +185,16 @@ function garaMappa(c, P, k, tondo) {
 }
 function scrivi(c, t, x, y) { c.font = `${TOCCO ? 11 : 15}px Bahnschrift, 'Roboto Condensed', sans-serif`; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = '#fffaf0'; c.strokeText(t, x, y); c.fillStyle = '#1d1913'; c.fillText(t, x, y); }
 function mappe() {
-  const k = sim.arena ? 1.9 : .95, x = (sim.g.x - mondo.x0) * k - 110, z = (sim.g.z - mondo.z0) * k - 110; mini.fillStyle = '#2a261f'; mini.fillRect(0, 0, 220, 220); mini.drawImage(citta.tavola, -x, -z, MW * k, MH * k); disegna(mini, k, x, z);
+  const k = sim.arena ? 1.9 : .95, x = (sim.g.x - mondo.x0) * k - 110, z = (sim.g.z - mondo.z0) * k - 110; mini.fillStyle = '#2a261f'; mini.fillRect(0, 0, 220, 220); mini.drawImage(citta.tavola, -x, -z, citta.tavola.width * k, citta.tavola.height * k); disegna(mini, k, x, z);
   mini.fillStyle = '#d81f0f'; if (!sim.arena) for (const id of new Set(sim.code.map(c => c.porta))) { const p = sim.puntoArrivo(id), a = Math.atan2(p.z - sim.g.z, p.x - sim.g.x), d = Math.hypot(p.z - sim.g.z, p.x - sim.g.x); if (d < 110) continue; mini.save(); mini.translate(110 + Math.cos(a) * 100, 110 + Math.sin(a) * 100); mini.rotate(a); mini.beginPath(); mini.moveTo(8, 0); mini.lineTo(-6, -7); mini.lineTo(-6, 7); mini.fill(); mini.restore(); }
-  if (!mapAperta) return; const c = gr.getContext('2d'), gw = gr.width / DM, s = gw / MW; c.setTransform(DM, 0, 0, DM, 0, 0); c.drawImage(citta.tavola, 0, 0, gw, gr.height / DM); disegna(c, s, 0, 0, true);
+  if (!mapAperta) return; const c = gr.getContext('2d'), gw = gr.width / DM, s = gw / citta.tavola.width; c.setTransform(DM, 0, 0, DM, 0, 0); c.drawImage(citta.tavola, 0, 0, gw, gr.height / DM); disegna(c, s, 0, 0, true);
   if (!TOCCO && !sim.arena) for (const p of mondo.porte) scrivi(c, p.nome.replace('Castello, ', ''), Math.max(70, Math.min(gw - 70, (p.x - mondo.x0) * s)), Math.max(16, (p.z - mondo.z0) * s + 5)); c.lineWidth = 3; for (const b of sim.bande) { const [x, z] = centro(b); c.strokeStyle = b === bandaSel ? '#fff' : '#18a7dd'; c.beginPath(); c.arc((x - mondo.x0) * s, (z - mondo.z0) * s, 13, 0, 7); c.stroke(); }
 }
 const centro = b => { let x = 0, z = 0, n = 0; for (const a of sim.alleati) if (a.b === b) { x += a.x; z += a.z; n++; } return [x / n, z / n]; };
 // sinistro = canali sotterranei, destro = ordini alle bande
 gr.addEventListener('mousedown', e => {
   if (dita) return;
-  const q = gr.getBoundingClientRect(), s = MW / (q.width - 16), x = (e.clientX - q.left - 8) * s + mondo.x0, z = (e.clientY - q.top - 8) * s + mondo.z0, vic = (X, Z) => Math.hypot(X - x, Z - z) < 16 * s;
+  const q = gr.getBoundingClientRect(), s = citta.tavola.width / (q.width - 16), x = (e.clientX - q.left - 8) * s + mondo.x0, z = (e.clientY - q.top - 8) * s + mondo.z0, vic = (X, Z) => Math.hypot(X - x, Z - z) < 16 * s;
   if (e.button === 0) { const r = sim.mete().find(r => vic(r.x, r.z)); if (r) { if (sim.viaggia(r.id)) mappa(false); } else if ([...sim.rioni, ...mondo.metro].some(r => vic(r.x, r.z))) avviso('Ci si arriva solo da una tua bandiera (canali) o da una fermata aperta (metro)', 2.6); }
   else if (e.button === 2) {
     if (bandaSel && sim.bande.includes(bandaSel)) { sim.manda(bandaSel, x, z); avviso(`${bandaSel.tipo.nome}: in marcia`); bandaSel = null; }
@@ -201,7 +204,7 @@ gr.addEventListener('mousedown', e => {
 
 // Col dito c'è un solo gesto: bandiera tua = canali, banda = la scegli, poi il posto dove mandarla
 if (dita) gr.addEventListener('pointerdown', e => {
-  e.preventDefault(); const q = gr.getBoundingClientRect(), bo = gr.clientLeft, s = MW / (q.width - 2 * bo), x = (e.clientX - q.left - bo) * s + mondo.x0, z = (e.clientY - q.top - bo) * s + mondo.z0, D = (X, Z) => Math.hypot(X - x, Z - z), lim = 26 * s;
+  e.preventDefault(); const q = gr.getBoundingClientRect(), bo = gr.clientLeft, s = citta.tavola.width / (q.width - 2 * bo), x = (e.clientX - q.left - bo) * s + mondo.x0, z = (e.clientY - q.top - bo) * s + mondo.z0, D = (X, Z) => Math.hypot(X - x, Z - z), lim = 26 * s;
   if (bandaSel && sim.bande.includes(bandaSel)) { sim.manda(bandaSel, x, z); avviso(`${bandaSel.tipo.nome}: in marcia`); bandaSel = null; return; }
   const r = sim.mete().filter(r => D(r.x, r.z) < lim).sort((a, b) => D(a.x, a.z) - D(b.x, b.z))[0]; if (r) { if (sim.viaggia(r.id)) mappa(false); return; }
   bandaSel = sim.mie().map(b => [D(...centro(b)), b]).filter(b => b[0] < lim).sort((a, b) => a[0] - b[0])[0]?.[1] || null; avviso(bandaSel ? `${bandaSel.tipo.nome}: tocca dove devono andare` : 'Tocca una banda, oppure una tua bandiera se sei sotto un\'altra', 2.4);
@@ -209,18 +212,49 @@ if (dita) gr.addEventListener('pointerdown', e => {
 
 // ---------- passeggiata nel tempo ----------
 let ruotaT = 0, tFum = 0, fotoI = -1, tLampo = 0, postoP = '';
-function cambiaAnno(i) { if (i < 0 || i >= EPOCHE.length || i === sim.ie) return; if (tLampo) return; tLampo = 1; const L = $('lampo'); L.style.opacity = 1; setTimeout(() => { if (sim?.passeggio) { const k = sim.qui(), v = !!mondo.case?.length; sim.epoca(i); if (k === 'vittoria' && v !== !!mondo.case?.length) sim.vai(k); } L.style.opacity = 0; tLampo = 0; }, 170); }
+function cambiaAnno(i) { if (i < 0 || i >= sim.epoche.length || i === sim.ie) return; if (tLampo) return; tLampo = 1; const L = $('lampo'); L.style.opacity = 1; setTimeout(() => { if (sim?.passeggio) { const k = sim.qui(), v = !!mondo.case?.length; sim.epoca(i); if (k === 'vittoria' && v !== !!mondo.case?.length) sim.vai(k); } L.style.opacity = 0; tLampo = 0; }, 170); }
 function fotoVicine() { const k = sim.qui(); return FOTO.map((f, i) => ({ ...f, i })).filter(f => f.posto === k); }
-function mostraFoto(i) { const e = $('fotona'); fotoI = i; if (i < 0) { e.hidden = true; return; } const f = FOTO[i], altre = FOTO.map((q, j) => ({ ...q, j })).filter(q => q.posto === f.posto); e.hidden = false; e.innerHTML = `<img src="dati/ieri/${f.f}.webp" alt="${esc(f.t)}"><p><b>${esc(f.t)}</b><small>${esc(f.c)}, da Wikimedia Commons</small></p><div><button data-k="p"><kbd>E</kbd> Mettiti dove stava il fotografo</button>${altre.length > 1 ? '<button data-k="n"><kbd>F</kbd> Altra foto</button>' : ''}<button data-k="x"><kbd>C</kbd> Chiudi</button></div>`; }
-function altraFoto() { const v = fotoVicine(); if (!v.length) { avviso('Foto d\'epoca solo nelle tre piazze', 2); return; } const j = v.findIndex(f => f.i === fotoI); if (j < 0) mostraFoto((v.find(f => f.anno === sim.E.anno) || v[0]).i); else if (v.length > 1) mostraFoto(v[(j + 1) % v.length].i); else mostraFoto(-1); }
+function mostraFoto(i) { const e = $('fotona'); fotoI = i; if (i < 0) { e.hidden = true; return; } const f = FOTO[i], altre = FOTO.map((q, j) => ({ ...q, j })).filter(q => q.posto === f.posto); e.hidden = false; e.innerHTML = `<img src="dati/ieri/${f.f}.webp" alt="${esc(f.t)}"><p><b>${esc(f.t)}</b><small>${esc(f.c)}, da Wikimedia Commons</small></p><div>${f.p ? '<button data-k="p"><kbd>E</kbd> Mettiti dove stava il fotografo</button>' : ''}${altre.length > 1 ? '<button data-k="n"><kbd>F</kbd> Altra foto</button>' : ''}<button data-k="x"><kbd>C</kbd> Chiudi</button></div>`; }
+function altraFoto() { const v = fotoVicine(); if (!v.length) { avviso('Qui non abbiamo foto libere. Prova "Dall\'alto"', 2.6); return; } const j = v.findIndex(f => f.i === fotoI); if (j < 0) mostraFoto((v.find(f => f.anno === sim.E.anno) || v[0]).i); else if (v.length > 1) mostraFoto(v[(j + 1) % v.length].i); else mostraFoto(-1); }
+// ---------- viaggi: i luoghi, la propria via, le piante antiche ----------
+const uso54 = c => !c ? 'terreno senza dati' : /^11/.test(c) ? 'case e cortili' : /^12[34]/.test(c) ? 'strade e ferrovia' : /^12/.test(c) ? 'fabbriche, scuole o caserme' : /^13/.test(c) ? 'cave e cantieri' : /^14/.test(c) ? 'giardini' : /^211[2]|^2112/.test(c) ? 'campi con filari di alberi' : /^221/.test(c) ? 'vigne' : /^222/.test(c) ? 'frutteti' : /^223/.test(c) ? 'ulivi' : /^22/.test(c) ? 'piantagioni di alberi' : /^23/.test(c) ? 'prati' : /^2/.test(c) ? 'campi coltivati' : /^31/.test(c) ? 'boschi' : /^3/.test(c) ? 'cespugli e incolti' : 'acqua';
+function testoZona(a, q, us, via) { const v = via && via !== mondo.m.nome ? esc(via) + '. ' : ''; return a < 1960 ? `Dove sei ora c'erano ${uso54(us)}. ${q.c54 ? `Delle ${q.n} case di oggi qui attorno, circa ${q.c54} c'erano già.` : `Delle ${q.n} case di oggi qui attorno non ce n'era nessuna.`}` : a < 2000 ? `${v}Il terreno è la foto aerea vera del 1975. Delle ${q.n} case di oggi ce n'erano circa ${q.c75}.` : `${v}${q.n} case qui attorno. Torna indietro e guarda quali spariscono.`; }
+const nelCentro = (x, z) => x > -840 && x < 840 && z > -640 && z < 640; let inViaggio = false;
+async function parti(p, k) { // p = { nome, x, z, a }
+  if (inViaggio) return; inViaggio = true; fermaPasseggio(); const L = $('lampo'), anno = sim?.passeggio ? sim.E.anno : annoP; foglio.innerHTML = `<div class="proclama" style="max-width:520px"><h2>${esc(p.nome)}</h2><p>Preparo le strade…</p></div>`; L.style.opacity = 1; await new Promise(r => setTimeout(r, 200));
+  try { mostraFoto(-1); epoche.imposta(null); mondo.ripristina(); if (nelCentro(p.x, p.z)) trasloco.torna(); else await trasloco.va(p.x, p.z, p.nome, k); vista.lati = null; mondo.case = []; delete mondo.tolti; postoP = ''; prepara(new Passeggiata(mondo, { anno, posto: CENTRO[k] ? k : undefined, punto: CENTRO[k] ? undefined : { x: p.x, z: p.z, a: p.a || 0, via: p.via }, difficolta: diff, personaggio: pg, scenario: 'passeggiata', seme: 7 })); }
+  catch (e) { console.error(e); foglio.innerHTML = ''; stato = 'pausa'; viaggi(); $('esitoVia').innerHTML = '<p>Non riesco a caricare questa zona. Controlla la connessione e riprova.</p>'; }
+  L.style.opacity = 0; inViaggio = false;
+}
+const piano_ = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function fermaPasseggio() { stato = 'pausa'; tasti.clear(); if (document.pointerLockElement) document.exitPointerLock(); dita?.lascia(); }
+function riprendi() { if (stato === 'pausa') { stato = 'gioco'; foglio.innerHTML = ''; blocca(); } }
+function viaggi() {
+  fermaPasseggio(); const lista = (o, t) => `<h3>${t}</h3><div class="mete">${Object.entries(o).map(([k, p]) => { const n = FOTO.filter(f => f.posto === k).length; return `<button data-v="${k}">${esc(p.nome)}${n ? `<small>${n} ${n === 1 ? 'foto' : 'foto'}</small>` : ''}</button>`; }).join('')}</div>`;
+  foglio.innerHTML = `<div class="proclama viaggi"><div class="testa"><h2>Dove andiamo</h2><button class="link" id="vChiudi">Resta qui</button></div><div class="riga cerca"><label for="cercaVia">La tua via</label><input id="cercaVia" autocomplete="off" placeholder="Scrivi il nome di una via"></div><div id="esitoVia"></div>${lista(CENTRO, 'Nel centro, dal 1849 a oggi')}${lista(FUORI, 'Fuori dal centro, 1954, 1975 e oggi')}<h3>Le piante antiche</h3><div class="mete">${MAPPE.map((m, i) => `<button data-m="${i}">${m.t}<small>${m.anno}</small></button>`).join('')}</div></div>`;
+  $('vChiudi').onclick = riprendi; foglio.querySelectorAll('[data-v]').forEach(b => b.onclick = () => parti(TUTTI[b.dataset.v], b.dataset.v)); foglio.querySelectorAll('[data-m]').forEach(b => b.onclick = () => pianta(+b.dataset.m));
+  const I = $('cercaVia'); I.onkeydown = e => { if (e.key === 'Escape') riprendi(); if (e.key === 'Enter') $('esitoVia').querySelector('button')?.click(); }; I.oninput = async () => { let d; try { d = await indice(); } catch { $('esitoVia').innerHTML = '<p>L\'elenco delle vie non si carica. Controlla la connessione.</p>'; return; } const q = piano_(I.value.trim()).split(/\s+/).filter(Boolean), E = $('esitoVia'); if (q.join('').length < 2) { E.innerHTML = ''; return; }
+    const l = d.vie.filter(v => { const n = piano_(v[0]); return q.every(p => n.includes(p)); }).sort((a, b) => a[0].length - b[0].length).slice(0, 8); E.innerHTML = l.length ? l.map((v, i) => `<button data-i="${i}"><b>${esc(v[0])}</b><small>${storiaVia(v)}</small></button>`).join('') : '<p>Nessuna via con questo nome nel comune di Brescia.</p>'; E.querySelectorAll('button').forEach(b => b.onclick = () => { const v = l[b.dataset.i]; parti({ nome: v[0], via: v[0], x: v[1], z: v[2] }); }); };
+  if (!dita) I.focus();
+}
+// v = [nome, x, z, case oggi, nel 1954, nel 1975, uso del suolo 1954 prevalente, % di via già abitata]
+function storiaVia(v) { const [, , , n, a, b, s, u] = v; if (u >= 60) return n ? `Nel 1954 era già abitata: circa ${a} case su ${n}` : 'Nel 1954 era già città'; const p = `Nel 1954 qui ${/^[aeiou]|case|il |boschi|campi|prati|vigne|frutteti|orti|giardini|fabbriche|binari|cascine|cave|ulivi|cespugli/.test(SUOLO(s)) ? 'c\'erano soprattutto' : 'c\'era'} ${SUOLO(s)}`; return n ? `${p}. Nel 1975 circa ${b} case su ${n}` : p; }
+function pianta(i) { const m = MAPPE[i]; foglio.innerHTML = `<div class="proclama viaggi"><div class="testa"><h2>${m.t}, ${m.anno}</h2><button class="link" id="vChiudi">Torna ai luoghi</button></div><div class="pianta"><img src="dati/ieri/${m.f}.webp" alt="${esc(m.t)}"></div><p><small>${esc(m.c)}, da Wikimedia Commons. Tocca la pianta per ingrandirla.</small></p></div>`; $('vChiudi').onclick = viaggi; const P = foglio.querySelector('.pianta'); P.onclick = e => { const q = P.getBoundingClientRect(), u = (e.clientX - q.left) / q.width, v = (e.clientY - q.top) / q.height; if (P.classList.toggle('grande')) { P.scrollLeft = P.scrollWidth * u - q.width / 2; P.scrollTop = P.scrollHeight * v - q.height / 2; } }; }
+// La foto aerea del 1975 e la mappa di oggi, una sopra l'altra, con il cursore in mezzo
+async function dallAlto() {
+  fermaPasseggio(); foglio.innerHTML = `<div class="proclama viaggi"><div class="testa"><h2>Dall'alto, 1975 e oggi</h2><button class="link" id="vChiudi">Torna a piedi</button></div><div class="alto"><canvas width="1000" height="560"></canvas><canvas width="1000" height="560"></canvas><span>1975</span><span>oggi</span></div><input type="range" id="lama" min="0" max="100" value="55" aria-label="Quanto 1975 e quanto oggi"><p><small>Foto aerea 1975: Regione Lombardia, CC BY 4.0. Mappa: © OpenStreetMap contributors. Il punto rosso sei tu.</small></p></div>`; $('vChiudi').onclick = riprendi;
+  const [A, B] = foglio.querySelectorAll('canvas'), a = A.getContext('2d'), b = B.getContext('2d'), g = sim.g, K = 1000 / 420, X = x => (x - g.x) * K + 500, Z = z => (z - g.z) * K + 280, taglia = () => { B.style.clipPath = `inset(0 0 0 ${$('lama').value}%)`; }; $('lama').oninput = taglia; taglia(); const io = c => { c.beginPath(); c.arc(500, 280, 8, 0, 7); c.fillStyle = '#d81f0f'; c.fill(); c.lineWidth = 3; c.strokeStyle = '#fff'; c.stroke(); };
+  b.fillStyle = '#b9b48f'; b.fillRect(0, 0, 1000, 560); const poli = (P, f) => { b.beginPath(); for (const p of P) { p.forEach((q, i) => b[i ? 'lineTo' : 'moveTo'](X(q[0]), Z(q[1]))); b.closePath(); } b.fillStyle = f; b.fill('evenodd'); }; for (const v of mondo.m.verde) poli([v.p], '#93a868'); b.lineCap = b.lineJoin = 'round'; for (const s of mondo.m.strade) { b.beginPath(); s.p.forEach((q, i) => b[i ? 'lineTo' : 'moveTo'](X(q[0]), Z(q[1]))); b.lineWidth = s.l * K; b.strokeStyle = '#efe7d2'; b.stroke(); } for (const e of mondo.m.edifici) poli([e.p, ...(e.b || [])], sim.zona && !e.c75 ? '#b3402c' : '#4b443b'); io(b);
+  if (sim.zona) foglio.querySelector('p small').insertAdjacentText('afterbegin', 'In rosso le case che nel 1975 non c\'erano (stima). '); a.fillStyle = '#3a3a36'; a.fillRect(0, 0, 1000, 560); try { await indice(); } catch {} const L = 500, V = [210, 118]; await Promise.all([...Array(4)].map((_, q) => [Math.floor((g.x - V[0]) / L) + (q & 1), Math.floor((g.z - V[1]) / L) + (q >> 1)]).map(([i, j]) => new Promise(ok => { const u = fotoAerea(i + '_' + j); if (!u) return ok(); const im = new Image(); im.onload = () => { a.drawImage(im, X(i * L), Z(j * L), L * K + 1, L * K + 1); ok(); }; im.onerror = ok; im.src = u; }))); io(a);
+}
 function comeFotografo() { sim.foto(fotoI); mostraFoto(fotoI); }
 function tastiPasseggio(k) {
-  const n = /^Digit([1-9])$/.exec(k)?.[1]; if (n && n <= EPOCHE.length) cambiaAnno(n - 1); else if (n && POSTI[Object.keys(POSTI)[n - 6]]) sim.vai(Object.keys(POSTI)[n - 6]); else if (k === 'KeyZ') cambiaAnno(sim.ie - 1); else if (k === 'KeyX') cambiaAnno(sim.ie + 1); else if (k === 'KeyF') altraFoto(); else if (k === 'KeyC') mostraFoto(-1); else if (k === 'KeyE' && fotoI >= 0) { tasti.delete('KeyE'); comeFotografo(); } else if (k === 'KeyV') guarda(!vista.on);
+  const n = /^Digit([1-9])$/.exec(k)?.[1]; if (n && n <= sim.epoche.length) cambiaAnno(n - 1); else if (k === 'KeyT') viaggi(); else if (k === 'KeyG') dallAlto(); else if (k === 'KeyZ') cambiaAnno(sim.ie - 1); else if (k === 'KeyX') cambiaAnno(sim.ie + 1); else if (k === 'KeyF') altraFoto(); else if (k === 'KeyC') mostraFoto(-1); else if (k === 'KeyE' && fotoI >= 0 && FOTO[fotoI].p) { tasti.delete('KeyE'); comeFotografo(); } else if (k === 'KeyV') guarda(!vista.on);
 }
-$('tempo').addEventListener(TOCCO ? 'pointerdown' : 'click', e => { const b = e.target.closest('button'); if (!b || stato !== 'gioco') return; e.preventDefault(); if (b.dataset.a) cambiaAnno(+b.dataset.a); else if (b.dataset.p) sim.vai(b.dataset.p); else if (b.dataset.f) altraFoto(); });
+$('tempo').addEventListener(TOCCO ? 'pointerdown' : 'click', e => { const b = e.target.closest('button'); if (!b || stato !== 'gioco') return; e.preventDefault(); if (b.dataset.a) cambiaAnno(+b.dataset.a); else if (b.dataset.t) viaggi(); else if (b.dataset.g) dallAlto(); else if (b.dataset.f) altraFoto(); });
 $('fotona').addEventListener(TOCCO ? 'pointerdown' : 'click', e => { const k = e.target.closest('button')?.dataset.k; if (!k) return; e.preventDefault(); if (k === 'x') mostraFoto(-1); else if (k === 'n') altraFoto(); else comeFotografo(); }); $('fumetto').addEventListener('pointerdown', e => { e.preventDefault(); if (sim?.passeggio) sim.parla(); });
 function hudTempo(dt) {
-  if ((avT -= dt) < 0) $('avviso').style.opacity = 0; $('tg').hidden = true; if ((hudT -= dt) > 0) return; hudT = .1; tFum -= .1; const k = sim.qui(), E = sim.E, ch = E.anno + k; if (ch !== postoP) { postoP = ch; $('tempo').innerHTML = `<strong>${E.anno}</strong><b>${k === 'vittoria' && mondo.case?.length ? 'Le Pescherie' : k ? POSTI[k].nome : 'Centro storico'}</b><p>${k ? E.n[k] : E.titolo}</p><nav><div class="linea">${EPOCHE.map((e, i) => `<button data-a="${i}" class="${i === sim.ie ? 'on' : ''}"><kbd>${i + 1}</kbd>${e.anno}</button>`).join('')}</div><div class="posti">${Object.entries(POSTI).map(([q, p], i) => `<button data-p="${q}" class="${q === k ? 'on' : ''}"><kbd>${i + 6}</kbd>${p.nome.replace(/Piazza dell?a? ?/, '')}</button>`).join('')}${k ? '<button data-f="1"><kbd>F</kbd>Foto d\'epoca</button>' : ''}</div></nav>`; }
+  if ((avT -= dt) < 0) $('avviso').style.opacity = 0; $('tg').hidden = true; if ((hudT -= dt) > 0) return; hudT = .1; tFum -= .1; const k = sim.qui(), E = sim.E, Z = sim.zona, via = mondo.nomeVia(sim.g.x, sim.g.z), us = Z && E.anno < 1960 ? sim.uso(sim.g.x, sim.g.z) : '', ch = E.anno + k + (Z || !k ? via : '') + us; if (ch !== postoP) { postoP = ch; const q = Z && sim.conta(); $('tempo').innerHTML = `<strong>${E.anno}</strong><b>${k === 'vittoria' && mondo.case?.length ? 'Le Pescherie' : Z ? esc(mondo.m.nome) : k ? CENTRO[k].nome : esc(via) || 'Centro storico'}</b><p>${Z ? testoZona(E.anno, q, us, via) : k && E.n[k] || E.titolo}</p><nav><div class="linea">${sim.epoche.map((e, i) => `<button data-a="${i}" class="${i === sim.ie ? 'on' : ''}"><kbd>${i + 1}</kbd>${e.anno}</button>`).join('')}</div><div class="posti"><button data-t="1"><kbd>T</kbd>Dove andiamo</button><button data-g="1"><kbd>G</kbd>Dall'alto</button>${fotoVicine().length ? '<button data-f="1"><kbd>F</kbd>Foto d\'epoca</button>' : ''}</div></nav>`; }
   const v = tFum > 0 ? null : sim.vicino(), f = $('fumetto'); if (tFum <= 0) { f.hidden = !v || fotoI >= 0; if (v) { f.className = 'invito'; f.innerHTML = dita ? 'Tocca per ascoltare' : '<kbd>E</kbd> Ascolta'; } }
 }
 

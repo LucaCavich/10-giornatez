@@ -1,8 +1,8 @@
 // Prima persona: sguardo, mani con l'arma, cielo. La simulazione non cambia, cambia solo da dove si guarda.
 import * as T from 'three';
-import { PORTICI } from './piazze-dati.js?mxzl6g0d';
-import { corpo, monta } from './attori.js?mxzl6g0d';
-import { uni } from './citta.js?mxzl6g0d';
+import { PORTICI } from './piazze-dati.js?mxzwxsaw';
+import { corpo, monta } from './attori.js?mxzwxsaw';
+import { uni } from './citta.js?mxzwxsaw';
 const LIM = 1.25;
 export class Vista {
   constructor(scena, cam, mondo) {

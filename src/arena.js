@@ -2,9 +2,9 @@
 //   fame     dodici concorrenti, uno solo resta in piedi; la nebbia stringe il campo
 //   ondate   zombie a ondate sempre più grosse, dentro lo stesso campo
 // Non conosce la grafica (quella sta in campo.js): gira uguale nel browser e nelle prove.
-import { Sim, DT } from './sim.js?mxzl6g0d';
-import { ARMI, PIATTI } from './regole.js?mxzl6g0d';
-import { CELLA } from './mondo.js?mxzl6g0d';
+import { Sim, DT } from './sim.js?mxzwxsaw';
+import { ARMI, PIATTI } from './regole.js?mxzwxsaw';
+import { CELLA } from './mondo.js?mxzwxsaw';
 
 // Il campo: centro, metà larghezza e metà lunghezza, allineato alla piazza
 export const CAMPO = { x: -165, z: 104, U: 23, V: 46, a: .124 };
@@ -156,17 +156,24 @@ export class Duello extends Arena {
   turno() {
     this.giro++; this.casse = []; this.bombe = []; this.granate = []; this.posaCasse(); this.tg = 0; this.tDono = 20; this.via = 3.2; this.pausaG = 0; this.fase = 'gioco';
     this.anello = { x: CAMPO.x, z: CAMPO.z, r: 44, fase: 1, t: 16, stringe: false }; this.meteAnello(); const da = this.rnd() * 12 | 0, n = this.gio.length;
-    this.gio.forEach((g, i) => { [g.x, g.z] = this.posto_((da + Math.round(i * 12 / n)) % 12); Object.assign(g, { hp: 100, max: 100, morto: 0, fuori: false, vite: 1, inv: 0, arma: 0, vx: 0, vz: 0, cd: 0, cdS: 0, cdB: 0, cdD: 6, dote: 0, forza: 0, furia: 0, brio: 0, serie: 0, nebbia: false, ultimo: null, armi: new Set([0]), ris: { materiali: 0, munizioni: 45, memoria: 0 } }); g.tp++; g.a = Math.atan2(CAMPO.x - g.x, CAMPO.z - g.z); if (g.mente) g.mente = { t: 0, reaz: .5, giro: 1, sparo: 0, pausa: 0 }; });
+    this.gio.forEach((g, i) => { [g.x, g.z] = this.posto_((da + Math.round(i * 12 / n)) % 12); Object.assign(g, { hp: 100, max: 100, morto: 0, fuori: false, vite: 1, inv: 0, arma: 0, vx: 0, vz: 0, cd: 0, cdS: 0, cdB: 0, cdD: 6, dote: 0, forza: 0, furia: 0, brio: 0, serie: 0, nebbia: false, ultimo: null, armi: new Set([0]), ris: { materiali: 0, munizioni: 45, memoria: 0 } }); g.tp++; g.storia = []; g.a = Math.atan2(CAMPO.x - g.x, CAMPO.z - g.z); if (g.mente) g.mente = { t: 0, reaz: .5, giro: 1, sparo: 0, pausa: 0 }; });
     this.ris = this.g.ris; this.ev('giro', { n: this.giro });
   }
   colpisci(d, g = this.g) { const su = this.inCampo(g), R = { ...this.ris }; super.colpisci(d, g); Object.assign(this.ris, R); if (!su || this.inCampo(g)) return; const da = this.chi?.inp && this.chi !== g ? this.chi : null; if (da) da.uccisi++; this.registro.unshift({ t: this.t, chi: g.nomeA, da: da ? da.nomeA : 'La nebbia', k: da ? da.i : -1 }); this.registro.length = Math.min(5, this.registro.length); }
+  // Chi si collega vede gli altri con un po' di ritardo: i suoi colpi si giudicano su dove li vedeva lui (al massimo mezzo secondo fa)
+  comeVede(e, f) {
+    if (!e.rete || this.senzaRitardo) return f(); const t = Math.max(this.t - .5, Math.min(this.t, e.rete.q || this.t) - .075), ora = [];
+    for (const o of this.gio) { const S = o.storia; if (o === e || !S?.length) continue; let k = S.length - 1; while (k > 0 && S[k][0] > t) k--; const a = S[k], b = S[k + 1] || a, m = b[0] > a[0] ? Math.max(0, Math.min(1, (t - a[0]) / (b[0] - a[0]))) : 0; ora.push([o, o.x, o.z]); o.x = a[1] + (b[1] - a[1]) * m; o.z = a[2] + (b[2] - a[2]) * m; }
+    try { return f(); } finally { for (const [o, x, z] of ora) { o.x = x; o.z = z; } }
+  }
+  raggio(e, a, A, danno) { return this.comeVede(e, () => super.raggio(e, a, A, danno)); }
   persa() { /* i round li chiude passo() */ }
   esplodi(x, z, r, ...a) { super.esplodi(x, z, r, ...a); const da = this.g; for (const o of [...this.gio]) { const d = Math.hypot(o.x - x, o.z - z); if (o !== da && d < r) { this.chi = da; this.colpisci(75 * (1 - d / r * .7) / this.diff.danno, o); this.chi = null; } } }
   usaDote() { const g = this.g, si = g.cdD <= 0 && this.via <= 0; if (this.via > 0) return; super.usaDote(); if (si && g.idP === 'cidneo') this.cura(45); }
   bomba() { if (this.via <= 0 && !this.pausaG) super.bomba(); }
   passoGiocatore(dt) {
     const g = this.g, lama = g.inp.sciabola && g.cdS - dt <= 0; super.passoGiocatore(dt); if (!lama || !this.inCampo(g)) return;
-    for (const o of this.gio) { const d = Math.hypot(o.x - g.x, o.z - g.z), q = Math.atan2(o.x - g.x, o.z - g.z) - g.a; if (o !== g && d < 3.2 && (Math.cos(q) > .4 || d < .9)) { this.chi = g; this.colpisci(34 / this.diff.danno, o); this.chi = null; } }
+    this.comeVede(g, () => { for (const o of this.gio) { const d = Math.hypot(o.x - g.x, o.z - g.z), q = Math.atan2(o.x - g.x, o.z - g.z) - g.a; if (o !== g && d < 3.2 && (Math.cos(q) > .4 || d < .9)) { this.chi = g; this.colpisci(34 / this.diff.danno, o); this.chi = null; } } });
   }
   esce(g) { super.esce(g); if (this.giro && this.gio.length < 2 && this.fase === 'gioco') { this.solo = true; this.chiude(this.gio[0]); } }
   chiude(v) { this.vince = v.i; this.fase = v === this.g ? 'vittoria' : 'sconfitta'; this.perche = `${v.nomeA} arriva per primo a ${this.serve} round. La rivincita si chiede con un pirlo.`; this.ev('fine', { ok: v === this.g }); }
@@ -174,7 +181,8 @@ export class Duello extends Arena {
     const dt = DT; if (this.fase !== 'gioco') return; this.t += dt; this.casella.clear();
     if (this.via > 0) { const s = Math.ceil(this.via); this.via -= dt; if (Math.ceil(this.via) !== s) this.ev('conta', { n: Math.max(0, Math.ceil(this.via)) }); for (const g of this.gio) { g.vx = g.vz = 0; } const g = this.g; g.a = Math.atan2(g.inp.ax - g.x, g.inp.az - g.z); return; }
     if (this.pausaG > 0) { if ((this.pausaG -= dt) <= 0) { const v = this.gio.find(g => g.vinti >= this.serve); if (v) this.chiude(v); else this.turno(); } return; }
-    this.tg += dt; this.chi = null; for (const g of [...this.gio]) this.con(g, () => this.passoGiocatore(dt)); this.passoAnello(dt); this.passoBombe(dt);
+    this.tg += dt; this.chi = null; for (const g of this.gio) { const S = g.storia ??= []; S.push([this.t - dt, g.x, g.z]); if (S.length > 24) S.shift(); }
+    for (const g of [...this.gio]) this.con(g, () => this.passoGiocatore(dt)); this.passoAnello(dt); this.passoBombe(dt);
     if ((this.tDono -= dt) < 0 && this.anello.r > 8) { this.tDono = 22; const c = this.w.vicino(this.anello.x1, this.anello.z1, 20), p = this.rnd() < .5, q = { x: this.w.cx(c), z: this.w.cz(c) }; this.casse.push({ ...q, tipo: p ? 'piatto' : 'mitraglietta', piatto: 1, q: 60, dono: 1 }); this.ev('dono_', { ...q, msg: p ? 'Dono di uno sponsor: spiedo caldo' : 'Dono di uno sponsor: mitraglietta' }); }
     const su = this.gio.filter(g => this.inCampo(g)); if (su.length > 1) return; if (su[0]) su[0].vinti++; this.pausaG = 3.4; for (const g of this.gio) g.vx = g.vz = 0; this.ev('vinceGiro', { i: su[0] ? su[0].i : -1, nome: su[0]?.nomeA || '' });
   }
