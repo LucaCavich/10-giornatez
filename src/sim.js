@@ -1,20 +1,21 @@
 // Simulazione completa della partita. Non conosce la grafica: gira uguale nel browser e nei test.
 import { Campo } from './mondo.js';
-import { ALBA_PRIMA, CIVILI, FURIA, PRESIDIO, REGISTA, SOS, NEMICI, BANDE, ARMI, BARRICATE, PREMI, GIORNATE, DIFFICOLTA, PERSONAGGI, PIATTI, DURATA, TEMPO_SCELTA, MAX_NEMICI } from './regole.js';
+import { CIVILI, FURIA, PRESIDIO, REGISTA, SOS, BANDE, ARMI, BARRICATE, PREMI, DIFFICOLTA, PERSONAGGI, PIATTI, TEMPO_SCELTA, MAX_NEMICI } from './regole.js';
+import { SCENARI } from './scenari.js';
 
 export const DT = 1 / 30;
 const H2 = 3; // lato (m) delle caselle usate per cercare i vicini
 
 export class Sim {
-  constructor(mondo, { difficolta = 'insorto', personaggio = 'juan', seme = 1 } = {}) {
+  constructor(mondo, { difficolta = 'insorto', personaggio = 'juan', seme = 1, scenario = 'giornate' } = {}) {
     this.w = mondo; mondo.barr.fill(0);
-    this.diff = DIFFICOLTA[difficolta]; this.idDiff = difficolta; this.idP = personaggio; this.p = PERSONAGGI[personaggio]; this.s = seme >>> 0 || 1;
+    const sc = this.sc = SCENARI[scenario]; this.idS = scenario; this.diff = { ...DIFFICOLTA[difficolta], persi: Math.round(DIFFICOLTA[difficolta].persi * sc.persi) }; this.meta = sc.obiettivo?.[difficolta] || 0; this.idDiff = difficolta; this.idP = personaggio; this.p = PERSONAGGI[personaggio]; this.s = seme >>> 0 || 1;
     this.t = 0; this.tg = 0; this.giorno = 0; this.fase = 'gioco'; this.eventi = []; this.uid = 1;
     this.ris = { materiali: 130, munizioni: 110, memoria: 26 };
     const p = this.p;
     this.mod = { danno: p.danno, v: p.v, fiato: p.fiato, barr: 1, munizioni: p.rendita, materiali: p.rendita, memoria: p.rendita * (p.memoria || 1), alleati: 1, bande: 0, sciabola: 1, piatti: 0, cibo: p.cibo };
-    this.stat = { uccisi: 0, barricate: 0, bande: 0, punti: 0, morti: 0, boss: 0, piatti: 0, salvi: 0, persi: 0, sos: 0, serie: 0 };
-    this.rioni = mondo.rioni.map(r => { const L = r.id === 'loggia'; return { ...r, preso: L, hp: L ? 1500 : 0, max: L ? 1500 : 850, alzata: 0, colpito: -99, vic: r.v.split(' '), presidio: false, tPres: 0, ostili: 0 }; });
+    this.stat = { uccisi: 0, barricate: 0, bande: 0, punti: 0, morti: 0, boss: 0, piatti: 0, salvi: 0, persi: 0, sos: 0, serie: 0, doni: 0, macchine: 0 };
+    this.rioni = mondo.rioni.map(r => { const L = r.id === 'loggia' || (sc.modo === 'ritirata' && r.id !== 'castello'), M = r.id === 'loggia' ? 1500 : 850; return { ...r, preso: L, visto: L, hp: L ? M : 0, max: M, alzata: 0, colpito: -99, vic: r.v.split(' '), presidio: false, tPres: 0, ostili: 0 }; });
     // quanti rioni separano ognuno dalla Loggia: più lontano = presidio più forte
     this.rioni[0].d = 0; for (const q = [this.rioni[0]]; q.length;) { const r = q.shift(); for (const v of r.vic) { const o = this.rione(v); if (o.d === undefined) { o.d = r.d + 1; q.push(o); } } }
     this.uscite = mondo.uscite.map(u => ({ ...u, r: this.rione(u.rione), salvi: 0, campo: null })); this.cLog = new Campo(mondo); this.cLog.avvia([this.rioni[0].c]).passo();
@@ -25,7 +26,9 @@ export class Sim {
     this.nemici = []; this.alleati = []; this.bande = []; this.barricate = []; this.idBarr = 0; this.bombe = []; this.granate = []; this.casse = []; this.code = [];
     this.cNem = new Campo(mondo); this.cGio = new Campo(mondo); this.tGio = 0;
     this.rifaiNem(); this.cNem.passo(); this.aggiornaGio(); this.casella = new Map();
-    for (let i = 0; i < CIVILI.inPiazza; i++) this.civile(L.x, L.z, 27, this.rioni[0]);
+    for (let i = 0; i < sc.civili; i++) this.civile(L.x, L.z, 27, this.rioni[0]);
+    if (sc.modo === 'ritirata') { for (const r of this.rioni) if (r.preso && r !== L) for (let i = 0; i < 8; i++) this.civile(r.x, r.z, 9, r); for (const u of this.uscite) { u.campo = new Campo(mondo); u.campo.avvia([u.c]); } }
+    if (sc.modo === 'asino') this.asino = { x: this.g.x + 2, z: this.g.z + 2, a: 0, v: 0, hp: 420, max: 420, stato: 'cammina', t: 0, brio: 0, casa: null, campo: new Campo(mondo), verso: new Campo(mondo), tc: 0, colpito: -99 };
     this.iniziaGiorno();
   }
   rione(id) { return this.rioni.find(r => r.id === id); }
@@ -33,10 +36,10 @@ export class Sim {
   rnd() { this.s = (Math.imul(this.s, 1664525) + 1013904223) >>> 0; return this.s / 4294967296; }
   ev(t, d) { this.eventi.push({ t, ...d }); }
   no(msg) { this.ev('no', { msg }); return null; }
-  get G() { return GIORNATE[this.giorno]; }
+  get G() { return this.sc.giornate[this.giorno]; }
   presi() { return this.rioni.filter(r => r.preso); }
   maxBande() { return 2 + Math.floor(this.presi().length / 2) + this.mod.bande; }
-  contaBande() { return this.bande.filter(b => b.tipo.id !== 'speri' && !b.guardia).length; }
+  contaBande() { return this.bande.filter(b => b.tipo.id !== this.sc.eroe.id && !b.guardia).length; }
   cura(q) { this.g.hp = Math.min(this.g.max, this.g.hp + q); }
   rifaiNem() { this.sporco = false; this.cNem.avvia(this.presi().map(r => r.c), { costoBarr: 60 }); }
   aggiornaGio() { this.cGio.avvia([this.w.i(this.g.x, this.g.z)], { costoBarr: 25, max: 48 }).passo(); }
@@ -48,7 +51,7 @@ export class Sim {
     while (b > 0) {
       let r = this.rnd() * tot, tipo = tipi[0][0];
       for (const [k, v] of tipi) if ((r -= v) <= 0) { tipo = k; break; }
-      lista.push(tipo); b -= NEMICI[tipo].budget;
+      lista.push(tipo); b -= this.sc.nemici[tipo].budget;
     }
     // l'orda arriva in 6 ondate ravvicinate, le ultime più grosse
     for (const tipo of lista) {
@@ -65,6 +68,9 @@ export class Sim {
       for (let k = 0; k < 4; k++) { const c = this.w.vicino(p.x - 30 + k * 7, p.z + (k % 2) * 8); this.casse.push({ x: this.w.cx(c), z: this.w.cz(c), tipo: k % 2 ? 'munizioni' : 'materiali', q: 130, esca: 1 }); }
     }
     if (G.speri) this.arrivaSperi();
+    if (G.uscita) for (const u of this.uscite) { const oggi = u.rione === G.uscita; u.posti = oggi ? u.salvi + 24 : u.salvi; u.pieno = !oggi; u.oggi = oggi; }
+    if (G.macchine) this.montaMacchine(G.macchine);
+    if (this.asino) this.spargi(4, () => ({ tipo: 'fieno' }), 30, 210);
     this.tBomba = 5; this.ev('giorno', { n: this.giorno });
   }
   spargi(n, fab, da, a) {
@@ -77,16 +83,63 @@ export class Sim {
   }
   arrivaSperi() {
     const r = this.rioni.find(r => r.id === 'speri');
-    const b = { id: this.uid++, tipo: { ...BANDE[0], id: 'speri', nome: 'Tito Speri', n: 1, hp: 620, v: 7.5, danno: 55, cad: .5, portata: 2.4 }, x: r.x, z: r.z, segui: false, campo: null };
-    this.bande.push(b); this.nasci(b, r); this.manda(b, r.x, r.z); this.ev('speri', { x: r.x, z: r.z });
+    const b = { id: this.uid++, tipo: { ...BANDE[0], id: this.sc.eroe.id, nome: this.sc.eroe.nome, n: 1, hp: 620, v: 7.5, danno: 55, cad: .5, portata: 2.4 }, x: r.x, z: r.z, segui: false, campo: null };
+    this.bande.push(b); this.nasci(b, r); this.manda(b, r.x, r.z); this.ev('speri', { x: r.x, z: r.z, nome: this.sc.eroe.nome });
   }
   fineGiorno(prima) {
-    if (prima) { const k = Math.ceil((DURATA - this.tg) / 3); this.ris.materiali += k; this.ris.munizioni += k; this.stat.punti += k * 5; this.ev('ordine', { msg: `Orda respinta in anticipo: +${k} materiali e munizioni` }); }
+    if (prima) { const k = Math.ceil((this.sc.durata - this.tg) / 3); this.ris.materiali += k; this.ris.munizioni += k; this.stat.punti += k * 5; this.ev('ordine', { msg: `Orda respinta in anticipo: +${k} materiali e munizioni` }); }
     this.stat.punti += 250 + this.presi().length * 60; this.cura(40);
-    if (this.giorno === GIORNATE.length - 1) { this.fase = 'vittoria'; this.stat.punti += 3000 + this.civ.length * 20; this.ev('fine', { ok: true }); return; }
+    if (this.giorno === this.sc.giornate.length - 1) { return this.epilogo(); }
     const p = [...PREMI], s = [];
     while (s.length < 3) s.push(p.splice(Math.floor(this.rnd() * p.length), 1)[0]);
     this.scelte = s; this.tScelta = TEMPO_SCELTA; this.fase = 'scelta'; this.ev('scelta', {});
+  }
+  // Fine dell'ultima giornata: si vince, a meno che lo scenario non chiedesse altro
+  epilogo() {
+    const fatti = this.sc.modo === 'asino' ? this.stat.doni : this.stat.salvi; if (this.meta && fatti < this.meta) return this.persa(this.sc.fallita(fatti)); this.vittoria();
+  }
+  vittoria() { if (this.fase === 'vittoria') return; this.fase = 'vittoria'; this.stat.punti += 3000 + this.civ.length * 20; this.ev('fine', { ok: true }); }
+  // Mangani: fermi in strada con la loro scorta, tirano sulla città finché non li smonti
+  montaMacchine(n) {
+    const w = this.w, L = this.rioni[0], cal = w.calpestabili; let m = this.macchine().length;
+    for (let k = 0; k < 9000 && m < n + 1 && n > 0; k++) {
+      const c = cal[Math.floor(this.rnd() * cal.length)], x = w.cx(c), z = w.cz(c), d = Math.hypot(x - L.x, z - L.z), q = this.cLog.dist(c); if (d < 75 || d > 190 || q > 330 || !w.via[c]) continue;
+      if (Math.hypot(x - this.g.x, z - this.g.z) < 45 || this.presi().some(r => Math.hypot(r.x - x, r.z - z) < 40) || this.nemici.some(o => o.tipo === 'mangano' && Math.hypot(o.x - x, o.z - z) < 80)) continue;
+      const M = this.crea('mangano', x, z, this.sc.nemici.mangano.hp * (.7 + this.diff.orda * .5)); M.base = M; M.cd = 3 + this.rnd() * 5; m++; n--;
+      for (let i = 0, t = Math.round(3 + this.giorno * .8); i < t; i++) { const a = i / t * 6.28, G = this.crea(i % 3 === 2 ? 'cacciatore' : 'fante', x + Math.cos(a) * 5, z + Math.sin(a) * 5, this.sc.nemici.fante.hp * (1 + this.giorno * .045)); G.base = M; }
+    }
+  }
+  macchine() { return this.nemici.filter(n => n.tipo === 'mangano' && n.hp > 0); }
+  tiraMangano(n, dt) {
+    if ((n.cd -= dt) > 0) return; n.cd = 6.5 / Math.sqrt(this.diff.orda + .2); n.att = 1; const g = this.g, d = Math.hypot(g.x - n.x, g.z - n.z), r = this.rnd(), p = this.presi(), fol = this.civ.filter(c => c.stato !== 'assediati'), b = this.barricate;
+    const q = d < 95 && d > 9 && !g.morto && r < .5 ? g : r < .7 && b.length ? b[Math.floor(this.rnd() * b.length)] : r < .85 && fol.length ? fol[Math.floor(this.rnd() * fol.length)] : p[Math.floor(this.rnd() * p.length)];
+    this.bombe.push({ x: q.x + (this.rnd() - .5) * 8, z: q.z + (this.rnd() - .5) * 8, t: 2.4, r: 4.6, rione: p.includes(q) ? q : null }); this.ev('mangano', { x: n.x, z: n.z });
+  }
+  // ---------- l'asinello ----------
+  nuovaCasa() {
+    const A = this.asino, w = this.w, cal = w.calpestabili, L = this.rioni[0]; A.casa = null;
+    for (let k = 0; k < 900; k++) {
+      const c = cal[Math.floor(this.rnd() * cal.length)], x = w.cx(c), z = w.cz(c), d = Math.hypot(x - A.x, z - A.z); if (d < 70 || d > 150 || !w.via[c] || Math.hypot(x - L.x, z - L.z) > 230 || this.cLog.dist(c) > 330 || (A.fatte || []).some(q => Math.hypot(q.x - x, q.z - z) < 45)) continue;
+      A.casa = { x, z, c }; A.campo.avvia([c], { costoBarr: 4 }); return;
+    }
+  }
+  colpisciAsino(d) {
+    const A = this.asino; if (A.stato === 'fuga') return; A.hp -= d * this.diff.danno; A.colpito = this.t; if (A.hp > 0) return;
+    A.stato = 'fuga'; A.t = 9; A.casa = null; this.ev('asinoKo', { x: A.x, z: A.z });
+  }
+  passoAsino(dt) {
+    const A = this.asino, g = this.g, w = this.w; if (!A) return; A.v = A.vx = A.vz = 0; A.brio = Math.max(0, A.brio - dt);
+    if (A.stato === 'fuga') { if ((A.t -= dt) <= 0) { const c = this.rioni[0].c; A.x = w.cx(c); A.z = w.cz(c); A.hp = A.max; A.stato = 'cammina'; this.ev('ordine', { msg: "L'asinello è di nuovo in Loggia, pronto a partire" }); } return; }
+    if ((A.tc -= dt) <= 0) { A.tc = .5; A.verso.avvia([w.i(A.x, A.z)], { costoBarr: 25, max: 150 }).passo(); } // l'odore del fieno: l'orda segue lui, non la Loggia
+    if (!A.casa) this.nuovaCasa(); if (!A.casa) return; if (A.campo.lav) A.campo.passo(60000);
+    if (Math.hypot(A.casa.x - A.x, A.casa.z - A.z) < 3.2) {
+      A.stato = 'consegna'; if ((A.t += dt) < 2.4) return; A.t = 0; A.stato = 'cammina'; (A.fatte ??= []).push(A.casa); this.stat.doni++; this.stat.punti += 250; this.cura(25); A.hp = Math.min(A.max, A.hp + 70);
+      this.ris.memoria += 10; this.ris.materiali += 25; this.ris.munizioni += 35; this.ev('dono', { x: A.casa.x, z: A.casa.z, n: this.stat.doni }); A.casa = null;
+      if (this.stat.doni >= 13) { this.stat.punti += Math.round((this.sc.giornate.length - this.giorno) * this.sc.durata - this.tg) * 10; this.vittoria(); } return;
+    }
+    A.t = 0; const vic = !g.morto && Math.hypot(g.x - A.x, g.z - A.z) < 17; let min = false; this.attorno(A.x, A.z, n => { if (Math.hypot(n.x - A.x, n.z - A.z) < 3.4) min = true; });
+    if (min) { A.stato = 'fermo'; return; } A.stato = 'cammina'; const v = (vic ? 5.6 : 2) * (A.brio ? 1.45 : 1), blocco = this.segui(A, A.campo, v), x = A.x, z = A.z;
+    this.muovi(A, A.vx * dt * (blocco ? .5 : 1), A.vz * dt * (blocco ? .5 : 1)); A.v = Math.hypot(A.x - x, A.z - z) / dt; if (A.v > .3) A.a = Math.atan2(A.vx, A.vz);
   }
   scegli(i) { if (this.fase !== 'scelta' || !this.scelte[i]) return; this.scelte[i].f(this); this.fase = 'gioco'; this.giorno++; this.iniziaGiorno(); }
 
@@ -189,7 +242,7 @@ export class Sim {
     if (db) for (const b of [...this.barricate]) if (this.distBarr(b, x, z) < r) this.colpisciBarr(b, db);
   }
   ferisci(n, d, x, z, spinta = .5) {
-    if (n.hp <= 0 || d <= 0) return; const T = NEMICI[n.tipo]; n.hp -= d; n.colpito = this.t; n.ira = 4;
+    if (n.hp <= 0 || d <= 0) return; const T = this.sc.nemici[n.tipo]; if (n.tipo === 'mangano') spinta = 0; n.hp -= d; n.colpito = this.t; n.ira = 4;
     const k = Math.hypot(n.x - x, n.z - z) || 1, f = Math.min(1.2, spinta / (n.r * 2)) * (T.boss ? .1 : 1); this.muovi(n, (n.x - x) / k * f, (n.z - z) / k * f);
     if (n.base) for (const o of this.nemici) if (o.base === n.base && Math.hypot(o.x - n.x, o.z - n.z) < 18) o.ira = Math.max(o.ira, 5); // chi è di guardia dà l'allarme
     if (n.hp > 0) return;
@@ -198,6 +251,7 @@ export class Sim {
       if (g.serie % FURIA.serie === 0) { g.furia = FURIA.durata; this.ev('furia', { x: g.x, z: g.z }); }
     }
     this.stat.uccisi++; this.stat.punti += T.punti; this.ris.memoria += T.budget * .2 * this.mod.memoria;
+    if (n.tipo === 'mangano') { this.stat.macchine++; this.ris.materiali += 45; this.ris.munizioni += 45; this.ev('manganoRotto', { x: n.x, z: n.z, n: this.macchine().length }); for (const o of this.nemici) if (o.base === n) o.base = null; }
     if (T.boss) { this.stat.boss++; this.ris.memoria += 40; this.ris.materiali += 150; }
     if (this.rnd() < .1) { const m = this.rnd() < .5; this.ris[m ? 'materiali' : 'munizioni'] += m ? 6 : 8; }
     this.ev('morte', { x: n.x, z: n.z, a: n.a, tipo: n.tipo }); if (T.scoppia) this.esplodi(n.x, n.z, T.scoppia * .8, 45, 0, 20);
@@ -210,11 +264,11 @@ export class Sim {
   }
   colpisciBarr(b, d) { b.hp -= d; b.colpita = this.t; if (b.hp <= 0) this.togliBarr(b, true); }
   colpisciRione(r, d) {
-    if (!r.preso) return; r.hp -= d * this.diff.danno; r.colpito = this.t; if (r.hp > 0) return;
+    if (!r.preso) return; r.hp -= d * this.diff.danno * (this.asino ? .3 : 1); r.colpito = this.t; if (r.hp > 0) return;
     r.hp = 0; if (r.id === 'loggia') { this.persa('La Loggia è caduta.'); return; }
     r.preso = false; r.alzata = 0; r.presidio = false; r.tPres = this.t + 14; this.sporco = true; this.ev('perso', { nome: r.nome, x: r.x, z: r.z });
   }
-  persa(perche) { if (this.fase === 'sconfitta') return; this.fase = 'sconfitta'; this.perche = perche; this.ev('fine', { ok: false }); }
+  persa(perche) { if (this.fase === 'sconfitta' || this.fase === 'vittoria') return; if (this.sc.modo === 'ritirata' && this.stat.salvi >= this.meta) return this.vittoria(); this.fase = 'sconfitta'; this.perche = perche; this.ev('fine', { ok: false }); }
   sparo(x, z, a, portata, danno, spinta) { // colpo istantaneo: si ferma sul primo nemico o muro
     let hit = null, L = portata; const sx = Math.sin(a), sz = Math.cos(a);
     for (let d = .4; d < portata; d += .6) {
@@ -246,14 +300,14 @@ export class Sim {
     if ((this.tGio -= dt) <= 0) { this.tGio = .3; this.aggiornaGio(); }
     while (this.code.length && this.code[0].t <= this.tg && this.nemici.length < MAX_NEMICI) this.arriva(this.code.shift());
     for (const [G, L] of [[this.casella, this.nemici], [this.casCiv, this.civ]]) { G.clear(); for (const n of L) { if (n.stato === 'assediati') continue; const k = Math.floor(n.x / H2) * 4096 + Math.floor(n.z / H2), l = G.get(k); l ? l.push(n) : G.set(k, [n]); } }
-    this.passoGiocatore(dt); this.passoNemici(dt); this.passoAlleati(dt); this.passoCivili(dt); this.passoSos(dt); this.regista(dt); this.passoBombe(dt); this.passoRioni(dt);
+    this.passoGiocatore(dt); this.passoNemici(dt); this.passoAlleati(dt); this.passoCivili(dt); this.passoAsino(dt); if (this.fase !== 'gioco') return; this.passoSos(dt); this.regista(dt); this.passoBombe(dt); this.passoRioni(dt);
     this.nemici = this.nemici.filter(n => n.hp > 0);
     const vivi = this.alleati.filter(a => a.hp > 0);
     if (vivi.length < this.alleati.length) { for (const a of this.alleati) if (a.hp <= 0) this.ev('alleatoMorto', { x: a.x, z: a.z }); this.alleati = vivi; this.bande = this.bande.filter(b => vivi.some(a => a.b === b)); }
     if (this.fase !== 'gioco') return;
     // orda finita: niente attese, si passa al giorno dopo
-    if (this.tg > ALBA_PRIMA && !this.code.length && !this.nemici.some(n => !n.base) && (this.finito += dt) > 2.5) return this.fineGiorno(true);
-    if (this.tg >= DURATA) this.fineGiorno();
+    if (this.tg > this.sc.alba && !this.code.length && !this.nemici.some(n => !n.base) && (this.finito += dt) > 2.5) return this.fineGiorno(true);
+    if (this.tg >= this.sc.durata) this.fineGiorno();
   }
   // Le colonne partono dal rione occupato più vicino alla porta storica: così il fronte è sempre a due passi
   puntoArrivo(porta) {
@@ -264,10 +318,10 @@ export class Sim {
   }
   crea(tipo, x, z, hp, ira = 0) {
     const c = this.w.vicino(x, z);
-    this.nemici.push({ id: this.uid++, tipo, x: this.w.cx(c), z: this.w.cz(c), a: 0, hp, max: hp, r: NEMICI[tipo].r, cd: this.rnd(), vx: 0, vz: 0, v: 0, att: 0, colpito: -99, ira, mira: 0, k: this.rnd(), base: null }); return this.nemici.at(-1);
+    this.nemici.push({ id: this.uid++, tipo, x: this.w.cx(c), z: this.w.cz(c), a: 0, hp, max: hp, r: this.sc.nemici[tipo].r, cd: this.rnd(), vx: 0, vz: 0, v: 0, att: 0, colpito: -99, ira, mira: 0, k: this.rnd(), base: null }); return this.nemici.at(-1);
   }
   arriva({ tipo, porta }) {
-    const T = NEMICI[tipo], p = this.puntoArrivo(porta);
+    const T = this.sc.nemici[tipo], p = this.puntoArrivo(porta);
     this.crea(tipo, p.x + (this.rnd() - .5) * 14, p.z + (this.rnd() - .5) * 14, T.hp * (1 + this.giorno * .045) * (T.boss ? Math.sqrt(this.diff.orda) : 1));
     if (T.boss) this.ev('boss', { nome: T.nome, porta: p.nome });
   }
@@ -323,6 +377,7 @@ export class Sim {
     this.casse = this.casse.filter(c => {
       if (Math.hypot(c.x - g.x, c.z - g.z) > 2.4) return true;
       if (c.tipo === 'piatto') { const p = PIATTI[c.piatto]; p.f(this, this.mod.cibo); this.stat.piatti++; this.ev('piatto', { x: c.x, z: c.z, msg: `${p.nome}: ${p.desc}` }); }
+      else if (c.tipo === 'fieno') { const A = this.asino; A.hp = Math.min(A.max, A.hp + 190); A.brio = 9; this.ev('cassa', { x: c.x, z: c.z, msg: "Fieno per l'asinello: più forte e più svelto" }); }
       else if (c.tipo === 'carro') { this.ris.materiali += c.q; this.ris.munizioni += c.q; this.stat.sos++; this.ev('cassa', { x: c.x, z: c.z, msg: `Carro preso: +${c.q} materiali e munizioni` }); }
       else { this.ris[c.tipo] += c.q; this.ev('cassa', { x: c.x, z: c.z, msg: `+${c.q} ${c.tipo}` }); }
       return false;
@@ -333,9 +388,10 @@ export class Sim {
   }
   passoNemici(dt) {
     const g = this.g, w = this.w, capi = this.nemici.filter(n => n.tipo === 'ufficiale' || n.tipo === 'haynau');
+    const As = this.asino?.stato !== 'fuga' ? this.asino : null;
     for (const n of [...this.nemici]) {
-      if (n.hp <= 0) continue;
-      const T = NEMICI[n.tipo]; n.cd -= dt; n.att = Math.max(0, n.att - dt * 3); n.ira -= dt; n.vx = n.vz = 0;
+      if (n.hp <= 0) continue; if (n.tipo === 'mangano') { n.v = 0; n.att = Math.max(0, n.att - dt * .8); this.tiraMangano(n, dt); continue; }
+      const T = this.sc.nemici[n.tipo]; n.cd -= dt; n.att = Math.max(0, n.att - dt * 3); n.ira -= dt; n.vx = n.vz = 0;
       const dg = g.morto ? 1e9 : Math.hypot(g.x - n.x, g.z - n.z), c = w.i(n.x, n.z), dBand = this.cNem.dist(c);
       const mult = capi.some(u => u !== n && (u.x - n.x) ** 2 + (u.z - n.z) ** 2 < 150) ? 1.35 : 1;
       // lontano da tutto le colonne marciano più svelte, così l'orda arriva nella giornata giusta
@@ -343,6 +399,7 @@ export class Sim {
       let al = null, da = 4.2;
       for (const a of this.alleati) { const X = a.x - n.x, Z = a.z - n.z; if (X * X + Z * Z < da * da && a.hp > 0) { da = Math.hypot(X, Z); al = a; } }
       let cv = null; if (!al) this.attorno(n.x, n.z, o => { const d = Math.hypot(o.x - n.x, o.z - n.z); if (d < da) { da = d; al = cv = o; } }, this.casCiv);
+      if (As && !al) { const d = Math.hypot(As.x - n.x, As.z - n.z); if (d < 13 && d < dg + 5 && (d < 3 || w.vista(n.x, n.z, As.x, As.z))) { da = d; al = cv = As; } }
       if (n.base) { // di guardia: si muove solo se ti vede, se lo colpiscono o se passa qualcuno
         if (dg < 21 && (dg < 9 || w.vista(n.x, n.z, g.x, g.z))) n.ira = 6;
         if (n.ira <= 0 && !al) { n.v = 0; n.a += Math.sin(this.t * .7 + n.k * 9) * dt * .6; continue; }
@@ -355,10 +412,11 @@ export class Sim {
         continue;
       }
       let blocco = 0, colpo = null;
-      if (al && da < n.r + 1.2) colpo = () => { if (cv) this.ferisciCiv(cv, T.danno * mult); else al.hp -= T.danno * mult; };
+      if (al && da < n.r + 1.2) colpo = () => { if (cv && cv === As) this.colpisciAsino(T.danno * mult); else if (cv) this.ferisciCiv(cv, T.danno * mult); else al.hp -= T.danno * mult; };
       else if (dg < n.r + 1.15) colpo = () => this.colpisci(T.danno);
-      else if (al && da < dg) { this.verso(n, al.x, al.z, v); blocco = this.barrDavanti(n); }
+      else if (al && (da < dg || al === As)) { this.verso(n, al.x, al.z, v); blocco = this.barrDavanti(n); }
       else if (dg < 60 && this.cGio.dist(c) < (n.ira > 0 ? 45 : 15)) { if (dg < 3 && w.vista(n.x, n.z, g.x, g.z)) { this.verso(n, g.x, g.z, v); blocco = this.barrDavanti(n); } else blocco = this.segui(n, this.cGio, v); }
+      else if (As && !n.base && As.verso.d && As.verso.dist(c) < 145) blocco = this.segui(n, As.verso, v);
       else {
         const r = dBand < 3.2 && this.rioni.find(r => r.preso && Math.hypot(r.x - n.x, r.z - n.z) < 5.5);
         if (r) { n.a = Math.atan2(r.x - n.x, r.z - n.z); colpo = () => this.colpisciRione(r, Math.min(45, T.barr)); } else blocco = this.segui(n, this.cNem, v);
@@ -370,7 +428,7 @@ export class Sim {
         continue;
       }
       if (colpo && n.cd <= 0) { n.cd = 1; n.att = 1; colpo(); }
-      if (n.tipo === 'haynau' && (n.urlo = (n.urlo ?? 12) - dt) <= 0) { n.urlo = 16; this.ev('urlo', { x: n.x, z: n.z }); for (let k = 0; k < 6; k++) this.crea('grenzer', n.x + (this.rnd() - .5) * 8, n.z + (this.rnd() - .5) * 8, NEMICI.grenzer.hp, 8); }
+      if (n.tipo === 'haynau' && (n.urlo = (n.urlo ?? 12) - dt) <= 0) { n.urlo = 16; this.ev('urlo', { x: n.x, z: n.z }); for (let k = 0; k < 6; k++) this.crea('grenzer', n.x + (this.rnd() - .5) * 8, n.z + (this.rnd() - .5) * 8, this.sc.nemici.grenzer.hp, 8); }
       // non accavallarsi
       let px = 0, pz = 0;
       this.attorno(n.x, n.z, o => { if (o === n) return; const X = n.x - o.x, Z = n.z - o.z, D = X * X + Z * Z, R = n.r + o.r; if (D < R * R && D > 1e-5) { const d = Math.sqrt(D), f = (R - d) / d * (o.r / R); px += X * f; pz += Z * f; } });
@@ -420,18 +478,18 @@ export class Sim {
     this.bombe = this.bombe.filter(b => {
       if ((b.t -= dt) > 0) return true;
       if (this.idP === 'faustino' && g.dote > 0 && Math.hypot(b.x - g.x, b.z - g.z) < 14) { this.ev('parata', { x: b.x, z: b.z }); return false; } // presa al volo, come nel 1438
-      this.esplodi(b.x, b.z, b.r, 90, 34, 75); return false;
+      this.esplodi(b.x, b.z, b.r, 90, 34, 75); if (b.rione) this.colpisciRione(b.rione, 60); return false;
     });
     this.granate = this.granate.filter(b => { if ((b.t += dt) < b.T) return true; this.esplodi(b.x, b.z, 4.6, 135 * this.mod.danno, 0, 0); return false; });
   }
   // Il regista: se attorno a te non succede niente, devia una parte dell'orda proprio lì. Così non si gira a vuoto
   regista(dt) {
-    const g = this.g, w = this.w; const finita = !this.code.length; if (g.morto || (finita && (this.tg > DURATA - 10 || !this.nemici.some(n => !n.base))) || this.nemici.some(n => Math.hypot(n.x - g.x, n.z - g.z) < 34)) { this.calma = 0; return; }
+    const g = this.g, w = this.w; const finita = !this.code.length; if (g.morto || (finita && (this.tg > this.sc.durata - 10 || !this.nemici.some(n => !n.base))) || this.nemici.some(n => Math.hypot(n.x - g.x, n.z - g.z) < 34)) { this.calma = 0; return; }
     if ((this.calma += dt) < REGISTA.calma) return;
     for (let k = 0; k < 160; k++) {
       const a = this.rnd() * 6.283, r = 26 + this.rnd() * 18, c = w.i(g.x + Math.cos(a) * r, g.z + Math.sin(a) * r), d = this.cGio.dist(c); if (c < 0 || w.g[c] || d > 46 || d < 26 || w.vista(g.x, g.z, w.cx(c), w.cz(c))) continue;
-      const lista = finita ? Object.keys(this.G.mix).slice(0, 3).map(tipo => ({ tipo })) /* orda già tutta in campo: arrivano gli sbandati */ : this.code.filter(q => !NEMICI[q.tipo].boss).slice(0, Math.round(REGISTA.pattuglia + this.giorno * .5));
-      for (const q of lista) { if (!finita) this.code.splice(this.code.indexOf(q), 1); this.crea(q.tipo, w.cx(c) + (this.rnd() - .5) * 5, w.cz(c) + (this.rnd() - .5) * 5, NEMICI[q.tipo].hp * (1 + this.giorno * .045), 25); }
+      const lista = finita ? Object.keys(this.G.mix).slice(0, 3).map(tipo => ({ tipo })) /* orda già tutta in campo: arrivano gli sbandati */ : this.code.filter(q => !this.sc.nemici[q.tipo].boss).slice(0, Math.round(REGISTA.pattuglia + this.giorno * .5));
+      for (const q of lista) { if (!finita) this.code.splice(this.code.indexOf(q), 1); this.crea(q.tipo, w.cx(c) + (this.rnd() - .5) * 5, w.cz(c) + (this.rnd() - .5) * 5, this.sc.nemici[q.tipo].hp * (1 + this.giorno * .045), 25); }
       this.calma = 0; return;
     }
     this.calma = REGISTA.calma - 1;
@@ -478,6 +536,7 @@ export class Sim {
       else { if (this.t - c.colpito > 6) c.hp = Math.min(c.max, c.hp + 2 * dt); const d = Math.hypot(c.hx - c.x, c.hz - c.z); if (d > .8) this.verso(c, c.hx, c.hz, Math.min(3.5, d * 2)); }
       const x0 = c.x, z0 = c.z; this.muovi(c, c.vx * dt, c.vz * dt); c.v = Math.hypot(c.x - x0, c.z - z0) / dt; if (c.v > .3) c.a = Math.atan2(c.vx, c.vz);
     }
+    if (salvi && this.sc.modo === 'ritirata' && this.stat.salvi >= this.meta && !this.fatto) { this.fatto = true; this.ev('obiettivo', { n: this.stat.salvi }); }
     if (this.civ.some(c => c.hp <= 0)) this.civ = this.civ.filter(c => c.hp > 0);
     for (const u of this.uscite) if (u.salvi >= u.posti && !u.pieno) { u.pieno = true; this.ev('pieno', { nome: u.nome }); }
   }
@@ -485,11 +544,11 @@ export class Sim {
   passoSos(dt) {
     const S = this.sos, g = this.g, w = this.w;
     if (!S) {
-      if ((this.tSos -= dt) > 0 || this.tg > DURATA - 25) return; this.tSos = SOS.ogni * (.8 + this.rnd() * .4); const cal = w.calpestabili, presi = this.presi();
+      if ((this.tSos -= dt) > 0 || this.tg > this.sc.durata - 25) return; this.tSos = SOS.ogni * (.8 + this.rnd() * .4); const cal = w.calpestabili, presi = this.presi();
       for (let k = 0; k < 400; k++) {
         const c = cal[Math.floor(this.rnd() * cal.length)], x = w.cx(c), z = w.cz(c), d = Math.hypot(x - g.x, z - g.z); if (d < 45 || d > 115 || !w.via[c] || !presi.some(r => Math.hypot(r.x - x, r.z - z) < 140) || this.cLog.dist(c) > 520) continue;
         const gente = this.rnd() < .6, s = this.sos = { x, z, t: SOS.durata, gente, civ: [], cassa: null }, mix = Object.keys(this.G.mix).filter(t => t !== 'granatiere');
-        for (let i = 0, n = Math.round((4 + this.giorno * .9) * (.7 + .4 * this.diff.orda)); i < n; i++) { const t = mix[Math.floor(this.rnd() * mix.length)], a = i / n * 6.28; this.crea(t, x + Math.cos(a) * 5, z + Math.sin(a) * 5, NEMICI[t].hp * (1 + this.giorno * .045)).base = s; }
+        for (let i = 0, n = Math.round((4 + this.giorno * .9) * (.7 + .4 * this.diff.orda)); i < n; i++) { const t = mix[Math.floor(this.rnd() * mix.length)], a = i / n * 6.28; this.crea(t, x + Math.cos(a) * 5, z + Math.sin(a) * 5, this.sc.nemici[t].hp * (1 + this.giorno * .045)).base = s; }
         if (gente) for (let i = 0; i < 5; i++) s.civ.push(this.civile(x, z, 4.5, this.rioni[0], 'assediati'));
         else { s.cassa = { x, z, tipo: 'carro', q: 55 + this.giorno * 6, sos: 1 }; this.casse.push(s.cassa); }
         this.ev('sos', { gente, x, z }); return;
@@ -501,10 +560,10 @@ export class Sim {
     else if (S.t <= 0) { for (const c of S.civ) if (c.stato === 'assediati') c.stato = 'rientro'; for (const n of this.nemici) if (n.base === S) n.base = null; if (S.cassa) this.casse = this.casse.filter(c => c !== S.cassa); this.ev('sosNo', { gente: S.gente }); this.sos = null; }
   }
   spawnPresidio(r) {
-    r.presidio = true; const mix = Object.entries(this.G.mix), n = Math.round((r.id === 'castello' ? 22 : PRESIDIO[Math.min(4, r.d)]) * (.55 + .5 * this.diff.orda) + this.giorno * .5), tot = mix.reduce((s, m) => s + m[1], 0);
+    r.presidio = true; if (this.sc.modo === 'ritirata' && r.id === 'castello' && !this.giorno) return void (r.presidio = false); const mix = Object.entries(this.G.mix), n = Math.round((r.id === 'castello' ? 22 : PRESIDIO[Math.min(4, r.d)]) * (.55 + .5 * this.diff.orda) + this.giorno * .5), tot = mix.reduce((s, m) => s + m[1], 0);
     for (let i = 0; i < n; i++) {
       let k = this.rnd() * tot, t = 'fante'; for (const [m, v] of mix) if ((k -= v) <= 0) { t = m; break; } if (i === 0 && r.d > 1) t = 'ufficiale'; if (r.id === 'castello' && i % 9 === 4) t = 'granatiere';
-      const a = this.rnd() * 6.28, d = 3 + this.rnd() * 9; this.crea(t, r.x + Math.cos(a) * d, r.z + Math.sin(a) * d, NEMICI[t].hp * (1 + this.giorno * .045)).base = r;
+      const a = this.rnd() * 6.28, d = 3 + this.rnd() * 9; this.crea(t, r.x + Math.cos(a) * d, r.z + Math.sin(a) * d, this.sc.nemici[t].hp * (1 + this.giorno * .045)).base = r;
     }
   }
   passoRioni(dt) {

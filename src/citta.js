@@ -5,10 +5,10 @@ import { hash, RIONI } from './mondo.js';
 
 export const uni = { // valori condivisi da tutti i materiali della città
   uGio: { value: new T.Vector3() }, uRaggio: { value: 40 }, uMappa: { value: null }, uSuolo: { value: null },
-  uBox: { value: new T.Vector4() }, uNotte: { value: 0 }, uT: { value: 0 }, uAlt: { value: null }, uRioni: { value: RIONI.map(() => new T.Vector3()) },
+  uBox: { value: new T.Vector4() }, uNotte: { value: 0 }, uNeve: { value: 0 }, uT: { value: 0 }, uAlt: { value: null }, uRioni: { value: RIONI.map(() => new T.Vector3()) },
 };
 const COMUNE = /* glsl */`
-uniform vec3 uGio; uniform float uRaggio, uNotte, uT; uniform sampler2D uMappa, uSuolo, uAlt; uniform vec4 uBox; uniform vec3 uRioni[${RIONI.length}];
+uniform vec3 uGio; uniform float uRaggio, uNotte, uT, uNeve; uniform sampler2D uMappa, uSuolo, uAlt; uniform vec4 uBox; uniform vec3 uRioni[${RIONI.length}];
 varying vec3 vMondo;
 float h21(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
 float rum(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y); }
@@ -35,8 +35,10 @@ float taglia(){
   return 1.-smoothstep(.55-w,.55+w,k);
 }
 `;
+// Neve su tutto ciò che guarda in alto; a terra resta più sottile dove si cammina e non entra negli edifici aperti
+const NEVE = terra => `if(uNeve>0.){ vec3 nn=normalize(cross(dFdx(vMondo),dFdy(vMondo))); float su=smoothstep(.5,.8,abs(nn.y))*uNeve, mac=rum(vMondo.xz*.35)*.6+rum(vMondo.xz*1.7)*.4; ${terra ? 'vec4 sn=texture2D(uSuolo,uvM(vMondo.xz)); su*=smoothstep(.3,.7,texture2D(uMappa,uvM(vMondo.xz)).a)*mix(1.,smoothstep(.25,.75,mac),.35+.4*sn.r);' : 'su*=.72+.28*mac;'} diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.74,.80,.90)*(.86+.2*mac),su*.93); }`;
 // Aggiunge a un materiale standard il nostro codice (colore e, se serve, normale)
-export function materiale(opz, { attr = '', vert = '', testa = '', colore = '', normale = '', luce = '', taglio = true, chioma = false } = {}) {
+export function materiale(opz, { attr = '', vert = '', testa = '', colore = '', normale = '', luce = '', taglio = true, chioma = false, terra = false } = {}) {
   const m = new T.MeshLambertMaterial({ ...opz, alphaToCoverage: taglio });
   if (chioma) m.defines = chioma === 'foglie' ? { CHIOMA: 1, FOGLIE: 1 } : { CHIOMA: 1 };
   m.onBeforeCompile = s => {
@@ -49,11 +51,11 @@ export function materiale(opz, { attr = '', vert = '', testa = '', colore = '', 
         #endif
         vMondo=(modelMatrix*pm).xyz;\n${vert}`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${COMUNE}\n${testa}`)
-      .replace('#include <color_fragment>', `#include <color_fragment>\n${taglio ? 'float sfuma=taglia(); if(sfuma<.02) discard;' : ''}\n${colore}\n${taglio ? 'diffuseColor.rgb*=1.-.8*bordo; diffuseColor.a=sfuma;' : ''}`)
+      .replace('#include <color_fragment>', `#include <color_fragment>\n${taglio ? 'float sfuma=taglia(); if(sfuma<.02) discard;' : ''}\n${colore}\n${NEVE(terra)}\n${taglio ? 'diffuseColor.rgb*=1.-.8*bordo; diffuseColor.a=sfuma;' : ''}`)
       .replace('#include <normal_fragment_begin>', `#include <normal_fragment_begin>\n${normale}`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\n${luce}`);
   };
-  m.customProgramCacheKey = () => attr + vert + testa + colore + normale + luce + taglio + chioma;
+  m.customProgramCacheKey = () => attr + vert + testa + colore + normale + luce + taglio + chioma + terra;
   return m;
 }
 
@@ -136,7 +138,7 @@ export class Citta {
     g.computeVertexNormals(); const mt = this.matTerra(); this.add(new T.Mesh(g, mt), 2); this.add(new T.Mesh(f, mt), 2);
   }
   matTerra() {
-    return materiale({}, { taglio: false, testa: /* glsl */`
+    return materiale({}, { taglio: false, terra: true, testa: /* glsl */`
       vec3 sassi(vec2 p,float s,out float b){ p*=s; vec2 i=floor(p),f=fract(p); float a=8.,c=8.; vec2 id; for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){ vec2 o=vec2(x,y),q=o+vec2(h21(i+o),h21(i+o+7.3))*.55+.2-f; float d=dot(q,q); if(d<a){c=a;a=d;id=i+o;}else c=min(c,d);} b=smoothstep(.02,.16,sqrt(c)-sqrt(a)); return vec3(h21(id),h21(id+3.1),0.); }`,
     colore: /* glsl */`
       vec2 p=vMondo.xz; vec3 s=texture2D(uSuolo,uvM(p)).rgb; float gr=rum(p*.35), fi=rum(p*5.), mac=rum(p*.09);

@@ -56,10 +56,12 @@ export class Bot {
       if (b && p) s.manda(b, p.x - Math.sin(p.a) * 3, p.z - Math.cos(p.a) * 3);
     }
     if (g.hp < g.max * .5) { const p = s.casse.filter(c => c.tipo === 'piatto').sort((a, b) => dist(a) - dist(b))[0]; if (p && dist(p) < 130) return this.vai(p.x, p.z); }
+    const A = s.asino; if (A && A.stato !== 'fuga') { const f = A.hp < A.max * .5 && s.casse.filter(c => c.tipo === 'fieno').sort((a, b) => dist(a) - dist(b))[0]; if (f && dist(f) < 60) return this.vai(f.x, f.z); if (dist(A) < 5) { this.meta = null; return; } if (this.meta != null && Math.hypot(s.w.cx(this.meta) - A.x, s.w.cz(this.meta) - A.z) < 9) return; return this.vai(A.x, A.z); }
     if (s.t - L.colpito < 4) return this.vai(L.x, L.z);
     const attacco = [...s.rioni.filter(r => r.preso && s.t - r.colpito < 3), ...s.barricate.filter(b => s.t - b.colpita < 3 || b.hp < b.max * .5)].sort((a, b) => dist(a) - dist(b))[0];
     if (attacco) return this.vai(attacco.x, attacco.z);
     const r = this.piano.map(id => s.rioni.find(r => r.id === id)).find(r => !r.preso && s.inFronte(r)); if (r && g.hp > g.max * .55 && (s.presi().length < 2 || s.barricate.length > 2)) return this.vai(r.x, r.z);
+    const M = s.macchine().sort((a, b) => dist(a) - dist(b))[0]; if (M && g.hp > g.max * .6) return this.vai(M.x, M.z);
     const manca = this.posti.find(p => !s.barrVicina(p.x, p.z, 5));
     if (manca && s.ris.materiali > 30) { if (dist(manca) < 7) { s.costruisci(manca.x, manca.z, manca.a); return; } return this.vai(manca.x - Math.sin(manca.a) * 2, manca.z - Math.cos(manca.a) * 2); }
     if (s.sos && g.hp > g.max * .6) return this.vai(s.sos.x, s.sos.z);
