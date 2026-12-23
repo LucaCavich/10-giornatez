@@ -1,15 +1,16 @@
 // Giocare insieme. Un giocatore ospita: nel suo browser gira la partita vera. Gli altri mandano posizione e comandi e ricevono lo stato.
 // Ciò che arriva dalla rete è sempre dato da controllare: nomi ripuliti, numeri forzati, testi presi dalle tabelle locali.
-import { INCONTRI, PONTI } from './config.js?mxzie4q5';
-import { Sim, DT } from './sim.js?mxzie4q5';
-import { BANDE, DIFFICOLTA, PERSONAGGI, PREMI } from './regole.js?mxzie4q5';
-import { SCENARI } from './scenari.js?mxzie4q5';
-import { pulisci } from './classifica.js?mxzie4q5';
+import { INCONTRI, PONTI } from './config.js?mxzis07d';
+import { Sim, DT } from './sim.js?mxzis07d';
+import { BANDE, DIFFICOLTA, PERSONAGGI, PREMI } from './regole.js?mxzis07d';
+import { SCENARI } from './scenari.js?mxzis07d';
+import { pulisci } from './classifica.js?mxzis07d';
 const VERS = 'bs49e', MASSIMO = 6, LOCALE = ['127.0.0.1', 'localhost'].includes(location.hostname), DOVE = LOCALE && new URLSearchParams(location.search).get('incontri') === 'prova' ? 'ws://127.0.0.1:5861/peerjs' : INCONTRI;
 const LETTERE = 'ABCDEFGHJKLMNPQRSTUVWXYZ', caso = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => LETTERE[b % 24]).join(''), N = v => Number.isFinite(+v) ? +v : 0, R1 = v => Math.round(v * 10) / 10, R2 = v => Math.round(v * 100) / 100;
 const VIETATI = /(cazz|merd|stronz|puttan|troi[ae]|vaffa|porco ?d|dio ?(can|porc|bo)|nazi|hitler|negr|froci|ricchion)/i;
 export const bravo = n => { const p = pulisci(n); return p.length < 2 || VIETATI.test(p.replace(/[ ._'-]/g, '')) ? 'Bresciano' : p; };
 export const codiceBuono = c => /^[A-Z]{5}$/.test(c);
+const BLOCCO = 'La compagnia esiste, ma le due reti non riescono a collegarsi direttamente. Prova dallo stesso Wi-Fi di chi ospita, oppure con un\'altra rete al posto di quella mobile.';
 const STATI = ['attesa', 'marcia', 'rientro', 'assediati'], COMANDI = ['evoca', 'ordine', 'manda', 'bomba', 'usaDote', 'costruisci', 'difendi', 'partenza', 'viaggia', 'scegli'];
 
 // ---------- collegamento ----------
@@ -20,7 +21,7 @@ class Filo { // un canale sicuro per comandi ed eventi (s) e uno veloce per le p
     this.s.onopen = () => { this.vivo = true; rete.aperto(this); }; this.s.onclose = () => this.cade(); this.s.onmessage = e => this.arriva(e.data); this.v.onmessage = e => { if (typeof e.data === 'string') this.arriva(e.data); else if (e.data.byteLength < 60000) rete.foto(e.data); };
   }
   arriva(t) { if (typeof t !== 'string' || t.length > 200000) return; let j; try { j = JSON.parse(t); } catch { return; } if (j && typeof j === 'object') try { this.r.messaggio(this, j); } catch (e) { console.warn('messaggio di rete scartato', e); } }
-  async segnale(t, q) { const p = this.p; if (t === 'OFFER') { await p.setRemoteDescription(q.sdp); await p.setLocalDescription(await p.createAnswer()); this.r.segnala('ANSWER', this.altro, { sdp: p.localDescription, type: 'data', connectionId: this.cid }); } else if (t === 'ANSWER') await p.setRemoteDescription(q.sdp); else if (t === 'CANDIDATE') { if (!p.remoteDescription) return void this.coda.push(q.candidate); await p.addIceCandidate(q.candidate); } if (t !== 'CANDIDATE') for (const c of this.coda.splice(0)) await p.addIceCandidate(c); }
+  async segnale(t, q) { const p = this.p; if (t === 'OFFER') { await p.setRemoteDescription(q.sdp); await p.setLocalDescription(await p.createAnswer()); this.r.segnala('ANSWER', this.altro, { sdp: p.localDescription, type: 'data', connectionId: this.cid }); } else if (t === 'ANSWER') { this.risposto = true; await p.setRemoteDescription(q.sdp); } else if (t === 'CANDIDATE') { if (!p.remoteDescription) return void this.coda.push(q.candidate); await p.addIceCandidate(q.candidate); } if (t !== 'CANDIDATE') for (const c of this.coda.splice(0)) await p.addIceCandidate(c); }
   manda(j) { if (this.s.readyState === 'open') this.s.send(JSON.stringify(j)); } // ordinato e garantito
   veloce(d) { if (this.v.readyState === 'open' && this.v.bufferedAmount < 60000) this.v.send(d); }
   cade() { if (this.giu) return; this.giu = true; this.r.caduto(this); try { this.p.close(); } catch { /* già chiuso */ } }
@@ -36,11 +37,11 @@ export class Rete {
   async raggiungi(codice) { this.codice = codice; this.id = `${VERS}-${codice}`; return this.bussa(); }
   async bussa() {
     if (!await this.apri(`${VERS}-${caso(12)}`)) return this.finisci('Il punto d\'incontro non risponde. Riprova tra poco.'), false; const cid = 'dc_' + caso(10), l = this.fili[0] = new Filo(this, this.id, cid); await l.p.setLocalDescription(await l.p.createOffer()); this.segnala('OFFER', this.id, { sdp: l.p.localDescription, type: 'data', connectionId: cid, label: cid, reliable: true, serialization: 'none' });
-    return new Promise(r => { this.pronto = r; setTimeout(() => { if (!l.vivo) { this.finisci(this.codice ? 'Nessuna compagnia con questo codice, oppure la tua rete blocca il collegamento diretto.' : 'La piazza non risponde: forse chi ospitava è appena uscito. Riprova tra un minuto.'); r(false); } }, 14000); });
+    return new Promise(r => { this.pronto = r; setTimeout(() => { if (!l.vivo && !this.finita) { this.finisci(l.risposto ? BLOCCO : this.codice ? 'Chi ospita non risponde: la compagnia potrebbe essere chiusa. Controlla il codice.' : 'La piazza non risponde: forse chi ospitava è appena uscito. Riprova tra un minuto.'); r(false); } }, 25000); });
   }
   apri(id, provo) { // collegamento al punto d'incontro
     return new Promise(ok => { const w = this.w = new WebSocket(`${DOVE}?key=peerjs&id=${id}&token=${caso(10).toLowerCase()}&version=1.5.5`); let fatto = false; const di = v => { if (!fatto) { fatto = true; ok(v); } }; setTimeout(() => { if (!fatto) { w.close(); if (provo) this.finisci('Il punto d\'incontro non risponde. Riprova tra poco.'); di(false); } }, 9000);
-      w.onmessage = e => { let j; try { j = JSON.parse(e.data); } catch { return; } if (j.type === 'OPEN') { clearInterval(this.hb); this.hb = setInterval(() => w.readyState === 1 && w.send('{"type":"HEARTBEAT"}'), 5000); di(true); } else if (j.type === 'ID-TAKEN') { w.onclose = null; w.close(); di(false); } else if (['OFFER', 'ANSWER', 'CANDIDATE'].includes(j.type)) this.segnale(j); else if (j.type === 'EXPIRE' && !this.ospite && !this.fili[0]?.vivo) this.fili[0]?.cade(); };
+      w.onmessage = e => { let j; try { j = JSON.parse(e.data); } catch { return; } if (j.type === 'OPEN') { clearInterval(this.hb); this.hb = setInterval(() => w.readyState === 1 && w.send('{"type":"HEARTBEAT"}'), 5000); di(true); } else if (j.type === 'ID-TAKEN') { w.onclose = null; w.close(); di(false); } else if (['OFFER', 'ANSWER', 'CANDIDATE'].includes(j.type)) this.segnale(j); else if (j.type === 'EXPIRE' && !this.ospite && !this.fili[0]?.vivo && !this.fili[0]?.risposto) { this.finisci(this.codice ? 'Nessuna compagnia aperta con questo codice.' : 'La piazza si è appena liberata. Riprova.'); this.pronto?.(false); } };
       w.onerror = () => { if (!fatto && provo) this.finisci('Il punto d\'incontro non risponde. Controlla la connessione.'); di(false); };
       w.onclose = () => { clearInterval(this.hb); if (this.ospite && !this.finita && fatto) setTimeout(() => { if (!this.finita) this.apri(id); }, 4000); }; }); // chi ospita resta raggiungibile
   }
@@ -48,7 +49,7 @@ export class Rete {
   segnale({ type, src, payload }) { if (!payload || typeof src !== 'string') return; const cid = payload.connectionId; let l = this.fili.find(l => l.altro === src && l.cid === cid); if (!l) { if (type !== 'OFFER' || !this.ospite || this.fili.length > 12) return; l = new Filo(this, src, cid); this.fili.push(l); } l.segnale(type, payload).catch(() => l.cade()); }
   aperto(l) { if (!this.ospite) { l.manda({ k: 'ciao', nome: this.io.nome, idP: this.io.idP }); this.pronto?.(true); } }
   caduto(l) {
-    this.fili = this.fili.filter(q => q !== l); if (!this.ospite) return this.finisci(l.vivo ? 'Chi ospitava la partita se n\'è andato.' : 'Non riesco a collegarmi. Alcune reti, specie quelle mobili, bloccano i collegamenti diretti.');
+    this.fili = this.fili.filter(q => q !== l); if (!this.ospite) return this.finisci(l.vivo ? 'Chi ospitava la partita se n\'è andato.' : BLOCCO);
     this.posti = this.posti.filter(p => p !== l.posto); if (l.g && this.sim) { this.sim.esce(l.g); this.sim.ev('compagno', { nome: l.g.nome, via: 1 }); } this.elenco();
   }
   finisci(t) { if (this.finita) return; this.chiudi(); this.f.fine(t); }
@@ -111,6 +112,7 @@ export class SimLontana extends Sim {
   }
   colonna() { const c = this.col.get(this.g.i); return c && c[1] && this.rione(c[1]) ? { r: this.rione(c[1]), u: this.uscite.find(u => u.rione === c[2]), gr: { length: c[3] | 0 }, inAttesa: c[4] | 0 } : null; }
   passo() {
+    const l0 = this.rete.fili[0]; if (l0?.ora && performance.now() - l0.ora > 8000) { setTimeout(() => l0.cade()); return; } // chi ospita è sparito senza salutare
     const dt = DT, g = this.g, I = g.inp; this.t += dt; if (this.fase === 'scelta') this.tScelta -= dt; if (this.fase === 'gioco') this.tg += dt;
     for (const e of this.gente.values()) { const d = Math.hypot(e.tx - e.x, e.tz - e.z), k = d > 8 ? 1 : .34; e.x += (e.tx - e.x) * k; e.z += (e.tz - e.z) * k; let q = (e.ta - e.a) % 6.2832; if (q > 3.1416) q -= 6.2832; if (q < -3.1416) q += 6.2832; e.a += q * .4; e.att = Math.max(0, e.att - dt * 3); }
     for (const p of this.gio) if (p.tx !== undefined && (p !== g || !this.inCampo(g))) { const k = Math.hypot(p.tx - p.x, p.tz - p.z) > 9 ? 1 : .34; p.x += (p.tx - p.x) * k; p.z += (p.tz - p.z) * k; if (p !== g) p.a = p.ta; }

@@ -1,6 +1,6 @@
 // Comandi per telefono e tablet. Pollice sinistro: movimento (a fondo corri). Mira e tiro sono automatici;
 // trascinando a destra si mira a mano. I pulsanti che non servono in quel momento non si vedono.
-import { ARMI } from './regole.js?mxzie4q5';
+import { ARMI } from './regole.js?mxzis07d';
 const $ = id => document.getElementById(id), Q = new URLSearchParams(location.search);
 export const TOCCO = Q.has('tocco') || matchMedia('(hover:none) and (pointer:coarse)').matches;
 const IPHONE = /iPhone|iPod/.test(navigator.userAgent), APP = matchMedia('(display-mode:fullscreen),(display-mode:standalone)').matches || navigator.standalone;
