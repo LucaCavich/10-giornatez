@@ -1,14 +1,14 @@
 // Costruisce Brescia in 3D dai dati della mappa. Facciate, tetti e selciati sono disegnati dagli shader:
 // nessuna immagine presa da Google o da altri servizi.
 import * as T from 'three';
-import { hash, RIONI } from './mondo.js';
+import { hash, RIONI } from './mondo.js?mxzie4q5';
 
 export const uni = { // valori condivisi da tutti i materiali della città
   uGio: { value: new T.Vector3() }, uRaggio: { value: 40 }, uMappa: { value: null }, uSuolo: { value: null },
-  uBox: { value: new T.Vector4() }, uNotte: { value: 0 }, uNeve: { value: 0 }, uT: { value: 0 }, uAlt: { value: null }, uRioni: { value: RIONI.map(() => new T.Vector3()) },
+  uBox: { value: new T.Vector4() }, uNotte: { value: 0 }, uNeve: { value: 0 }, uT: { value: 0 }, uAlt: { value: null }, uDett: { value: 1 }, uRioni: { value: RIONI.map(() => new T.Vector3()) },
 };
 const COMUNE = /* glsl */`
-uniform vec3 uGio; uniform float uRaggio, uNotte, uT, uNeve; uniform sampler2D uMappa, uSuolo, uAlt; uniform vec4 uBox; uniform vec3 uRioni[${RIONI.length}];
+uniform vec3 uGio; uniform float uRaggio, uNotte, uT, uNeve, uDett; uniform sampler2D uMappa, uSuolo, uAlt; uniform vec4 uBox; uniform vec3 uRioni[${RIONI.length}];
 varying vec3 vMondo;
 float h21(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
 float rum(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y); }
@@ -64,6 +64,8 @@ const PALETTE = ['#e6d3ac', '#dcc08c', '#e9dcc0', '#d9b48a', '#cfa57c', '#e3c9a4
 function texture(canvas, lineare = true) { const t = new T.CanvasTexture(canvas); t.flipY = false; t.generateMipmaps = false; t.minFilter = t.magFilter = lineare ? T.LinearFilter : T.NearestFilter; t.colorSpace = T.NoColorSpace; return t; }
 function tela(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
 
+// e = edificio, l = i due vertici della parete, y = da che a che altezza (m), w = larghezza se diversa dalla parete
+const FACCIATE = { orologio: { e: 1361, l: [5, 0], y: [9.4, 20.8], w: 6.3 }, miracoli: { e: 452, l: [0, 1], y: [-.2, 24] }, pallata: { e: 121, l: [0, 2], y: [0, 31.9] } };
 export class Citta {
   constructor(mondo) {
     this.w = mondo; this.m = mondo.m; this.gruppo = new T.Group(); const [x0, z0, x1, z1] = this.m.box; uni.uBox.value.set(x0, z0, x1, z1);
@@ -149,7 +151,7 @@ export class Citta {
       vec3 erba=mix(vec3(.24,.27,.15),vec3(.38,.37,.22),rum(p*.6))*(.72+.4*rum(p*7.)+.12*mix(.5,h21(floor(p*9.)),fine(p,.12)));
       vec3 col=mix(lastre,ciot,smoothstep(.4,.6,s.g)); col=mix(col,asf,smoothstep(.4,.6,s.r)); col=mix(col,erba,smoothstep(.35,.6,s.b)*(1.-smoothstep(.4,.6,s.r)));
       float bordo=smoothstep(.35,.5,s.r)*(1.-smoothstep(.5,.65,s.r)); col=mix(col,vec3(.5,.49,.46),bordo*.5);
-      float vic=texture2D(uMappa,uvM(p)).a; col*=mix(.55,1.,smoothstep(.45,1.,vic)); col=mix(vec3(.05),col,smoothstep(.15,.4,vic)); // ombra ai piedi dei muri, pianta scura dentro gli edifici
+      float vic=texture2D(uMappa,uvM(p)).a; col*=mix(.55,1.,smoothstep(.45,1.,vic)); col=mix(uGio.y>9e5?col*.8:vec3(.05),col,smoothstep(.15,.4,vic)); // ombra ai piedi dei muri, pianta scura dentro gli edifici
       diffuseColor.rgb=pow(col,vec3(1.75))*1.55;
       vec3 nw=normalize(cross(dFdx(vMondo),dFdy(vMondo))); float rip=1.-smoothstep(.62,.8,abs(nw.y)); if(rip>0.) diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.23,.2,.13)*(.7+.6*rum(vMondo.xz*1.3+vMondo.y)),rip*.8);
       // zone: quelle occupate sono smorte, il confine è segnato a terra
@@ -184,6 +186,7 @@ export class Citta {
     this.add(new T.Mesh(g, materiale({ vertexColors: true, side: T.DoubleSide, shadowSide: T.DoubleSide }, {
       attr: 'attribute vec2 aUv; attribute vec4 aInf; varying vec2 vU; varying vec4 vI; varying vec3 vN;', vert: 'vU=aUv; vI=aInf; vN=normal;', testa: testaMuro, luce: 'totalEmissiveRadiance+=vec3(1.,.62,.25)*lume;',
       colore: /* glsl */`
+      float yt=vMondo.y-alt(vMondo.xz); if(yt<3.9&&texture2D(uMappa,uvM(vMondo.xz-vN.xz*1.3)).a>.6){ float na=max(1.,floor(vI.x/3.7)),ba=vI.x/na,ra=ba*.5-.3,xa=abs(fract(vU.x/ba)-.5)*ba; ra=min(ra,1.7); if(xa<ra&&yt<2.2+sqrt(max(0.,ra*ra-xa*xa))) discard; } // androni e passaggi coperti: si vede attraverso
       vec3 m=diffuseColor.rgb; float y=vU.y,H=vI.y,s=floor(vI.z*64.+.5)/64.; float sporco=rum(vU*vec2(.5,.22)+s*40.); m*=.86+.2*sporco; m*=mix(.62,1.,smoothstep(-.3,2.2,y+sporco));
       if(vI.w<.5||vI.w>2.5){
         float pt=vI.w>2.5?3.6:4.1, nb=max(1.,floor(vI.x/(vI.w>2.5?2.6:3.1))), bw=vI.x/nb, ib=floor(vU.x/bw), x=vU.x-(ib+.5)*bw;
@@ -212,7 +215,8 @@ export class Citta {
         float r=floor(y/.55); vec2 l=vec2(vU.x/1.1+.5*mod(r,2.),y/.55),f=fract(l); float gi=smoothstep(0.,.05,f.x)*smoothstep(1.,.95,f.x)*smoothstep(0.,.09,f.y)*smoothstep(1.,.91,f.y); float t=h21(floor(l)+s); m=mix(vec3(.72,.68,.58),vec3(.40,.38,.35),step(.68,t))*(.8+.3*t); m*=mix(.6,1.,gi)*(.8+.3*sporco);
       }
       m=mix(m,vec3(.48,.44,.38),smoothstep(H-.45,H-.4,y)*.8); diffuseColor.rgb=m;
-      if(dot(vN,cameraPosition-vMondo)<0.){ diffuseColor.rgb=vec3(.02,.018,.016); lume=0.; bordo=0.; } // interno: sezione scura` })));
+      if(dot(vN,cameraPosition-vMondo)<0.){ diffuseColor.rgb=uGio.y>9e5&&vMondo.y<alt(vMondo.xz)+3.8?vec3(.44,.37,.29)*(.7+.4*rum(vU*2.)):vec3(.02,.018,.016); lume=0.; bordo=0.; } // interno: sezione scura` })));
+    this.gronde(); this.facciate();
     const gt = new T.BufferGeometry(); gt.setAttribute('position', F(tp, 3)); gt.setAttribute('normal', F(tp.map((_, i) => i % 3 === 1 ? 1 : 0), 3)); gt.setAttribute('aS', F(tc, 1)); gt.setAttribute('aT', F(tt, 1)); gt.setAttribute('aA', F(ta, 2));
     this.add(new T.Mesh(gt, materiale({ side: T.DoubleSide }, {
       attr: 'attribute float aS,aT; attribute vec2 aA; varying float vS,vT; varying vec2 vA;', vert: 'vS=aS; vT=aT; vA=aA;', testa: 'varying float vS,vT; varying vec2 vA; vec3 nT;',
@@ -226,6 +230,27 @@ export class Citta {
       } else if(vT<1.5){ c=vec3(.36,.35,.33)*(.8+.35*rum(vMondo.xz*.7)); c=mix(vec3(.5,.48,.44),c,smoothstep(.4,.5,D)); float im=step(.93,h21(floor(vMondo.xz*.4))); c=mix(c,vec3(.5,.51,.52),im*step(1.5,D)); }
       else { c=vec3(.33,.38,.37)*(.82+.2*step(.12,fract(dot(vMondo.xz,vec2(-d.y,d.x))*1.2)))*(.85+.25*rum(vMondo.xz)); nT=normalize(vec3(d.x*.4,1.,d.y*.4)); }
       diffuseColor.rgb=pow(c,vec3(1.25))*1.12;`, normale: 'normal=normalize((viewMatrix*vec4(nT,0.)).xyz);' })));
+  }
+  // Facciate da foto vere, raddrizzate (dati/facciate/CREDITI.md): un pannello a un palmo dal muro
+  facciate() {
+    for (const [nome, F] of Object.entries(FACCIATE)) {
+      const e = this.m.edifici[F.e]; if (!e) continue; let [a, b] = F.l.map(i => e.p[i]); const cx = e.p.reduce((t, p) => t + p[0], 0) / e.p.length, cz = e.p.reduce((t, p) => t + p[1], 0) / e.p.length, L = Math.hypot(b[0] - a[0], b[1] - a[1]); let nx = (b[1] - a[1]) / L, nz = -(b[0] - a[0]) / L; const mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2; if (nx * (mx - cx) + nz * (mz - cz) < 0) { nx = -nx; nz = -nz; }
+      const w = (F.w || L) / 2, X = mx + nx * .16, Z = mz + nz * .16, q = this.w.quota(mx + nx * 2, mz + nz * 2), g = new T.PlaneGeometry(1, 1), P = g.attributes.position, N = g.attributes.normal; [[-1, 1], [1, 1], [-1, 0], [1, 0]].forEach(([s, t], i) => { P.setXYZ(i, X + nz * s * w, q + F.y[t], Z - nx * s * w); N.setXYZ(i, nx, 0, nz); });
+      const t = new T.TextureLoader().load(`dati/facciate/${nome}.webp`); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; const o = this.add(new T.Mesh(g, materiale({ map: t, alphaTest: .5, side: T.DoubleSide, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: .1 }, { colore: 'if(diffuseColor.a<.5)discard;' })), 3); o.userData.nome = nome;
+    }
+  }
+  // Gronde sporgenti e comignoli: si vedono bene da terra e si possono spegnere nelle opzioni
+  gronde() {
+    const w = this.w, pos = [], col = [], C = new T.Color(), S = .55, com = [], quad = (a, b, c, d, k) => { C.set(k); for (const q of [a, b, c, a, c, d]) { pos.push(...q); col.push(C.r, C.g, C.b); } };
+    this.m.edifici.forEach((e, n) => {
+      if (e.m || e.h < 5 || n === FACCIATE.miracoli.e) return; const y = this.cime[n], P = e.p, N = P.length, nor = P.map((a, i) => { const b = P[(i + 1) % N], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[1] - a[1]) / L, -(b[0] - a[0]) / L, L]; }), tg = ['#8a5238', '#7d4a34', '#96603f'][n % 3];
+      const fu = P.map((p, i) => { const a = nor[(i + N - 1) % N], b = nor[i], x = a[0] + b[0], z = a[1] + b[1], d = Math.max(.5, (x * x + z * z) / 2); return [p[0] + x / d * S, p[1] + z / d * S]; });
+      for (let i = 0; i < N; i++) { const a = P[i], b = P[(i + 1) % N], q = nor[i], A = fu[i], B = fu[(i + 1) % N]; if (q[2] < .8 || Math.hypot(A[0] - a[0], A[1] - a[1]) > 1.6 || Math.hypot(B[0] - b[0], B[1] - b[1]) > 1.6) continue; const c = w.i((a[0] + b[0]) / 2 + q[0], (a[1] + b[1]) / 2 + q[1]); if (c < 0 || w.g[c] === 1) continue;
+        quad([a[0], y + .03, a[1]], [b[0], y + .03, b[1]], [B[0], y - .16, B[1]], [A[0], y - .16, A[1]], tg); quad([A[0], y - .16, A[1]], [B[0], y - .16, B[1]], [B[0], y - .32, B[1]], [A[0], y - .32, A[1]], '#5d4a3a'); quad([A[0], y - .32, A[1]], [B[0], y - .32, B[1]], [b[0], y - .3, b[1]], [a[0], y - .3, a[1]], '#4a3a2c'); }
+      if (hash(n * 23) < .75) { const [x, z] = P[Math.floor(hash(n * 29) * N)], cx = P.reduce((t, p) => t + p[0], 0) / N, cz = P.reduce((t, p) => t + p[1], 0) / N, k = .35 + hash(n * 31) * .3, X = x + (cx - x) * k, Z = z + (cz - z) * k; if (w.g[w.i(X, Z)] === 1) com.push({ x: X, z: Z, y: y + .7, sx: .8, sy: 1.7, sz: .6, a: hash(n) * 3, c: '#a8765a' }, { x: X, z: Z, y: y + 1.62, sx: 1.05, sy: .14, sz: .85, a: hash(n) * 3, c: '#6b4636' }); }
+    });
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new T.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); const nn = g.attributes.normal; for (let i = 0; i < nn.count; i += 18) for (let k = 0; k < 6; k++) if (nn.getY(i + k) < 0) nn.setXYZ(i + k, 0, 1, 0);
+    this.fini = [this.add(new T.Mesh(g, materiale({ vertexColors: true, side: T.DoubleSide, shadowSide: T.DoubleSide })), 3), this.scatole(com, materiale({}))];
   }
   // Ponti e porte del castello: dove la strada passa la cinta
   castello() {
@@ -245,6 +270,7 @@ export class Citta {
     }
     this.scatole(sc, this.pietra);
   }
+  dettagli(v) { uni.uDett.value = v; for (const o of this.fini || []) o.visible = v > 0; }
   zone(rioni) { rioni.forEach((r, i) => uni.uRioni.value[i].set(r.x, r.z, r.preso ? 1 : 0)); }
   scatole(lista, mat, ombra) { // tante scatole {x,y,z,sx,sy,sz,a,c} in una sola mesh
     const g = new T.BoxGeometry(1, 1, 1), M = new T.InstancedMesh(g, mat, lista.length), o = new T.Object3D(), C = new T.Color();

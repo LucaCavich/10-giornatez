@@ -3,7 +3,7 @@
 //   ritirata  parti con la città in mano e la perdi un pezzo alla volta: conta quanti ne porti fuori
 //   assedio   le macchine d'assedio tirano finché non le smonti
 // Fonti storiche e idee per i prossimi: documenti/scenari-e-sequel.md
-import { ALBA_PRIMA, DURATA, FLASH, GIORNATE, NEMICI } from './regole.js';
+import { ALBA_PRIMA, DURATA, FLASH, GIORNATE, NEMICI } from './regole.js?mxzie4q5';
 
 // Cambia nome (e se serve i numeri) ai nemici di base, lasciando intatti i loro ruoli
 const schiera = o => Object.fromEntries(Object.entries(NEMICI).map(([k, v]) => [k, { ...v, ...(typeof o[k] === 'string' ? { nome: o[k] } : o[k]) }]));
@@ -71,4 +71,9 @@ export const SCENARI = {
     flash: { ...FLASH, nugent: () => 'L\'elefante si è seduto. In doppia fila, ma si è seduto.', haynau: () => 'Lo Stupor Mundi è rimasto stupito.', mangano: n => n ? `Mangano smontato. Ne restano ${n}.` : 'Smontati tutti i mangani. Legna per l\'inverno.', castello: () => 'Il Castello è nostro. Il panorama è gratis, i mangani si vedono meglio.' },
     vinta: 'Come nel 1238: l\'imperatore più potente d\'Europa smonta le tende e se ne va. L\'elefante ha lasciato una recensione negativa.' },
 };
-export const ORDINE = Object.keys(SCENARI);
+// L'addestramento (src/scuola.js): fuori dalla classifica e dai quattro secoli
+SCENARI.scuola = { ...base, nome: 'Addestramento', anno: '1849', veste: 'austriaci', nemico: 'austriaci', durataTxt: '12 lezioni, 5 minuti', breve: 'Impara tutto con calma, una cosa alla volta.', intro: 'Una lezione alla volta, senza orde e senza fretta.',
+  modo: 'scuola', durata: 1e9, alba: 1e9, unita: 'Lezione', civili: 24, nemici: schiera({}), eroe: { id: 'speri', nome: 'Tito Speri' }, bandiera: ['#151515', '#e8b923'], flash: FLASH,
+  giornate: [{ data: 'Addestramento', titolo: 'Con calma', testo: 'Segui le istruzioni in alto.', tg: 'Corso accelerato per insorti. Attestato di partecipazione non previsto.', orda: 0, porte: ['soccorso'], mix: { fante: 1 }, bombe: 0 }],
+  vinta: 'Adesso sai tutto quello che serve. La città vera però non aspetta: scegli un secolo e difendila.' };
+export const ORDINE = Object.keys(SCENARI).filter(k => k !== 'scuola');

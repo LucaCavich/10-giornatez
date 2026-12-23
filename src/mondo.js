@@ -1,4 +1,5 @@
 // Mondo di gioco: trasforma la mappa in una griglia calpestabile. Nessuna dipendenza dalla grafica.
+import { RELIQUIE } from './reliquie.js?mxzie4q5';
 export const CELLA = 1.5;
 export const hash = n => { let h = Math.imul(n | 0, 2654435761) >>> 0; h ^= h >>> 15; h = Math.imul(h, 2246822519) >>> 0; return ((h ^ (h >>> 13)) >>> 0) / 4294967296; };
 
@@ -25,6 +26,12 @@ export const USCITE = [
   { rione: 'pallata', nome: 'Pullman alla Pallata', sigla: 'BUS', lat: 45.5409, lon: 10.2154, posti: 40 },
   { rione: 'martiri', nome: 'Navetta per il treno di Iseo', sigla: 'BUS', lat: 45.5367, lon: 10.2150, posti: 40 },
   { rione: 'brusato', nome: 'Pullman in piazza Brusato', sigla: 'BUS', lat: 45.5380, lon: 10.2288, posti: 40 },
+];
+// Le tre fermate della metro che cadono dentro la mappa sono quelle vere, nell'ordine vero. Stazione FS sta fuori dai rioni: è sempre aperta.
+export const METRO = [
+  { id: 'm-sanfaustino', nome: 'San Faustino', rione: 'sanfaustino', lat: 45.54486, lon: 10.22033 },
+  { id: 'm-vittoria', nome: 'Vittoria', rione: 'vittoria', lat: 45.53877, lon: 10.21870 },
+  { id: 'm-stazione', nome: 'Stazione FS', rione: null, lat: 45.5334, lon: 10.2137 },
 ];
 // Cinta del castello, ricalcata sulle mura di OpenStreetMap. Coppie (est, sud) in centomillesimi di grado da CAST0.
 // Dentro il terreno è un terrapieno, fuori c'è il fossato; il secondo anello è il ripiano del Mastio.
@@ -157,7 +164,7 @@ export class Mondo {
     for (let c = 0; c < g.length; c++) if (!g[c] && !visto[c]) g[c] = 5;
     this.calpestabili = q;
     const aggancia = l => l.map(p => { const c = this.vicino(...this.xy(p)); return { ...p, x: this.cx(c), z: this.cz(c), c }; });
-    this.rioni = aggancia(RIONI); this.porte = aggancia(PORTE); this.uscite = aggancia(USCITE);
+    this.rioni = aggancia(RIONI); this.porte = aggancia(PORTE); this.uscite = aggancia(USCITE); this.metro = aggancia(METRO); this.reliquie = aggancia(RELIQUIE);
   }
   vicino(x, z, R = 60) { // cella libera più vicina
     let best = -1, bd = 1e9; const c0 = this.i(Math.max(this.x0 + 1, Math.min(this.x1 - 1, x)), Math.max(this.z0 + 1, Math.min(this.z1 - 1, z))), a = c0 % this.W, b = c0 / this.W | 0;

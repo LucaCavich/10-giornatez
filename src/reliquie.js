@@ -1,0 +1,17 @@
+// Oggetti unici nascosti in città. Chi ne trova uno può reclamarlo a fine partita: il primo a farlo ne diventa proprietario.
+// indizio = quello che si legge nel museo finché non l'hai trovato; testo = quando lo trovi. Sono scherzi, non cimeli veri.
+export const RELIQUIE = [
+  { id: 'piuma', nome: 'Una piuma della Vittoria Alata', lat: 45.5400, lon: 10.2262, segno: 'piuma', indizio: 'Dorme dove i Romani salivano i gradini. Ha perso qualcosa volando.', testo: 'Bronzo, primo secolo, leggerissima. La statua ha detto che ne ha altre.' },
+  { id: 'martello', nome: 'Il martello dei Macc de le Ure', lat: 45.5397, lon: 10.2208, segno: 'martello', indizio: 'Due matti battono le ore. Uno dei due oggi batte a mani nude.', testo: 'Stava ai piedi della torre dell\'orologio. Per questo stamattina mezzogiorno è arrivato tardi.' },
+  { id: 'pirlo', nome: 'Il Pirlo Perfetto', lat: 45.5366, lon: 10.2300, segno: 'pirlo', indizio: 'Si versa dove la movida non ha mai avuto paura degli zombie.', testo: 'Le proporzioni sono esatte. Nessuno le dirà mai ad alta voce.' },
+  { id: 'volante', nome: 'Il volante di una OM 665', lat: 45.5376, lon: 10.2187, segno: 'volante', indizio: 'Mille miglia, e poi l\'ha lasciato vicino al mercato.', testo: 'Nel 1927 una macchina così vinse la prima Mille Miglia. Il resto dell\'auto sta arrivando.' },
+  { id: 'chiave', nome: 'La chiave del Castello', lat: 45.5433, lon: 10.2243, segno: 'chiave', indizio: 'Apre un portone che nessuno chiude più, sotto una torre rotonda.', testo: 'Pesa due chili. Ecco perché la lasciavano sempre sotto lo zerbino.' },
+  { id: 'rosa', nome: 'Una rosa camuna tascabile', lat: 45.5396, lon: 10.2284, segno: 'rosa', indizio: 'Scesa dalla Valle, si è fermata dalle monache longobarde.', testo: 'Quattro petali, nove coppelle, zero spiegazioni.' },
+  { id: 'girarrosto', nome: 'Il girarrosto eterno', lat: 45.5423, lon: 10.2168, segno: 'spiedo', indizio: 'Al Carmine, dove una via porta il nome delle battaglie, qualcosa gira ancora.', testo: 'Lo spiedo è cominciato nel 1849. Dicono che manchino ancora due ore.' },
+  { id: 'quaderno', nome: 'Il quaderno di Tartaglia', lat: 45.5384, lon: 10.2217, segno: 'libro', indizio: 'Un ragazzino si riparò in Duomo durante il Sacco. Contava per farsi coraggio.', testo: 'Equazioni di terzo grado e, a margine: «i francesi mi stanno antipatici».' },
+  { id: 'tondino', nome: 'Il tondino d\'oro', lat: 45.5440, lon: 10.2198, segno: 'tondino', indizio: 'Lungo la via del patrono, a nord. Luccica, ma è ferro nell\'anima.', testo: 'Diametro otto, ventiquattro carati. In Valtrompia lo usano per i fermacravatta.' },
+  { id: 'casoncello', nome: 'Il casoncello fossile', lat: 45.5371, lon: 10.2219, segno: 'casoncello', indizio: 'Dietro il teatro, sulle mura antiche. Cotto al dente, qualche secolo fa.', testo: 'Il ripieno è ancora un segreto di famiglia.' },
+  { id: 'bagoss', nome: 'Un Bagòss del 1438', lat: 45.5407, lon: 10.2159, segno: 'formaggio', indizio: 'Stagiona all\'ombra di una torre fatta coi sassi dei Romani.', testo: 'Sei secoli di stagionatura. Adesso è lui che grattugia te.' },
+  { id: 'scontrino', nome: 'Lo scontrino della multa del 1849', lat: 45.5402, lon: 10.2219, segno: 'carta', indizio: 'Su per Sant\'Urbano, verso il Castello. Qualcuno non ha mai pagato.', testo: 'Importo: 520.000 lire austriache. Timbro: «mòla mia».' },
+];
+export const RELIQUIA = Object.fromEntries(RELIQUIE.map(r => [r.id, r]));

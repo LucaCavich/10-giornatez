@@ -72,11 +72,18 @@ export const BARRICATE = [null,
   { nome: 'Sacchi di sabbia e porfido', hp: 1350, costo: 2.8 },
 ];
 
+// Difese fisse: si montano vicino a una tua bandiera e lavorano da sole mentre sei altrove
+export const DIFESE = [
+  { id: 'spingarda', nome: 'Spingarda', costo: { materiali: 45, munizioni: 30 }, hp: 420, portata: 23, danno: 26, cad: .6, desc: 'Spara da sola a chi si avvicina' },
+  { id: 'polenta', nome: 'Pentolone di polenta', costo: { materiali: 40 }, hp: 560, r: 6.5, danno: 15, frena: .45, desc: 'Polenta bollente: rallenta e scotta chi ci passa' },
+  { id: 'campana', nome: 'Campana a martello', costo: { materiali: 25, memoria: 16 }, hp: 600, r: 24, ripara: 9, desc: 'Ripara da sola bandiera, barricate e difese qui attorno' },
+];
+
 export const PREMI = [
   { id: 'polvere', nome: 'Polvere asciutta', desc: 'Tutte le armi: +20% danno', f: s => { s.mod.danno *= 1.2; } },
   { id: 'fiato', nome: 'Fiato da Mille Miglia', desc: 'Corsa +12%, scatto più lungo', f: s => { s.mod.v *= 1.12; s.mod.fiato += 2; } },
   { id: 'muratori', nome: 'Muratori della Valtrompia', desc: 'Barricate +35% resistenza', f: s => { s.mod.barr *= 1.35; for (const b of s.barricate) { b.max *= 1.35; b.hp *= 1.35; } } },
-  { id: 'pelle', nome: 'Pellaccia', desc: '+30 vita massima, e ti cura', f: s => { s.g.max += 30; s.g.hp = s.g.max; } },
+  { id: 'pelle', nome: 'Pellaccia', desc: '+30 vita massima, e ti cura', f: s => { for (const g of s.gio) { g.max += 30; g.hp = g.max; } } },
   { id: 'armeria', nome: 'Armeria di Gardone', desc: '+140 munizioni subito, +25% prodotte', f: s => { s.ris.munizioni += 140; s.mod.munizioni *= 1.25; } },
   { id: 'cantiere', nome: 'Lavori in corso', desc: '+140 materiali subito, +25% prodotti', f: s => { s.ris.materiali += 140; s.mod.materiali *= 1.25; } },
   { id: 'ossario', nome: 'Memoria viva', desc: '+45 memoria subito, +25% prodotta', f: s => { s.ris.memoria += 45; s.mod.memoria *= 1.25; } },

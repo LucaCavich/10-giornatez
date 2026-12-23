@@ -1,7 +1,7 @@
 // Classifica: sempre salvata sul dispositivo; se c'è il servizio condiviso, anche lì. In più, le sfide via link.
-import { CLASSIFICA } from './config.js';
-import { SCENARI } from './scenari.js';
-import { DIFFICOLTA, PERSONAGGI } from './regole.js';
+import { CLASSIFICA } from './config.js?mxzie4q5';
+import { SCENARI } from './scenari.js?mxzie4q5';
+import { DIFFICOLTA, PERSONAGGI } from './regole.js?mxzie4q5';
 
 const CHIAVE = 'giornatez-classifica', URL_ = new URLSearchParams(location.search).get('classifica') === 'prova' && ['127.0.0.1', 'localhost'].includes(location.hostname) ? 'http://127.0.0.1:5860' : CLASSIFICA;
 export const condivisa = !!URL_;
@@ -20,6 +20,14 @@ export async function salva(v) {
   const l = leggi(CHIAVE) || []; v.quando = new Date().toISOString().slice(0, 10); l.push(v); scrivi(CHIAVE, l.sort((a, b) => b.punti - a.punti).slice(0, 300)); nome(v.nome);
   const qui = locali(v.scenario, v.livello).findIndex(q => q === v || (q.punti === v.punti && q.nome === v.nome)) + 1; if (!condivisa) return { posto: qui, dove: 'dispositivo' };
   try { const r = await chiedi('/classifica', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(v) }); return { posto: r.posto, dove: 'tutti' }; } catch (e) { return { posto: qui, dove: 'dispositivo', errore: e.message }; }
+}
+
+// Oggetti unici: il primo che firma ne diventa proprietario. Senza servizio condiviso vale solo su questo dispositivo
+const TES = 'giornatez-tesori';
+export async function tesori() { if (condivisa) try { return { mappa: (await chiedi('/tesori')).tesori, dove: 'tutti' }; } catch { /* si ripiega su quelli locali */ } return { mappa: leggi(TES) || {}, dove: 'dispositivo' }; }
+export async function reclama(n, ids) {
+  if (condivisa) try { return await chiedi('/tesori', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nome: n, ids }) }); } catch { /* si ripiega su quelli locali */ }
+  const M = leggi(TES) || {}, tue = [], altrui = []; for (const id of ids) { if (!M[id]) M[id] = { nome: n, quando: new Date().toISOString().slice(0, 10) }; if (M[id].nome === n) tue.push(id); else altrui.push([id, M[id].nome]); } scrivi(TES, M); return { tue, altrui };
 }
 
 // Sfida: il link porta con sé nome, punteggio e seme, così l'altro gioca la stessa identica partita

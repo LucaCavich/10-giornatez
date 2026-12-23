@@ -1,6 +1,6 @@
 // Comandi per telefono e tablet. Pollice sinistro: movimento (a fondo corri). Mira e tiro sono automatici;
 // trascinando a destra si mira a mano. I pulsanti che non servono in quel momento non si vedono.
-import { ARMI } from './regole.js';
+import { ARMI } from './regole.js?mxzie4q5';
 const $ = id => document.getElementById(id), Q = new URLSearchParams(location.search);
 export const TOCCO = Q.has('tocco') || matchMedia('(hover:none) and (pointer:coarse)').matches;
 const IPHONE = /iPhone|iPod/.test(navigator.userAgent), APP = matchMedia('(display-mode:fullscreen),(display-mode:standalone)').matches || navigator.standalone;
@@ -24,6 +24,7 @@ export class Tocco {
     });
     addEventListener('pointermove', e => {
       for (const s of [this.sx, this.dx, this.barr]) if (s?.id === e.pointerId) {
+        const V = f.vista(); if (V && s === this.dx) { V.gira((e.clientX - (s.px ?? s.x0)) * .0055, (e.clientY - (s.py ?? s.y0)) * .0045); s.px = e.clientX; s.py = e.clientY; continue; }
         s.x = e.clientX - s.x0; s.y = e.clientY - s.y0; const d = Math.hypot(s.x, s.y); // la base segue il dito, così non si "perde" la levetta
         if (d > MAX && s !== this.barr) { const k = (d - MAX) / d; s.x0 += s.x * k; s.y0 += s.y * k; s.x -= s.x * k; s.y -= s.y * k; } this.disegna();
       }
@@ -35,13 +36,13 @@ export class Tocco {
     addEventListener('pointerup', su); addEventListener('pointercancel', su);
     giu('tDote', () => f.sim().usaDote()); giu('tBomba', () => f.sim().bomba()); giu('tArma', () => { const g = f.sim().g; g.arma = (g.arma + 1) % ARMI.length; });
     giu('tBarr', e => { this.barr = { id: e.pointerId, x0: e.clientX, y0: e.clientY, x: 0, y: 0 }; });
-    giu('tOrdina', () => f.sim().ordina()); giu('meta', () => f.sim().partenza()); giu('mini', () => f.mappa()); giu('tPausa', () => f.pausa());
+    giu('tOrdina', () => f.elenco('ordini')); giu('tDifese', () => f.elenco('difese')); giu('tViaggia', () => f.elenco('viaggi')); $('tVista').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); f.cambia(); }); giu('meta', () => f.sim().partenza()); giu('mini', () => f.mappa()); giu('tPausa', () => f.pausa());
     giu('azione', e => { this.rinforza = true; this.ripId = e.pointerId; });
     giu('bande', e => { const b = e.target.closest('[data-b]'); if (b) f.sim().evoca(+b.dataset.b); });
     for (const t of ['gesturestart', 'dblclick']) addEventListener(t, e => e.preventDefault());
   }
   lascia() { this.sx = this.dx = this.barr = null; this.rinforza = false; this.disegna(); }
-  disegna() { for (const [id, s] of [['levaS', this.sx], ['levaD', this.dx]]) { const e = $(id); e.hidden = !s; if (!s) continue; e.style.left = s.x0 + 'px'; e.style.top = s.y0 + 'px'; e.classList.toggle('corre', id === 'levaS' && Math.hypot(s.x, s.y) > CORSA); const d = Math.hypot(s.x, s.y) || 1, k = Math.min(1, RAGGIO / d); e.firstElementChild.style.transform = `translate(${s.x * k}px,${s.y * k}px)`; } }
+  disegna() { for (const [id, s] of [['levaS', this.sx], ['levaD', this.f.vista() ? null : this.dx]]) { const e = $(id); e.hidden = !s; if (!s) continue; e.style.left = s.x0 + 'px'; e.style.top = s.y0 + 'px'; e.classList.toggle('corre', id === 'levaS' && Math.hypot(s.x, s.y) > CORSA); const d = Math.hypot(s.x, s.y) || 1, k = Math.min(1, RAGGIO / d); e.firstElementChild.style.transform = `translate(${s.x * k}px,${s.y * k}px)`; } }
   // Il bersaglio più vicino che si può colpire davvero (a tiro e senza muri in mezzo)
   cerca(sim) {
     const g = sim.g, R = ARMI[g.arma].portata * .92; let n = 0;
@@ -56,12 +57,15 @@ export class Tocco {
     else if (md > 12) { v = [d.x / md, d.y / md]; L = 6 + 11 * md / MAX; I.fuoco = true; }
     else if (b) { v = [(b.x - g.x) / vic, (b.z - g.z) / vic]; L = vic; I.fuoco = true; }
     I.ax = g.x + v[0] * L; I.az = g.z + v[1] * L; I.sciabola = !this.barr && vic < 2.6;
+    const V = this.f.vista(); if (V) { // in prima persona si spara a chi sta nel mirino, con un po' d'aiuto
+      if (m > 9) [I.mx, I.mz] = V.verso(-s.y / m, s.x / m); let q = null, best = .2; for (const n of sim.nemici) { const X = n.x - g.x, Z = n.z - g.z, L = Math.hypot(X, Z); if (n.hp <= 0 || L > ARMI[g.arma].portata * .92) continue; let e = Math.abs(Math.atan2(X, Z) - V.a) % 6.2832; if (e > Math.PI) e = 6.2832 - e; e -= Math.min(.25, .7 / L); if (e < best && sim.w.vista(g.x, g.z, n.x, n.z)) { best = e; q = n; } }
+      this.bers = q; I.fuoco = !!q; if (q) { I.ax = q.x; I.az = q.z; } else [I.ax, I.az] = V.punto(g); }
     I.azione = this.rinforza || (a?.tipo === 'ripara' && m <= 9 && md <= 12 && vic > 12); // da fermi, senza nemici addosso, si ripara da soli
   }
   hud(sim) {
     const g = sim.g, D = sim.p.dote, vivo = !g.morto; $('tDote').style.setProperty('--k', g.cdD > 0 ? 1 - g.cdD / D.attesa : 1); $('tDote').classList.toggle('no', g.cdD > 0); $('tDoteN').textContent = g.cdD > 0 ? Math.ceil(g.cdD) : D.nome;
     $('tBomba').classList.toggle('no', sim.ris.munizioni < 14); $('tBarr').classList.toggle('no', sim.ris.materiali < 12); $('tArmaN').textContent = ARMI[g.arma].nome;
-    const seg = sim.bande.some(b => b.segui), chi = seg || sim.alleati.some(a => Math.hypot(a.x - g.x, a.z - g.z) < 26); $('tOrdina').hidden = !vivo || !chi; $('tOrdina').textContent = seg ? 'Tenete qui' : 'Con me';
+    const gio = vivo && !g.viaggio && !g.fuori, f = sim.fermata(), qui = sim.rioneVicino(22); $('tOrdina').hidden = !gio || !sim.mie().length; $('tDifese').hidden = !gio || !qui?.preso || sim.ris.materiali < 25; const m = gio && sim.mete().length; $('tViaggia').hidden = !m; if (m) $('tViaggia').textContent = f ? 'Metro' : 'Canali';
     $('bande').classList.toggle('vicino', vivo && sim.contaBande() < sim.maxBande() && sim.rioni.some(r => r.preso && Math.hypot(r.x - g.x, r.z - g.z) < 22));
     $('azione').classList.toggle('tocca', sim.azione?.tipo === 'migliora' && !this.barr && vivo);
   }

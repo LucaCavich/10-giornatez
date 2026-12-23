@@ -10,6 +10,6 @@ export class Clima {
       fragmentShader: 'uniform vec3 uCol; uniform float uOp; varying float a; void main(){ float d=length(gl_PointCoord-.5); if(d>.5) discard; gl_FragColor=vec4(uCol,uOp*a*smoothstep(.5,.15,d)); }' }));
     this.m.frustumCulled = false; this.m.renderOrder = 8; this.m.visible = false; scena.add(this.m);
   }
-  scegli(t) { const C = this.c = TIPI[t]; this.m.visible = !!C; if (!C) return; this.g.setDrawRange(0, C.n); this.u.uCol.value.set(C.col); this.u.uDim.value = C.dim; this.u.uOp.value = C.op; }
+  scegli(t) { const C = this.c = TIPI[t]; this.m.visible = !!C; if (!C) return; this.g.setDrawRange(0, Math.round(C.n * (this.eff ?? 1))); this.u.uCol.value.set(C.col); this.u.uDim.value = C.dim; this.u.uOp.value = C.op; }
   aggiorna(centro, lato, dt) { if (!this.c) return; this.u.uC.value.copy(centro); this.u.uL.value = lato; this.u.uK.value = innerHeight / 900; this.u.uT.value += dt; const [x, y, z] = this.c.v; this.u.uS.value.x += x * dt; this.u.uS.value.y += y * dt; this.u.uS.value.z += z * dt; }
 }
