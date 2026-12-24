@@ -1,11 +1,13 @@
 // Giocare insieme. Un giocatore ospita: nel suo browser gira la partita vera. Gli altri mandano posizione e comandi e ricevono lo stato.
 // Ciò che arriva dalla rete è sempre dato da controllare: nomi ripuliti, numeri forzati, testi presi dalle tabelle locali.
-import { INCONTRI, PONTI } from './config.js?my0vn2h6';
-import { Sim, DT } from './sim.js?my0vn2h6';
-import { BANDE, DIFFICOLTA, PERSONAGGI, PREMI } from './regole.js?my0vn2h6';
-import { SCENARI } from './scenari.js?my0vn2h6';
-import { Arena, Duello } from './arena.js?my0vn2h6';
-import { pulisci } from './classifica.js?my0vn2h6';
+import { buono } from './guardaroba.js?my0wqmfu';
+import { POTERI } from './poteri.js?my0wqmfu';
+import { INCONTRI, PONTI } from './config.js?my0wqmfu';
+import { Sim, DT } from './sim.js?my0wqmfu';
+import { BANDE, DIFFICOLTA, PERSONAGGI, PREMI } from './regole.js?my0wqmfu';
+import { SCENARI } from './scenari.js?my0wqmfu';
+import { Arena, Duello } from './arena.js?my0wqmfu';
+import { pulisci } from './classifica.js?my0wqmfu';
 const VERS = 'bs60a', MASSIMO = 6, LOCALE = ['127.0.0.1', 'localhost'].includes(location.hostname), DOVE = LOCALE && new URLSearchParams(location.search).get('incontri') === 'prova' ? 'ws://127.0.0.1:5861/peerjs' : INCONTRI;
 const LETTERE = 'ABCDEFGHJKLMNPQRSTUVWXYZ', caso = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => LETTERE[b % 24]).join(''), N = v => Number.isFinite(+v) ? +v : 0, R1 = v => Math.round(v * 10) / 10, R2 = v => Math.round(v * 100) / 100;
 const VIETATI = /(cazz|merd|stronz|puttan|troi[ae]|vaffa|porco ?d|dio ?(can|porc|bo)|nazi|hitler|negr|froci|ricchion)/i;
@@ -48,7 +50,7 @@ export class Rete {
   }
   segnala(type, dst, payload) { if (this.w?.readyState === 1) this.w.send(JSON.stringify({ type, payload, dst })); }
   segnale({ type, src, payload }) { if (!payload || typeof src !== 'string') return; const cid = payload.connectionId; let l = this.fili.find(l => l.altro === src && l.cid === cid); if (!l) { if (type !== 'OFFER' || !this.ospite || this.fili.length > 12) return; l = new Filo(this, src, cid); this.fili.push(l); } l.segnale(type, payload).catch(() => l.cade()); }
-  aperto(l) { if (!this.ospite) { l.manda({ k: 'ciao', nome: this.io.nome, idP: this.io.idP }); this.pronto?.(true); } }
+  aperto(l) { if (!this.ospite) { l.manda({ k: 'ciao', nome: this.io.nome, idP: this.io.idP, asp: this.io.asp }); this.pronto?.(true); } }
   caduto(l) {
     this.fili = this.fili.filter(q => q !== l); if (!this.ospite) return this.finisci(l.vivo ? 'Chi ospitava la partita se n\'è andato.' : BLOCCO);
     this.posti = this.posti.filter(p => p !== l.posto); if (l.g && this.sim) { this.sim.esce(l.g); this.sim.ev('compagno', { nome: l.g.nome, via: 1 }); } this.elenco();
@@ -56,21 +58,21 @@ export class Rete {
   finisci(t) { if (this.finita) return; this.chiudi(); this.f.fine(t); }
   chiudi() { this.finita = true; removeEventListener('pagehide', this.saluto); this.saluto(); clearInterval(this.hb); for (const l of this.fili) { l.giu = true; setTimeout(() => { try { l.p.close(); } catch { /* già chiuso */ } }, 300); } this.fili = []; if (this.w) { this.w.onclose = null; this.w.close(); } this.battito?.terminate(); }
   tutti(j) { const t = JSON.stringify(j); for (const l of this.fili) if (l.posto && l.s.readyState === 'open') l.s.send(t); }
-  elenco() { const c = this.f.cfg(); this.tutti({ k: 'lobby', posti: this.posti.map(({ i, nome, idP }) => ({ i, nome, idP })), ...c, gioca: !!this.sim }); this.f.lobby(); }
-  cambia(idP) { this.io.idP = idP; if (this.ospite) { this.posti[0].idP = idP; this.elenco(); } else this.fili[0]?.manda({ k: 'eroe', idP }); }
+  elenco() { const c = this.f.cfg(); this.tutti({ k: 'lobby', posti: this.posti.map(({ i, nome, idP, asp }) => ({ i, nome, idP, asp })), ...c, gioca: !!this.sim }); this.f.lobby(); }
+  cambia(idP, asp = null) { Object.assign(this.io, { idP, asp }); if (this.ospite) { Object.assign(this.posti[0], { idP, asp }); this.elenco(); } else this.fili[0]?.manda({ k: 'eroe', idP, asp }); }
 
   // ---------- messaggi ----------
   messaggio(l, j) {
     l.ora = performance.now(); if (j.k === 'addio') return l.cade();
     if (this.ospite) {
-      if (j.k === 'ciao' && !l.posto) { if (this.posti.length >= MASSIMO) { l.manda({ k: 'piena' }); setTimeout(() => l.cade(), 500); return; } l.posto = { i: ++this.n, nome: bravo(j.nome), idP: Object.hasOwn(PERSONAGGI, j.idP) ? j.idP : 'juan' }; this.posti.push(l.posto); this.elenco(); if (this.sim && this.sim.fase !== 'sconfitta' && this.sim.fase !== 'vittoria') { this.siede(l); this.sim.ev('compagno', { nome: l.posto.nome }); this.invita(l); } }
-      else if (!l.posto) return; else if (j.k === 'eroe' && Object.hasOwn(PERSONAGGI, j.idP)) { l.posto.idP = j.idP; this.elenco(); }
+      if (j.k === 'ciao' && !l.posto) { if (this.posti.length >= MASSIMO) { l.manda({ k: 'piena' }); setTimeout(() => l.cade(), 500); return; } l.posto = { i: ++this.n, nome: bravo(j.nome), idP: Object.hasOwn(PERSONAGGI, j.idP) ? j.idP : 'juan', asp: buono(j.asp) }; this.posti.push(l.posto); this.elenco(); if (this.sim && this.sim.fase !== 'sconfitta' && this.sim.fase !== 'vittoria') { this.siede(l); this.sim.ev('compagno', { nome: l.posto.nome }); this.invita(l); } }
+      else if (!l.posto) return; else if (j.k === 'eroe' && Object.hasOwn(PERSONAGGI, j.idP)) { l.posto.idP = j.idP; l.posto.asp = buono(j.asp); this.elenco(); }
       else if (j.k === 'p' && l.g) { const g = l.g, I = g.inp; g.rete = { x: N(j.x), z: N(j.z), a: N(j.a), vx: N(j.vx), vz: N(j.vz), fiato: N(j.f), tp: j.tp | 0, q: N(j.q) }; g.arma = Math.max(0, Math.min(2, j.w | 0)); I.ax = N(j.ax); I.az = N(j.az); I.fuoco = !!(j.b & 1); I.sciabola = !!(j.b & 2); I.azione = !!(j.b & 4); I.smonta = !!(j.b & 8); }
       else if (j.k === 'c' && l.g && COMANDI.includes(j.n)) { const s = this.sim, a = (Array.isArray(j.a) ? j.a : []).slice(0, 3); s.con(l.g, () => { if (j.n === 'manda' || j.n === 'ordine') { const b = s.mie().find(b => b.id === (j.n === 'manda' ? a[0] : a[1])); if (j.n === 'ordine') { if (['segui', 'resta', 'difendi', 'attacca'].includes(a[0])) s.ordine(a[0], b); } else if (b && Number.isFinite(a[1]) && Number.isFinite(a[2])) s.manda(b, a[1], a[2]); } else if (j.n === 'viaggia') s.viaggia(String(a[0])); else if (['evoca', 'difendi', 'scegli'].includes(j.n)) s[j.n](Math.max(0, Math.min(3, a[0] | 0))); else s[j.n](); }); }
       return;
     }
     if (j.k === 'piena') { l.vivo = false; this.finisci('Sono già in sei. Riprova più tardi, oppure crea la tua compagnia.'); }
-    else if (j.k === 'lobby' && Array.isArray(j.posti)) { this.posti = j.posti.slice(0, MASSIMO).filter(p => Object.hasOwn(PERSONAGGI, p.idP)).map(p => ({ i: p.i | 0, nome: bravo(p.nome), idP: p.idP })); this.dati = { scenario: Object.hasOwn(SCENARI, j.scenario) ? j.scenario : 'giornate', livello: Object.hasOwn(DIFFICOLTA, j.livello) ? j.livello : 'recluta' }; this.f.lobby(); }
+    else if (j.k === 'lobby' && Array.isArray(j.posti)) { this.posti = j.posti.slice(0, MASSIMO).filter(p => Object.hasOwn(PERSONAGGI, p.idP)).map(p => ({ i: p.i | 0, nome: bravo(p.nome), idP: p.idP, asp: buono(p.asp) })); this.dati = { scenario: Object.hasOwn(SCENARI, j.scenario) ? j.scenario : 'giornate', livello: Object.hasOwn(DIFFICOLTA, j.livello) ? j.livello : 'recluta' }; this.f.lobby(); }
     else if (j.k === 'via') { if (!Object.hasOwn(SCENARI, j.scenario) || !Object.hasOwn(DIFFICOLTA, j.livello)) return; this.f.via(this.sim = new SimLontana(this, j)); }
     else if (this.sim) { if (j.k === 'st') this.sim.stato(j); else if (j.k === 'p') { this.sim.vistoT = Math.max(this.sim.vistoT || 0, N(j.t)); this.sim.giocatori(j.g); } else if (j.k === 'e' && Array.isArray(j.e)) this.sim.accadono(j.e); }
   }
@@ -79,11 +81,11 @@ export class Rete {
 
   // ---------- chi ospita ----------
   via() { // si comincia: vale anche per "Ancora"
-    const { scenario, livello } = this.f.cfg(); this.seme = (Date.now() & 0xffffff) || 1; const s = this.sim = new (scenario === 'duello' ? Duello : Sim)(this.f.mondo, { difficolta: livello, personaggio: this.io.idP, nome: this.io.nome, scenario, seme: this.seme }); s.eventi.length = 0; for (const l of this.fili) if (l.posto) this.siede(l); if (s.duello) s.turno(); else s.iniziaGiorno(); for (const l of this.fili) if (l.posto) this.invita(l); this.k = 0; this.f.via(s);
+    const { scenario, livello } = this.f.cfg(); this.seme = (Date.now() & 0xffffff) || 1; const s = this.sim = new (scenario === 'duello' ? Duello : Sim)(this.f.mondo, { difficolta: livello, personaggio: this.io.idP, nome: this.io.nome, aspetto: this.io.asp, scenario, seme: this.seme }); s.eventi.length = 0; for (const l of this.fili) if (l.posto) this.siede(l); if (s.duello) s.turno(); else s.iniziaGiorno(); for (const l of this.fili) if (l.posto) this.invita(l); this.k = 0; this.f.via(s);
     if (!this.battito) { this.battito = new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),33)'], { type: 'text/javascript' }))); this.battito.onmessage = () => document.hidden && this.f.batti(); } // se chi ospita cambia scheda, la partita degli altri non si ferma
   }
-  siede(l) { l.g = this.sim.entra(l.posto.idP, l.posto.nome); }
-  invita(l) { const c = this.f.cfg(); l.manda({ k: 'via', ...c, seme: this.seme, io: l.g.i, gio: this.sim.gio.map(g => [g.i, g.idP, g.nome]) }); l.manda(this.istantanea(true)); }
+  siede(l) { l.g = this.sim.entra(l.posto.idP, l.posto.nome, l.posto.asp); }
+  invita(l) { const c = this.f.cfg(); l.manda({ k: 'via', ...c, seme: this.seme, io: l.g.i, gio: this.sim.gio.map(g => [g.i, g.idP, g.nome, g.asp]) }); l.manda(this.istantanea(true)); }
   passo(s) { // dopo ogni passo della simulazione
     if (!this.ospite) return; for (const l of this.fili) if (l.g && performance.now() - l.ora > 1200) { Object.assign(l.g.inp, { fuoco: false, sciabola: false, azione: false, smonta: false }); l.g.vx = l.g.vz = 0; } const ev = s.eventi.filter(e => !['alleatoMorto', 'mira0'].includes(e.t)); this.k = (this.k || 0) + 1;
     if (ev.length) for (const l of this.fili) if (l.g) { const m = ev.filter(e => (e.t !== 'no' && e.t !== 'ordine') || e.p === l.g.i).map(e => e.t === 'scelta' ? { ...e, sc: s.scelte.map(p => p.id) } : e.t === 'fine' ? { ...e, perche: s.perche, ok: s.duello ? s.vince === l.g.i : e.ok } : e.t === 'barricata' ? { ...e, b: { ...e.b } } : e); if (m.length) l.manda({ k: 'e', e: m }); }
@@ -96,7 +98,7 @@ export class Rete {
     for (const e of s.nemici) M(T.indexOf(e.tipo), e.id ??= s.uid++, e, (s.t - e.colpito < .12 ? 1 : 0) | (e.base ? 2 : 0), e.max > 1000 ? 1 : 0); for (const e of s.alleati) M(100, e.id ??= s.uid++, e, (e.sotto ? 1 : 0) | (e.sorge > 0 ? 2 : 0), e.b.id & 65535); for (const e of s.civ) M(101, e.id, e, STATI.indexOf(e.stato) | (e.paura ? 4 : 0) | (s.t - e.colpito < .12 ? 8 : 0), Math.floor(e.k * 1000)); return b;
   }
   istantanea(tutto) {
-    const s = this.sim, A = s.asino, a = s.anello; return { k: 'st', du: s.duello ? { a: [a.x, a.z, a.r, a.x1, a.z1, a.r1, a.t].map(R2), st: a.stringe ? 1 : 0, via: R2(s.via), pg: R2(s.pausaG), n: s.giro, g: s.gio.map(g => [g.i, g.vinti, [...g.armi], R1(g.ris.munizioni), g.nebbia ? 1 : 0]), re: s.registro.map(q => [R1(s.t - q.t), q.chi, q.da, q.k]) } : 0, t: R2(s.t), tg: R2(s.tg), gn: s.giorno, fase: s.fase, ts: R1(s.tScelta || 0), ris: Object.values(s.ris).map(R1), mod: s.mod, stat: Object.fromEntries(Object.entries(s.stat).map(([k, v]) => [k, R1(v)])), gio: s.gio.map(g => [g.i, g.idP, g.nome, g.reliquie, g.p === PERSONAGGI[g.idP] ? 0 : 1]),
+    const s = this.sim, A = s.asino, a = s.anello; return { k: 'st', du: s.duello ? { a: [a.x, a.z, a.r, a.x1, a.z1, a.r1, a.t].map(R2), st: a.stringe ? 1 : 0, via: R2(s.via), pg: R2(s.pausaG), n: s.giro, g: s.gio.map(g => [g.i, g.vinti, [...g.armi], R1(g.ris.munizioni), g.nebbia ? 1 : 0]), re: s.registro.map(q => [R1(s.t - q.t), q.chi, q.da, q.k]) } : 0, t: R2(s.t), tg: R2(s.tg), gn: s.giorno, fase: s.fase, ts: R1(s.tScelta || 0), ris: Object.values(s.ris).map(R1), mod: s.mod, stat: Object.fromEntries(Object.entries(s.stat).map(([k, v]) => [k, R1(v)])), gio: s.gio.map(g => [g.i, g.idP, g.nome, g.reliquie, g.p === PERSONAGGI[g.idP] ? 0 : 1, g.asp || 0]), pw: [R1(s.pot.pegol), R1(s.pot.gardone), R1(s.pot.pirlo), s.pot.spiedo ? [R1(s.pot.spiedo.x), R1(s.pot.spiedo.z), R1(s.pot.spiedo.t)] : 0],
       ri: s.rioni.map(r => [r.preso ? 1 : 0, R1(r.hp), R2(r.alzata), R1(s.t - r.colpito), r.ostili | 0]), us: s.uscite.map(u => [u.salvi, u.posti, u.oggi ? 1 : 0]), ba: s.barricate.map(b => tutto ? { ...b } : [b.id, b.liv, R1(b.hp), b.max, R1(s.t - b.colpita)]), tutto: tutto ? 1 : 0, bo: s.bombe.map(b => [R1(b.x), R1(b.z), R2(b.t), b.r]), gr: s.granate.map(b => [b.x0, b.z0, b.x, b.z, b.t, b.T].map(R2)),
       ca: s.casse.map(c => [c.uid ??= s.uid++, R1(c.x), R1(c.z), c.tipo, c.piatto ?? -1]), di: s.difese.map(d => [d.id, d.k, R2(d.x), R2(d.z), R2(d.a), d.r, R1(d.hp), d.max, R2(d.att), R1(s.t - d.colpito)]), bn: s.bande.map(b => [b.id, b.tipo.id, b.tipo.n, b.capo?.i ?? -1, b.segui ? 1 : 0, b.auto || 0, R1(b.x), R1(b.z), b.dove?.id || 0, b.guardia ? 1 : 0]),
       so: s.sos ? [R1(s.sos.x), R1(s.sos.z), R1(s.sos.t), s.sos.gente ? 1 : 0] : 0, as: A ? [R2(A.x), R2(A.z), R2(A.a), R1(A.v), R1(A.hp), A.stato, R1(A.t), A.casa ? [A.casa.x, A.casa.z] : 0] : 0, po: [...new Set(s.code.map(c => c.porta))], rl: s.reliquie.map(r => r.id), co: s.gio.map(g => { const c = s.con(g, () => s.colonna()); return c ? [g.i, c.r.id, c.u?.rione || 0, c.gr.length, c.inAttesa] : [g.i, 0]; }) };
@@ -107,7 +109,7 @@ export class Rete {
 // Stessa interfaccia della simulazione vera, ma calcola solo il proprio movimento: il resto arriva da chi ospita.
 export class SimLontana extends Sim {
   constructor(rete, j) {
-    const io = j.gio.find(g => g[0] === j.io); super(rete.f.mondo, { difficolta: j.livello, scenario: j.scenario, seme: j.seme >>> 0, personaggio: Object.hasOwn(PERSONAGGI, io?.[1]) ? io[1] : 'juan', nome: bravo(io?.[2]) });
+    const io = j.gio.find(g => g[0] === j.io); super(rete.f.mondo, { difficolta: j.livello, scenario: j.scenario, seme: j.seme >>> 0, personaggio: Object.hasOwn(PERSONAGGI, io?.[1]) ? io[1] : 'juan', nome: bravo(io?.[2]), aspetto: buono(io?.[3]) });
     this.rete = rete; this.g.i = j.io; this.eventi.length = 0; for (const k of ['nemici', 'alleati', 'civ', 'bande', 'barricate', 'casse', 'code', 'difese', 'bombe', 'granate']) this[k] = []; this.gente = new Map(); this.tipi = Object.keys(this.sc.nemici); this.col = new Map(); this.eventi.push({ t: 'giorno', n: 0 });
     if (this.sc.duello) { this.arena = 'fame'; this.duello = true; Arena.prototype.campo.call(this); this.anello = { x: 0, z: 0, r: 60, x1: 0, z1: 0, r1: 40, t: 9 }; this.registro = []; this.via = 3.2; this.pausaG = 0; this.giro = 1; this.g.armi = new Set([0]); this.g.vinti = 0; this.progetto = this.rioneVicino = this.fermata = () => null; this.mete = () => []; }
     for (const n of COMANDI) this[n] = (...a) => rete.comando(n, ...a.map(q => q && typeof q === 'object' ? q.id : q).filter(q => q !== undefined));
@@ -149,11 +151,12 @@ export class SimLontana extends Sim {
   }
   stato(j) {
     this.t += Math.abs(j.t - this.t) > .5 ? j.t - this.t : (j.t - this.t) * .1; this.tg = N(j.tg); this.giorno = Math.max(0, Math.min(this.sc.giornate.length - 1, j.gn | 0)); if (['gioco', 'scelta'].includes(j.fase) && !['sconfitta', 'vittoria'].includes(this.fase)) this.fase = j.fase; this.tScelta = N(j.ts); ['materiali', 'munizioni', 'memoria'].forEach((k, i) => { this.ris[k] = N(j.ris[i]); }); for (const k in this.mod) this.mod[k] = N(j.mod[k]); for (const k in this.stat) this.stat[k] = N(j.stat[k]);
-    const ids = new Set(); for (const [i, idP, nome, rel] of j.gio.slice(0, MASSIMO)) { ids.add(i); let g = this.gio.find(g => g.i === i); if (!g) { if (!Object.hasOwn(PERSONAGGI, idP)) continue; g = this.entra(idP, bravo(nome)); g.i = i; } g.reliquie = (Array.isArray(rel) ? rel : []).filter(r => this.w.reliquie.some(q => q.id === r)); } this.gio = this.gio.filter(g => ids.has(g.i) || g === this.g);
+    const ids = new Set(); for (const [i, idP, nome, rel, , asp] of j.gio.slice(0, MASSIMO)) { ids.add(i); let g = this.gio.find(g => g.i === i); if (!g) { if (!Object.hasOwn(PERSONAGGI, idP)) continue; g = this.entra(idP, bravo(nome), buono(asp)); g.i = i; } g.reliquie = (Array.isArray(rel) ? rel : []).filter(r => this.w.reliquie.some(q => q.id === r)); } this.gio = this.gio.filter(g => ids.has(g.i) || g === this.g);
+    { const [a, b, c, e] = Array.isArray(j.pw) ? j.pw : [], p = this.pot; p.pegol = N(a); p.gardone = N(b); p.pirlo = N(c); p.spiedo = Array.isArray(e) ? { x: N(e[0]), z: N(e[1]), t: N(e[2]) } : null; }
     this.rioni.forEach((r, i) => { const q = j.ri[i] || []; r.preso = !!q[0]; r.hp = N(q[1]); r.alzata = N(q[2]); r.colpito = this.t - N(q[3]); r.ostili = q[4] | 0; }); this.uscite.forEach((u, i) => { const q = j.us[i] || []; u.salvi = N(q[0]); u.posti = N(q[1]); u.oggi = !!q[2]; });
     if (j.tutto) for (const b of j.ba) { this.mura(b); this.eventi.push({ t: 'muratura', b: this.barricate.at(-1) }); } else { const v = new Set(); for (const q of j.ba) { v.add(q[0]); const b = this.barricate.find(b => b.id === q[0]); if (!b) continue; const liv = Math.max(1, Math.min(3, q[1] | 0)); if (liv !== b.liv) { b.liv = liv; this.eventi.push({ t: 'muratura', b }); } b.hp = N(q[2]); b.max = N(q[3]) || 1; b.colpita = this.t - N(q[4]); } }
     this.bombe = j.bo.map(b => ({ x: N(b[0]), z: N(b[1]), t: N(b[2]), r: N(b[3]) })); this.granate = j.gr.map(b => ({ x0: N(b[0]), z0: N(b[1]), x: N(b[2]), z: N(b[3]), t: N(b[4]), T: N(b[5]) || 1 }));
-    const TC = ['materiali', 'munizioni', 'memoria', 'piatto', 'carro', 'fieno', 'doppietta', 'mitraglietta']; this.casse = j.ca.filter(c => TC.includes(c[3])).map(c => this.casse.find(o => o.uid === c[0]) || { uid: c[0], x: N(c[1]), z: N(c[2]), tipo: c[3], piatto: Math.max(0, c[4] | 0) }); this.difese = j.di.filter(d => d[1] >= 0 && d[1] < 3 && this.rione(d[5])).map(d => Object.assign(this.difese.find(o => o.id === d[0]) || {}, { id: d[0] | 0, k: d[1] | 0, x: N(d[2]), z: N(d[3]), a: N(d[4]), r: d[5], hp: N(d[6]), max: N(d[7]) || 1, att: N(d[8]), colpito: this.t - N(d[9]) }));
+    const TC = ['materiali', 'munizioni', 'memoria', 'piatto', 'carro', 'fieno', 'doppietta', 'mitraglietta', 'potere']; this.casse = j.ca.filter(c => TC.includes(c[3]) && (c[3] !== 'potere' || POTERI[c[4]])).map(c => this.casse.find(o => o.uid === c[0]) || { uid: c[0], x: N(c[1]), z: N(c[2]), tipo: c[3], piatto: Math.max(0, c[4] | 0) }); this.difese = j.di.filter(d => d[1] >= 0 && d[1] < 3 && this.rione(d[5])).map(d => Object.assign(this.difese.find(o => o.id === d[0]) || {}, { id: d[0] | 0, k: d[1] | 0, x: N(d[2]), z: N(d[3]), a: N(d[4]), r: d[5], hp: N(d[6]), max: N(d[7]) || 1, att: N(d[8]), colpito: this.t - N(d[9]) }));
     const E = this.sc.eroe; this.bande = j.bn.map(b => { const T = BANDE.find(t => t.id === b[1]) || (b[1] === E.id ? { ...BANDE[0], id: E.id, nome: E.nome } : null); return T && Object.assign(this.bande.find(o => o.id === b[0]) || {}, { id: b[0], tipo: { ...T, n: b[2] | 0 }, capo: this.gio.find(g => g.i === b[3]) || null, segui: !!b[4], auto: ['difendi', 'attacca'].includes(b[5]) ? b[5] : null, x: N(b[6]), z: N(b[7]), dove: b[8] ? this.rione(b[8]) : null, guardia: !!b[9] }); }).filter(Boolean);
     this.sos = j.so ? { x: N(j.so[0]), z: N(j.so[1]), t: N(j.so[2]), gente: !!j.so[3] } : null; if (this.asino && j.as) { const A = this.asino, q = j.as; A.tx = N(q[0]); A.tz = N(q[1]); A.a = N(q[2]); A.v = N(q[3]); A.hp = N(q[4]); A.stato = ['cammina', 'fermo', 'consegna', 'fuga'].includes(q[5]) ? q[5] : 'cammina'; A.t = N(q[6]); A.casa = q[7] ? { x: N(q[7][0]), z: N(q[7][1]) } : null; if (Math.hypot(A.tx - A.x, A.tz - A.z) > 12) { A.x = A.tx; A.z = A.tz; } }
     if (this.duello && j.du) this.gara(j.du);

@@ -1,7 +1,7 @@
 // Classifica: sempre salvata sul dispositivo; se c'è il servizio condiviso, anche lì. In più, le sfide via link.
-import { CLASSIFICA } from './config.js?my0vn2h6';
-import { SCENARI } from './scenari.js?my0vn2h6';
-import { DIFFICOLTA, PERSONAGGI } from './regole.js?my0vn2h6';
+import { CLASSIFICA } from './config.js?my0wqmfu';
+import { SCENARI } from './scenari.js?my0wqmfu';
+import { DIFFICOLTA, PERSONAGGI } from './regole.js?my0wqmfu';
 
 const CHIAVE = 'giornatez-classifica', URL_ = new URLSearchParams(location.search).get('classifica') === 'prova' && ['127.0.0.1', 'localhost'].includes(location.hostname) ? 'http://127.0.0.1:5860' : CLASSIFICA;
 export const condivisa = !!URL_;
@@ -10,7 +10,17 @@ export const pulisci = n => String(n || '').normalize('NFC').replace(/[^\p{L}\p{
 const leggi = k => { try { return JSON.parse(localStorage.getItem(k)) ?? null; } catch { return null; } }, scrivi = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* niente memoria nel browser */ } };
 export const nome = v => v === undefined ? leggi('giornatez-nome') || '' : scrivi('giornatez-nome', v);
 
-const chiedi = async (via, opz) => { const r = await fetch(URL_ + via, { ...opz, signal: AbortSignal.timeout(6000) }), j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.errore || 'servizio non raggiungibile'); return j; };
+const chiedi = async (via, opz) => { const r = await fetch(URL_ + via, { ...opz, signal: AbortSignal.timeout(6000) }), j = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(j.errore || 'servizio non raggiungibile'), { stato: r.status }); return j; };
+// La chiave di questo dispositivo: nasce qui a caso, prova che il nickname è tuo e nel servizio ne resta solo l'impronta
+const chiave = () => { let k = leggi('giornatez-chiave'); if (!/^[0-9a-f]{64}$/.test(k || '')) scrivi('giornatez-chiave', k = [...crypto.getRandomValues(new Uint8Array(32))].map(b => b.toString(16).padStart(2, '0')).join('')); return k; };
+const manda = (via, j) => chiedi(via, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...j, chiave: chiave() }) });
+export const mio = n => !!n && leggi('giornatez-registrato') === n;
+// Registra il nickname su questo dispositivo. Se il servizio non risponde si gioca lo stesso: { ok, dove } oppure { errore }
+export async function registra(n) {
+  if (mio(n)) { nome(n); return { ok: true, dove: 'tutti' }; } // già nostro: chi firma viene comunque ricontrollato dal servizio
+  if (condivisa) try { await manda('/nome', { nome: n }); scrivi('giornatez-registrato', n); nome(n); return { ok: true, dove: 'tutti' }; } catch (e) { if ([400, 409, 429].includes(e.stato)) return { errore: e.message[0].toUpperCase() + e.message.slice(1) + '.' }; }
+  nome(n); return { ok: true, dove: 'dispositivo' };
+}
 export const locali = (s, d) => (leggi(CHIAVE) || []).filter(v => v.scenario === s && v.livello === d).sort((a, b) => b.punti - a.punti);
 export async function migliori(s, d) {
   if (!condivisa) return { righe: locali(s, d).slice(0, 20), dove: 'dispositivo' };
@@ -19,14 +29,14 @@ export async function migliori(s, d) {
 export async function salva(v) {
   const l = leggi(CHIAVE) || []; v.quando = new Date().toISOString().slice(0, 10); l.push(v); scrivi(CHIAVE, l.sort((a, b) => b.punti - a.punti).slice(0, 300)); nome(v.nome);
   const qui = locali(v.scenario, v.livello).findIndex(q => q === v || (q.punti === v.punti && q.nome === v.nome)) + 1; if (!condivisa) return { posto: qui, dove: 'dispositivo' };
-  try { const r = await chiedi('/classifica', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(v) }); return { posto: r.posto, dove: 'tutti' }; } catch (e) { return { posto: qui, dove: 'dispositivo', errore: e.message }; }
+  try { const r = await manda('/classifica', v); return { posto: r.posto, dove: 'tutti' }; } catch (e) { return { posto: qui, dove: 'dispositivo', errore: e.message }; }
 }
 
 // Oggetti unici: il primo che firma ne diventa proprietario. Senza servizio condiviso vale solo su questo dispositivo
 const TES = 'giornatez-tesori';
 export async function tesori() { if (condivisa) try { return { mappa: (await chiedi('/tesori')).tesori, dove: 'tutti' }; } catch { /* si ripiega su quelli locali */ } return { mappa: leggi(TES) || {}, dove: 'dispositivo' }; }
 export async function reclama(n, ids) {
-  if (condivisa) try { return await chiedi('/tesori', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nome: n, ids }) }); } catch { /* si ripiega su quelli locali */ }
+  if (condivisa) try { return await manda('/tesori', { nome: n, ids }); } catch { /* si ripiega su quelli locali */ }
   const M = leggi(TES) || {}, tue = [], altrui = []; for (const id of ids) { if (!M[id]) M[id] = { nome: n, quando: new Date().toISOString().slice(0, 10) }; if (M[id].nome === n) tue.push(id); else altrui.push([id, M[id].nome]); } scrivi(TES, M); return { tue, altrui };
 }
 

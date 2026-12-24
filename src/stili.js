@@ -1,7 +1,7 @@
 // Le facciate di Brescia per famiglie: ogni casa ha la sua età, il suo passo di finestre, i suoi colori.
 // Le stesse misure servono allo shader (finestre, portali, botteghe) e alla geometria (balconi, tende, pluviali): stanno qui una volta sola.
 import * as T from 'three';
-import { hash } from './mondo.js?my0vn2h6';
+import { hash } from './mondo.js?my0wqmfu';
 
 // pt = altezza del piano terra, passo = larghezza di una campata, ph = altezza di un piano, fw e fh = mezza finestra (metri)
 export const FAMIGLIE = [

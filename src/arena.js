@@ -2,9 +2,10 @@
 //   fame     dodici concorrenti, uno solo resta in piedi; la nebbia stringe il campo
 //   ondate   zombie a ondate sempre più grosse, dentro lo stesso campo
 // Non conosce la grafica (quella sta in campo.js): gira uguale nel browser e nelle prove.
-import { Sim, DT } from './sim.js?my0vn2h6';
-import { ARMI, PIATTI } from './regole.js?my0vn2h6';
-import { CELLA } from './mondo.js?my0vn2h6';
+import { passoPoteri } from './poteri.js?my0wqmfu';
+import { Sim, DT } from './sim.js?my0wqmfu';
+import { ARMI, PIATTI } from './regole.js?my0wqmfu';
+import { CELLA } from './mondo.js?my0wqmfu';
 
 // Il campo: centro, metà larghezza e metà lunghezza, allineato alla piazza
 export const CAMPO = { x: -165, z: 104, U: 23, V: 46, a: .124 };
@@ -143,14 +144,14 @@ export class Arena extends Sim {
     this.tg += dt; this.chi = null; this.con(g, () => this.passoGiocatore(dt)); if (this.fase !== 'gioco') return;
     if (this.arena === 'fame') { this.passoRivali(dt); this.passoAnello(dt); if ((this.tDono -= dt) < 0 && this.anello.r > 8) { this.tDono = 26; const A = this.anello, a = this.rnd() * 6.28, d = this.rnd() * A.r1 * .8, c = this.w.vicino(A.x1 + Math.sin(a) * d, A.z1 + Math.cos(a) * d, 20), p = this.rnd() < .5; this.casse.push({ tipo: p ? 'piatto' : 'mitraglietta', piatto: 1, q: 90, x: this.w.cx(c), z: this.w.cz(c), dono: 1 }); this.ev('dono_', { x: this.w.cx(c), z: this.w.cz(c), msg: p ? 'Dono di uno sponsor: spiedo caldo' : 'Dono di uno sponsor: mitraglietta' }); } }
     else { while (this.code.length && this.code[0].t <= this.t) this.nasceZombie(this.code.shift()); if (!this.cNem.lav && (this.tN = (this.tN || 0) - dt) <= 0) { this.tN = .4; this.rifaiNem(); } this.cNem.passo(70000); if ((this.tGio -= dt) <= 0) { this.tGio = .3; this.aggiornaGio(); } this.passoNemici(dt); }
-    if (this.fase !== 'gioco') return; this.passoBombe(dt); this.nemici = this.nemici.filter(n => n.hp > 0); if (this.arena === 'fame') { if (!this.nemici.length && this.fase === 'gioco' && this.inCampo(g)) this.vittoria(); } else this.passoOndate(dt);
+    if (this.fase !== 'gioco') return; this.passoBombe(dt); if (this.arena === 'ondate') passoPoteri(this, dt); this.nemici = this.nemici.filter(n => n.hp > 0); if (this.arena === 'fame') { if (!this.nemici.length && this.fase === 'gioco' && this.inCampo(g)) this.vittoria(); } else this.passoOndate(dt);
   }
 }
 // Duello tra persone (da due a sei): stesso campo, niente concorrenti finti, vince chi arriva a tre round.
 // Ognuno ha armi e munizioni proprie: con() le mette al posto giusto insieme al giocatore.
 export class Duello extends Arena {
   constructor(w, o) { super(w, o); this.duello = true; this.serve = 3; this.giro = 0; this.pausaG = 0; this.g.ris = this.ris; }
-  entra(idP, nome) { const g = super.entra(idP, nome); Object.assign(g, { nomeA: nome || g.p.nome, vinti: 0, armi: new Set([0]), ris: { materiali: 0, munizioni: 45, memoria: 0 }, vite: 1 }); if (this.giro) { g.fuori = true; g.vite = 0; } return g; }
+  entra(idP, nome, asp) { const g = super.entra(idP, nome, asp); Object.assign(g, { nomeA: nome || g.p.nome, vinti: 0, armi: new Set([0]), ris: { materiali: 0, munizioni: 45, memoria: 0 }, vite: 1 }); if (this.giro) { g.fuori = true; g.vite = 0; } return g; }
   con(g, f) { try { if (g.ris) this.ris = g.ris; return super.con(g, f); } finally { if (this.g.ris) this.ris = this.g.ris; } }
   get vivi() { return this.gio.filter(g => this.inCampo(g)).length; }
   turno() {

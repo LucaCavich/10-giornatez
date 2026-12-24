@@ -1,5 +1,5 @@
 // Giocatore automatico: serve a misurare la difficoltà (npm run prova) e a mostrare il gioco da solo (?bot).
-import { Campo } from './mondo.js?my0vn2h6';
+import { Campo } from './mondo.js?my0wqmfu';
 
 export class Bot {
   constructor(sim, { bravura = 1, rioni = ['vittoria', 'speri', 'sanfaustino', 'duomo', 'pallata'] } = {}) {
@@ -55,6 +55,7 @@ export class Bot {
       const n = s.bande.length, b = s.evoca(n % 3 === 2 ? 2 : n % 2 ? 0 : 1), p = this.posti[n % this.posti.length];
       if (b && p) s.manda(b, p.x - Math.sin(p.a) * 3, p.z - Math.cos(p.a) * 3);
     }
+    { const p = s.casse.filter(c => c.tipo === 'potere').sort((a, b) => dist(a) - dist(b))[0]; if (p && dist(p) < 24) return this.vai(p.x, p.z); }
     if (g.hp < g.max * .5) { const p = s.casse.filter(c => c.tipo === 'piatto').sort((a, b) => dist(a) - dist(b))[0]; if (p && dist(p) < 130) return this.vai(p.x, p.z); }
     const A = s.asino; if (A && A.stato !== 'fuga') { const f = A.hp < A.max * .5 && s.casse.filter(c => c.tipo === 'fieno').sort((a, b) => dist(a) - dist(b))[0]; if (f && dist(f) < 60) return this.vai(f.x, f.z); if (dist(A) < 5) { this.meta = null; return; } if (this.meta != null && Math.hypot(s.w.cx(this.meta) - A.x, s.w.cz(this.meta) - A.z) < 9) return; return this.vai(A.x, A.z); }
     if (s.t - L.colpito < 4) return this.vai(L.x, L.z);
