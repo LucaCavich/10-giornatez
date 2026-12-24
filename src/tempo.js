@@ -1,10 +1,10 @@
 // Passeggiata nel tempo: la stessa Brescia in cinque anni diversi, senza nemici. Qui i dati e la vita della gente, in src/epoche.js l'aspetto.
-import { Sim, DT } from './sim.js?my26onfh';
-import { hash } from './mondo.js?my26onfh';
-import { METRO_VITTORIA, RAMPA } from './piazze-dati.js?my26onfh';
+import { Sim, DT } from './sim.js?my27c8kc';
+import { hash } from './mondo.js?my27c8kc';
+import { METRO_VITTORIA, RAMPA } from './piazze-dati.js?my27c8kc';
 
-import { CENTRO, FOTO, SUOLO } from './luoghi.js?my26onfh';
-import { EPOCHE_ZONA } from './zone.js?my26onfh';
+import { CENTRO, FOTO, SUOLO } from './luoghi.js?my27c8kc';
+import { EPOCHE_ZONA } from './zone.js?my27c8kc';
 // n = com'era il posto in quell'anno. "libera" = ricostruzione nostra, senza una foto a cui appoggiarsi
 export const EPOCHE = [
   { anno: 1849, titolo: 'Vigilia delle Dieci Giornate', filtro: 'sepia(.25) saturate(.9) brightness(.94)', luce: .3, n: {
@@ -20,7 +20,7 @@ export const EPOCHE = [
     capitolium: 'Il pronao è stato rialzato tra il 1935 e il 1938: il marmo è romano, il mattone è moderno.',
     vittoria: '30 aprile 1955: le auto della Mille Miglia in piazza, tra due ali di folla. Il Bigio è stato rimosso nell\'ottobre 1945.', loggia: 'La cupola è al suo posto, in piazza girano le utilitarie.', duomo: 'Ci si dà appuntamento qui, sotto la cupola.' } },
   { anno: 2026, titolo: 'Oggi', filtro: '', luce: .4, n: {
-    capitolium: 'Marmo romano e mattone moderno. Sotto c\'è un tempio più antico: cerca una porticina a sinistra della gradinata.',
+    capitolium: 'Marmo romano e mattone moderno. Sotto c\'è un tempio più antico: la porta è accanto ai gradini, a sinistra.',
     vittoria: 'Sotto i piedi hai il parcheggio e accanto la fermata della metro, aperta nel 2013.', loggia: 'Il palazzo è il municipio della città.', duomo: 'Oggi si chiama piazza Paolo VI, dal papa bresciano.' } },
 ];
 export const FRASI = {

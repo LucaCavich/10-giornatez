@@ -1,6 +1,6 @@
 // Comandi per telefono e tablet. Pollice sinistro: movimento (a fondo corri). Mira e tiro sono automatici;
 // trascinando a destra si mira a mano. I pulsanti che non servono in quel momento non si vedono.
-import { ARMI } from './regole.js?my26onfh';
+import { ARMI } from './regole.js?my27c8kc';
 const $ = id => document.getElementById(id), Q = new URLSearchParams(location.search);
 // A chi si mira: i nemici, oppure gli altri giocatori se è un duello
 const bersagli = sim => sim.duello ? sim.gio.filter(o => o !== sim.g && sim.inCampo(o)) : sim.nemici;

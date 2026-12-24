@@ -1,7 +1,7 @@
 // Il Capitolium e il teatro romano. Pianta da OpenStreetMap, proporzioni misurate sulle foto (dati/facciate/CREDITI.md); altezze e parti in rovina sono stime.
-import { Lato } from './piazze.js?my26onfh';
-import { piastra, trave } from './sanfaustino.js?my26onfh';
-import { O, U, N, LUN, ASSE, PIANO, W1, P0, P1, WP, S0, S1, WS, GR, sw, xz, COL, WC, ALTRE, TE, R0, FILE, A0, A1, RM, h1, fila } from './foro-dati.js?my26onfh';
+import { Lato } from './piazze.js?my27c8kc';
+import { piastra, trave } from './sanfaustino.js?my27c8kc';
+import { O, U, N, LUN, ASSE, PIANO, W1, P0, P1, WP, S0, S1, WS, GR, sw, xz, COL, WC, ALTRE, TE, R0, FILE, A0, A1, RM, h1, fila } from './foro-dati.js?my27c8kc';
 
 const BIANCA = '#ece8de', COTTO = '#cfae98', PIETRA = '#d9ccb0', FASCIA = '#e2d6bb', MATT = '#c2a78f', RUDERE = '#a89c84';
 // colonna scanalata: pezzi = [altezza di fine, rifatta in mattone?]
@@ -29,6 +29,10 @@ function tempio(c) {
   const giu = c.w.suolo(...xz(ASSE, WS)) - PIANO; for (let i = 0; i < GR; i++) { const y = giu * i / GR, q = WP + (WS - WP) * i / GR, d = (WS - WP) / GR; f.box(S0 + (i < 5 ? 1.4 : 0), 21.6, y - 1.2, y - .02, q, q + d, 'marmo', i % 4 === 1 ? '#ddd6c6' : BIANCA); f.box(21.6, S1, y - 1.2, y - .02, q, q + d, 'mattone', '#c39f88'); } f.box(S0, S0 + 1.4, -3, -.6, WP, WP + 2.4, 'sasso', RUDERE);
   { const a = xz(LUN, 6.4), b = xz(44, 6.4), y1 = c.w.suolo(...b) - PIANO; f.quad([LUN, 0, 4.4], [LUN, 0, 8.4], [44, y1 + .04, 8.4], [44, y1 + .04, 4.4], [0, 1, 0], 'griglia', '#8b8f8c'); for (const w of [4.4, 8.4]) { f.quad([LUN, -3, w], [44, y1 - 1, w], [44, y1 + .04, w], [LUN, 0, w], [0, 0, w > 6 ? 1 : -1], 'metallo', '#4a4f50'); for (let i = 0; i <= 6; i++) { const s = LUN + (44 - LUN) * i / 6, y = y1 * i / 6; f.box(s - .03, s + .03, y, y + 1, w - .03, w + .03, 'metallo', '#2b2d2b', 1); } trave(f, LUN, .95, 44, y1 + .95, .06, w - .03, w + .03, 'metallo', '#2b2d2b'); } }
   f.ringhiera(5.6, P0 - .2, 0, W1 - .1); f.ringhiera(P1 + .2, LUN - .1, 0, W1 - .1);
+  { // la porta del santuario, rivolta verso chi arriva; dentro si vede la luce calda dell'aula
+    c.parte('oggi'); const q = WS - .7, y = c.w.suolo(...xz(12.5, WS)) - PIANO, m = 12.5; f.box(m - .9, m + .9, y - .3, y + 2.75, q - .02, q + .16, 'marmo', BIANCA); f.box(m - .62, m + .62, y - .2, y + 2.35, q + .16, q + .19, 'intonaco', '#e8a850'); f.box(m - .62, m + .62, y - .2, y + .5, q + .19, q + .21, 'buio', '#1a120c'); for (let i = 0; i < 3; i++) f.box(m - .62, m + .62, y + .5 + i * .16, y + .58 + i * .16, q + .19, q + .22, 'marmo', '#8f7a58');
+    f.box(m - 1.05, m + 1.05, y + 2.75, y + 2.9, q - .02, q + .7, 'metallo', '#3a2f2a'); f.box(m - .9, m + .9, y + 2.9, y + 3.35, q + .1, q + .2, 'intonaco', '#7c2a20'); new Lato(c, xz(LUN, q + .2), xz(0, q + .2), PIANO).scritta(m - .62, y + 3.02, .24, 'TEMPIO', '#f3e2b8', -.05); c.parte('capitolium');
+  }
   // resti: la colonna intera a sinistra, le altre spezzate
   for (const [s, w, h] of ALTRE.slice(2)) colonna(c, f, s, w, h, [[h, 0]], h > 9 ? 2 : 0, h > 9 ? .55 : .6); for (const [i, h] of [[0, 2.6], [1, 1.6]]) colonna(c, f, COL[i], WC, h, [[h, 0]], 0);
   for (let i = 0; i < 16; i++) { const s = -3 + h1(i) * 12, w = 11 + h1(i + 40) * 8, [x, z] = xz(s, w), y = c.w.suolo(x, z) - PIANO, l = .4 + h1(i + 9) * .7; f.box(s - l, s + l, y - .3, y + .3 + h1(i + 5) * .4, w - .4, w + .4, 'marmo', h1(i) < .5 ? '#cfc7b5' : '#b9b09c', 1); }
@@ -51,7 +55,5 @@ function teatro(c) {
   // ciò che resta della scena: un muro basso di mattoni con un arco
   const y = w.suolo(408, -59.6), f = new Lato(c, [422, -59.6], [394, -59.6], y); f.muro(0, 28, -.6, 2.3, 'mattone', '#b4937f', [{ x: 17.5, y: -.6, w: 5, h: 2.5, arco: 2, p: 1, t: 'buio', k: .3, kc: '#a5806b' }]); f.box(0, 28, 2.3, 2.45, -1.1, .08, 'conci', '#a89c84'); f.quad([0, -.6, -1.1], [28, -.6, -1.1], [28, 2.3, -1.1], [0, 2.3, -1.1], [0, 0, -1], 'mattone', '#b4937f'); for (const s of [0, 28]) f.quad([s, -.6, -1.1], [s, -.6, 0], [s, 2.3, 0], [s, 2.3, -1.1], [s ? 1 : -1, 0, 0], 'mattone', '#b4937f');
   for (let i = 0; i < 14; i++) { const x = 386 + h1(i + 70) * 34, z = -63 - h1(i + 90) * 9, yy = w.suolo(x, z), l = .4 + h1(i) * .6; new Lato(c, [x + l, z], [x - l, z], yy).box(0, l * 2, -.3, .35 + h1(i + 3) * .3, -.7, 0, 'marmo', '#c4baa4', 1); }
-  // la porta del santuario, nel piccolo edificio a sinistra della gradinata
-  const p = new Lato(c, [316.02, -57.61], [316.45, -61.74], w.suolo(315.5, -59.6)); if (p.n[0] > 0) return; const m = p.L / 2; p.box(m - 1.05, m + 1.05, -.3, 2.75, .02, .14, 'marmo', BIANCA); p.box(m - .75, m + .75, -.3, 2.4, .14, .17, 'buio', '#1a120c'); p.box(m - 1.3, m + 1.3, 2.75, 2.95, .02, .5, 'metallo', '#3a2f2a'); for (let i = 0; i < 4; i++) p.box(m - .72, m + .72, -.3 + i * .1, -.2 + i * .1, .17, .2 + (3 - i) * .01, 'marmo', '#8f8064');
 }
 export function capitolium(c) { tempio(c); teatro(c); }

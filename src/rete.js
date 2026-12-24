@@ -1,14 +1,14 @@
 // Giocare insieme. Un giocatore ospita: nel suo browser gira la partita vera. Gli altri mandano posizione e comandi e ricevono lo stato.
 // Ciò che arriva dalla rete è sempre dato da controllare: nomi ripuliti, numeri forzati, testi presi dalle tabelle locali.
-import { buono } from './guardaroba.js?my26onfh';
-import { POTERI } from './poteri.js?my26onfh';
-import { INCONTRI, PONTI } from './config.js?my26onfh';
-import { Sim, DT } from './sim.js?my26onfh';
-import { BANDE, DIFFICOLTA, PERSONAGGI, PREMI, TEMPO_SCELTA } from './regole.js?my26onfh';
-import { TEMPO_TG } from './telerutto.js?my26onfh';
-import { SCENARI } from './scenari.js?my26onfh';
-import { Arena, Duello } from './arena.js?my26onfh';
-import { pulisci } from './classifica.js?my26onfh';
+import { buono } from './guardaroba.js?my27c8kc';
+import { POTERI } from './poteri.js?my27c8kc';
+import { INCONTRI, PONTI } from './config.js?my27c8kc';
+import { Sim, DT } from './sim.js?my27c8kc';
+import { BANDE, DIFFICOLTA, PERSONAGGI, PREMI, TEMPO_SCELTA } from './regole.js?my27c8kc';
+import { TEMPO_TG } from './telerutto.js?my27c8kc';
+import { SCENARI } from './scenari.js?my27c8kc';
+import { Arena, Duello } from './arena.js?my27c8kc';
+import { pulisci } from './classifica.js?my27c8kc';
 const VERS = 'bs60a', MASSIMO = 6, LOCALE = ['127.0.0.1', 'localhost'].includes(location.hostname), DOVE = LOCALE && new URLSearchParams(location.search).get('incontri') === 'prova' ? 'ws://127.0.0.1:5861/peerjs' : INCONTRI;
 const LETTERE = 'ABCDEFGHJKLMNPQRSTUVWXYZ', caso = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => LETTERE[b % 24]).join(''), N = v => Number.isFinite(+v) ? +v : 0, R1 = v => Math.round(v * 10) / 10, R2 = v => Math.round(v * 100) / 100;
 const VIETATI = /(cazz|merd|stronz|puttan|troi[ae]|vaffa|porco ?d|dio ?(can|porc|bo)|nazi|hitler|negr|froci|ricchion)/i;

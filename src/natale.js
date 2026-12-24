@@ -1,7 +1,7 @@
 // Il giorno di Natale la città cambia faccia: neve, luminarie, alberi di luce, cappelli. Solo estetica: regole, griglia e punteggi restano uguali,
 // così chi gioca in compagnia o si sfida con un link non ha vantaggi né sorprese. Finito il giorno, tutto torna come prima da solo.
 import * as T from 'three';
-import { hash } from './mondo.js?my26onfh';
+import { hash } from './mondo.js?my27c8kc';
 const GIORNO = '2026-12-25', Q = typeof location === 'undefined' ? new URLSearchParams() : new URLSearchParams(location.search), QUI = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit' });
 // Vale l'ora di Brescia, anche per chi gioca da lontano. ?natale lo accende per prova, ?natale=no lo spegne
 export const eNatale = (ora = new Date()) => Q.has('natale') ? Q.get('natale') !== 'no' : QUI.format(ora) === GIORNO;

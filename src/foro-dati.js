@@ -7,7 +7,7 @@ export const ALTRE = [[COL[5], 11.3, 12], [COL[5], 7.9, 12], [4.6, 7.4, 10.8], [
 export const TE = [395, -77], R0 = 13, FILE = 10, A0 = -.96, A1 = 1.05, RM = 29; // teatro: centro, prima fila, numero di file, ampiezza, muro di fondo
 export const h1 = n => { const v = Math.sin(n * 127.1 + 3.7) * 43758.5453; return v - Math.floor(v); };
 export const fila = (x, z) => { const X = x - TE[0], Z = z - TE[1], r = Math.hypot(X, Z); if (r < R0 || r >= R0 + FILE) return null; const a = Math.atan2(X, -Z); if (a < A0 || a > A1) return null; const k = Math.floor(r - R0), j = Math.floor((a - A0) / .1); return k > 5 && h1(k * 31 + j) < .12 * (k - 4) ? null : [k, a]; };
-export const PORTA = { x: 314.4, z: -59.4 }; // la porta che scende al santuario
+const [px, pz] = xz(12.5, 24.4); export const PORTA = { x: px, z: pz }; // la porta che scende al santuario: nel muro accanto ai gradini, a sinistra
 
 // Tolgo dalla mappa ciò che qui viene costruito a mano
 export function ritoccaForo(m) {
