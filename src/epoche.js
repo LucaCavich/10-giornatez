@@ -1,10 +1,10 @@
 // L'aspetto delle epoche: cosa si vede e cosa no, il quartiere delle Pescherie, banchi, tram, automobili e abiti.
 import * as T from 'three';
-import { Cantiere, BIANCO, MARMO } from './piazze.js?my1vsq4z';
-import { uni } from './citta.js?my1vsq4z';
-import { hash } from './mondo.js?my1vsq4z';
-import { nuovi } from './tempo.js?my1vsq4z';
-import { monta, base, chioma, corpo, eroe, Folla, CIVILI } from './attori.js?my1vsq4z';
+import { Cantiere, BIANCO, MARMO } from './piazze.js?my25u3sa';
+import { uni } from './citta.js?my25u3sa';
+import { hash } from './mondo.js?my25u3sa';
+import { nuovi } from './tempo.js?my25u3sa';
+import { monta, base, chioma, corpo, eroe, Folla, CIVILI } from './attori.js?my25u3sa';
 
 const P = ['#e0b08e', '#d2a07c', '#edc4a6', '#c98f64'], occhi = [[0, '#241c16', .036, .042, .03, -.065, 1.69, .158], [0, '#241c16', .036, .042, .03, .065, 1.69, .158]], baffi = c => [0, c, .17, .04, .05, 0, 1.605, .17];
 const gonna = (c, giu = .05, l = .72) => [[0, c, l, .98 - giu, l * .92, 0, giu + (.98 - giu) / 2, 0, 'gonna'], [0, c, l * 1.03, .06, l * .95, 0, giu + .05, 0, 'cil', 1]];

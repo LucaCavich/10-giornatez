@@ -1,6 +1,7 @@
 // TELE RUTTO: il telegiornale tra una giornata e l'altra. Parodia, con testi, persone e marchio inventati.
 // Qui ci sono solo testi e scelte, niente grafica: gira uguale nel gioco e nelle prove (strumenti e _tmp).
-import { ABITI } from './guardaroba.js?my1vsq4z';
+import { ABITI } from './guardaroba.js?my25u3sa';
+import { eNatale } from './natale.js?my25u3sa';
 
 export const TEMPI = [1.1, 3.1, 3.3]; // secondi di sigla, studio e intervista; poi arriva la scelta con l'annuncio di domani
 export const TEMPO_TG = TEMPI.reduce((a, b) => a + b, 0);
@@ -86,6 +87,14 @@ export const STRISCIA = [
   'Smarrito braccio in via Musei, il proprietario è pregato di non passare', 'Traffico: coda di quattro chilometri, camminano piano', 'Economia: i capannoni non chiudono, gli zombie timbrano',
   'Lutto nel mondo del pirlo: qualcuno ci ha messo la cannuccia', 'Cantieri: fine lavori prevista. Non si sa cosa', 'La redazione si scusa per il rumore iniziale. Erano i peperoni',
 ];
+// Solo il giorno di Natale
+const VOCI_NATALE = [
+  ['ines', 'Ho cucinato per dodici. Siamo in tre e uno è uno zombie. Mangia, almeno.'], ['ines', 'Mi hanno regalato una mascherina per dormire. Con questo rumore. Grazie, eh.'],
+  ['gino', 'Le luminarie sono storte. Lo dico tutti gli anni. Quest\'anno però le hanno messe.'], ['oste', 'A Natale siamo chiusi. Vallo a spiegare a quelli là fuori.'], ['studente', 'Sotto l\'albero ho trovato il libretto universitario. Vuoto. Bel gesto.'],
+  ['berghem', 'Buon Natale a tutti. Anche ai bresciani, via. Fino a mezzanotte.'], ['capo', 'A Natale si sta in famiglia. Dalle tredici alle quattordici.'], ['alpino', 'Bianco Natale? Anche rosso va bene. Basta che ce ne sia.'],
+  ['marisa', 'Ho riciclato il regalo di mia cognata. A uno zombie. Era una sciarpa sua.'], ['zombie', 'Il cappello ce l\'hanno dato in dotazione. Pizzica.'], ['zombie', 'Io volevo le ferie. Mi hanno detto: dopo l\'Epifania.'],
+];
+const STRISCIA_NATALE = ['Meteo: neve, poi zombie, poi zombie nella neve', 'Pandoro o panettone? Nuovi scontri in centro, gli zombie si dissociano', 'Avvistato uomo vestito di rosso sui tetti: ha la ZTL', 'Tombola sospesa: qualcuno ha urlato «Ambo» troppo presto', 'Avanzi del pranzo: scorte garantite fino a Pasqua', 'Regali: lo spiedo elettrico batte il profumo 3 a 0', 'Luminarie accese in tutto il centro: il contatore chiede tregua', 'Zia chiede «E la fidanzata?»: si cercano superstiti'];
 const TITOLI = { b: ['Oggi si festeggia', 'Brescia tiene, eccome', 'Giornata da cornice'], c: ['Si tiene, più o meno', 'Poteva andare peggio', 'Pari e patta'], m: ['Che batosta', 'Giornata da dimenticare', 'Qui si mette male'] };
 export const UMORE = { b: 'Va bene', c: 'Così così', m: 'Va male' };
 
@@ -122,9 +131,11 @@ export class TeleRutto {
     f(1, ...{ b: ['Oggi la difesa ha funzionato. In redazione siamo rimasti senza titolo.', 'Tutto sotto controllo. Non succedeva dai lavori della metro.', 'Così bene che il direttore ha sorriso. Poi è passato.', 'La città tiene. Il sindacato degli zombie protesta.'], c: [`${/^[aeiou]/.test(N) ? 'Gli' : 'I'} ${N} spingono, Brescia risponde. In dialetto.`, 'Non bene, non male. A Brescia si dice: «Pota, dai».', 'Si resiste. Con calma, ma si resiste.', 'Un po\' di qua, un po\' di là. Come in tangenziale.', 'Situazione stabile. Come il ponteggio del vicino.'], m: ['Giornata storta. Passiamo subito alla pubblicità. Non ne abbiamo.', 'Abbiamo visto di meglio. Anche ieri, per dire.', 'Il servizio era pronto, ma il direttore si è messo a piangere.', 'Consiglio della redazione: domani, magari, un po\' più svegli.'] }[u]);
     const top = Math.max(...l.map(x => x[0])), v = l.filter(x => x[0] >= top - 1 && !this.usate.has(x[1].replace(/\d+/g, '#'))); return this.pesca((v.length ? v : l).map(x => x[1]), x => x.replace(/\d+/g, '#'));
   }
+  // l'edizione di Natale: due interviste su tre sono a tema, la striscia quasi tutta
+  natale(s, u, o) { const fest = this.caso() < .67, v = this.pesca(VOCI_NATALE.filter(x => !this.facce.slice(-4, -1).includes(x[0])), x => x[1]), w = this.pesca(VOCI.filter(x => !x[3] && x[1] === u), x => x[2]), mescola = l => [...l].sort(() => this.caso() - .5); if (fest) this.facce[this.facce.length - 1] = v[0]; else this.facce[this.facce.length - 1] = w[0]; return { n: s.giorno, u, o, titolo: this.pesca(TITOLI[u]).replace('Giornata', s.sc.modo === 'asino' ? 'Nottata' : 'Giornata'), servizio: this.servizio(o, s, u), chi: fest ? v[0] : w[0], voce: fest ? v[1] : w[2], striscia: mescola([...mescola(STRISCIA_NATALE).slice(0, 4), this.pesca(STRISCIA)]) }; }
   edizione(s) {
     if (this.ed) return this.ed; const o = this.conti(s), u = this.umore(o, s), sc = s.idS, solo = VOCI.filter(v => v[3] && v[3] === sc && s.giorno >= (v[4] || 0) && !this.usate.has(v[2])), giuste = VOCI.filter(v => !v[3] && v[1] === u), freschi = giuste.filter(v => !this.facce.slice(-4).includes(v[0]));
-    const v = solo.length && this.caso() < .4 ? this.pesca(solo, x => x[2]) : this.pesca(freschi.some(x => !this.usate.has(x[2])) ? freschi : giuste, x => x[2]); this.facce.push(v[0]);
+    const v = solo.length && this.caso() < .4 ? this.pesca(solo, x => x[2]) : this.pesca(freschi.some(x => !this.usate.has(x[2])) ? freschi : giuste, x => x[2]); this.facce.push(v[0]); if (eNatale()) return this.ed = this.natale(s, u, o);
     const st = [...STRISCIA].sort(() => this.caso() - .5).slice(0, 5); return this.ed = { n: s.giorno, u, o, titolo: this.pesca(TITOLI[u]).replace('Giornata', s.sc.modo === 'asino' ? 'Nottata' : 'Giornata'), servizio: this.servizio(o, s, u), chi: v[0], voce: v[2], striscia: st };
   }
 }

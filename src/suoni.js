@@ -20,6 +20,7 @@ const S = {
   tram: v => { for (const d of [0, .28]) campana(1180, .16 * v, d); },
   rutto: () => { [[96, 58, 0, .34], [120, 70, .1, .3], [74, 44, .3, .5]].forEach(([a, b, d, t]) => nota(a, t, .42, 'sawtooth', b, d)); for (let i = 0; i < 9; i++) setTimeout(() => fruscio(.34 - i * .02, .07, 420 - i * 22, 'lowpass', 160), i * 78); },
   sigla: () => { [392, 392, 523, 659, 784].forEach((f, i) => { const d = [0, .13, .26, .39, .56][i]; nota(f, i === 4 ? .7 : .16, .13, 'square', f, d); nota(f / 2, i === 4 ? .7 : .16, .14, 'triangle', f / 2, d); }); },
+  natale: () => { let t = 0; for (const [f, d] of [[659, 1], [659, 1], [659, 2], [659, 1], [659, 1], [659, 2], [659, 1], [784, 1], [523, 1.5], [587, .5], [659, 3]]) { nota(f * 2, .5, .1, 'sine', f * 2, t); nota(f * 4, .22, .03, 'sine', f * 4, t); nota(f / 2, .2, .06, 'triangle', f / 2, t); t += d * .17; } }, // Jingle Bells, 1857
   dote: () => { [523, 659, 784, 1046].forEach((f, i) => nota(f, .6, .16, 'sine', f, i * .05)); }, parata: () => campana(660, .2), viaggio: () => fruscio(.5, 1, 300, 'lowpass', 1200), no: () => nota(160, .12, .16, 'square', 130), lancio: () => fruscio(.15, .2, 700, 'bandpass', 1600), fine: () => { for (let i = 0; i < 6; i++) campana(196 * (i % 2 ? 1.33 : 1), .22, i * .6); },
 };
 export function suona(n, v = 1) { if (!A || !S[n] || v < .03) return; const t = A.currentTime; if (t - (ultimo[n] ?? -9) < (n === 'morte' ? .07 : n === 'schioppo' ? .05 : .03)) return; ultimo[n] = t; S[n](v); }
