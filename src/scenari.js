@@ -3,7 +3,7 @@
 //   ritirata  parti con la città in mano e la perdi un pezzo alla volta: conta quanti ne porti fuori
 //   assedio   le macchine d'assedio tirano finché non le smonti
 // Fonti storiche e idee per i prossimi: documenti/scenari-e-sequel.md
-import { ALBA_PRIMA, DURATA, FLASH, GIORNATE, NEMICI } from './regole.js?my0dlrfp';
+import { ALBA_PRIMA, DURATA, FLASH, GIORNATE, NEMICI } from './regole.js?my0ucg0w';
 
 // Cambia nome (e se serve i numeri) ai nemici di base, lasciando intatti i loro ruoli
 const schiera = o => Object.fromEntries(Object.entries(NEMICI).map(([k, v]) => [k, { ...v, ...(typeof o[k] === 'string' ? { nome: o[k] } : o[k]) }]));

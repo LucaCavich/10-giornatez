@@ -1,10 +1,10 @@
 // Costruisce Brescia in 3D dai dati della mappa. Facciate, tetti e selciati sono disegnati dagli shader:
 // nessuna immagine presa da Google o da altri servizi.
 import * as T from 'three';
-import { hash, RIONI } from './mondo.js?my0dlrfp';
-import { Cantiere, MATERIA } from './piazze.js?my0dlrfp';
-import { ALTEZZE } from './sanfaustino.js?my0dlrfp';
-import { PORTICI, fascia, METRO_VITTORIA, RAMPA } from './piazze-dati.js?my0dlrfp';
+import { hash, RIONI } from './mondo.js?my0ucg0w';
+import { Cantiere, MATERIA } from './piazze.js?my0ucg0w';
+import { ALTEZZE } from './sanfaustino.js?my0ucg0w';
+import { PORTICI, fascia, METRO_VITTORIA, RAMPA } from './piazze-dati.js?my0ucg0w';
 
 function strisciaVuota() { const t = new T.DataArrayTexture(new Uint8Array(7 * 4).fill(148), 1, 1, 7); t.needsUpdate = true; return t; }
 // Grana fotografica dei muri (dati/materiali.webp, Poly Haven CC0): 0 intonaco, 1 mattoni, 2 sassi, 3 conci, 4 marmo e granito, 5 coppi, 6 ciottoli
