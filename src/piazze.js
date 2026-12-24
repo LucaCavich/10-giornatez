@@ -1,8 +1,9 @@
 // Le piazze di Brescia costruite pezzo per pezzo: portici, cornici, colonne e finestre in vero rilievo,
 // con proporzioni prese dalle foto (dati/facciate/CREDITI.md). Tutto finisce in un'unica mesh.
 import * as T from 'three';
-import { METRO_VITTORIA, RAMPA, FONTANA, CENTRO_FONTANA, ARENGARIO, allarga } from './piazze-dati.js?my25u3sa';
-import { sanFaustino } from './sanfaustino.js?my25u3sa';
+import { METRO_VITTORIA, RAMPA, FONTANA, CENTRO_FONTANA, ARENGARIO, allarga } from './piazze-dati.js?my26onfh';
+import { sanFaustino } from './sanfaustino.js?my26onfh';
+import { capitolium } from './capitolium.js?my26onfh';
 const MAT = { marmo: 0, mattone: 1, ceppo: 2, sasso: 3, conci: 4, intonaco: 5, vetro: 6, tapparella: 7, persiana: 8, vetrina: 9, metallo: 10, buio: 11, rame: 12, piombo: 13, poste: 14, legno: 15, griglia: 16, tegole: 17, soffitto: 18, cristallo: 19 };
 const LETTERE = { A: '75755', V: '55552', U: '55557', P: '75744', O: '75557', S: '74717', T: '72222', E: '74647', L: '44447', G: '74557', R: '75765', F: '74644', I: '22222', C: '74447', M: '57755', N: '57755' };
 const BIANCO = '#e6e0d2', MARMO = '#dcd6c8', GRIGIO = '#a9a79f', CEPPO = '#a08f78', ROSSO = '#6a3029', VERDE = '#2f5a48';
@@ -72,7 +73,7 @@ export class Cantiere {
   // Ogni piazza è divisa in parti, perché nelle altre epoche alcune non ci sono (src/epoche.js)
   parte(n) { const p = (this.parti ??= {})[n] ??= { pos: [], nor: [], col: [], uv: [], mat: [] }; Object.assign(this, p); return this; }
   chiudi() { const o = {}; for (const n in this.parti) { this.parte(n); if (!this.pos.length) continue; o[n] = this.geometria(); o[n].computeBoundingSphere(); } this.parti = null; this.pos = this.nor = this.col = this.uv = this.mat = null; return o; }
-  costruisci() { this.parte('novecento').vittoria(); this.parte('loggia').loggia(); this.parte('duomo').duomo(); sanFaustino(this); return this.chiudi(); }
+  costruisci() { this.parte('novecento').vittoria(); this.parte('loggia').loggia(); this.parte('duomo').duomo(); sanFaustino(this); capitolium(this); return this.chiudi(); }
 
   /* ---------------- Piazza Vittoria (Piacentini, 1932) ---------------- */
   vittoria() {

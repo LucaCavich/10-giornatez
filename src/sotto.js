@@ -1,6 +1,6 @@
 // Sotto Brescia: la metro e i canali coperti. Dall'alto la città si oscura e si vede la galleria sotto le case; in prima persona si è dentro.
 import * as T from 'three';
-import { corpo, monta } from './attori.js?my25u3sa';
+import { corpo, monta } from './attori.js?my26onfh';
 export class Sotto {
   constructor(mondo) {
     this.w = mondo; const s = this.s = new T.Scene(); this.tipo = null; this.luce = new T.HemisphereLight('#cfe0ff', '#40372c', 2.2); this.faro = new T.PointLight('#ffdf9a', 60, 26, 1.5); s.add(this.luce, this.faro);

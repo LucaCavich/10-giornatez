@@ -4,12 +4,12 @@ export const ALTEZZE = { 75: 11.6, 3: 10.6, 369: 11, 365: 9.4, 1388: 29, 1361: 1
 const MARMO = '#dcd6c8', CHIARO = '#e8e3d6', CREMA = '#ecd9a4', BIANCO = '#eeeae0', COTTO = '#a8654a', SASSO = '#c3b698';
 
 // piastra con contorno qualsiasi (convesso o quasi), spessa da w0 a w1
-function piastra(f, P, w0, w1, mat, col) {
+export function piastra(f, P, w0, w1, mat, col) {
   let ar = 0; P.forEach((a, i) => { const b = P[(i + 1) % P.length]; ar += a[0] * b[1] - b[0] * a[1]; }); if (ar < 0) P = [...P].reverse();
   for (const [w, s] of [[w1, 1], [w0, -1]]) for (let i = 1; i + 1 < P.length; i++) f.tri([P[0], P[i], P[i + 1]], w, s, mat, col);
   P.forEach((a, i) => { const b = P[(i + 1) % P.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l > .001) f.quad([a[0], a[1], w0], [b[0], b[1], w0], [b[0], b[1], w1], [a[0], a[1], w1], [(b[1] - a[1]) / l, -(b[0] - a[0]) / l, 0], mat, col); });
 }
-const trave = (f, x0, y0, x1, y1, h, w0, w1, mat, col) => piastra(f, [[x0, y0], [x1, y1], [x1, y1 + h], [x0, y0 + h]], w0, w1, mat, col);
+export const trave = (f, x0, y0, x1, y1, h, w0, w1, mat, col) => piastra(f, [[x0, y0], [x1, y1], [x1, y1 + h], [x0, y0 + h]], w0, w1, mat, col);
 const vaso = (c, p, h, col) => c.rotondo(p[0], p[2], [[h * .16, p[1]], [h * .16, p[1] + h * .08], [h * .07, p[1] + h * .16], [h * .2, p[1] + h * .4], [h * .17, p[1] + h * .58], [h * .08, p[1] + h * .66], [h * .11, p[1] + h * .78], [0, p[1] + h]], 'marmo', col, 8);
 const lesena = (f, x, l, y0, y1, w, col = CHIARO, mat = 'marmo') => { f.box(x - l / 2, x + l / 2, y0, y1, 0, w, mat, col); f.box(x - l / 2 - .1, x + l / 2 + .1, y0, y0 + .55, 0, w + .1, 'marmo', MARMO); f.box(x - l / 2 - .07, x + l / 2 + .07, y1 - .75, y1 - .6, 0, w + .07, 'marmo', MARMO); f.box(x - l / 2 - .14, x + l / 2 + .14, y1 - .22, y1, 0, w + .14, 'marmo', MARMO); };
 

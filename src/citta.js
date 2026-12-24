@@ -1,12 +1,12 @@
 // Costruisce Brescia in 3D dai dati della mappa. Facciate, tetti e selciati sono disegnati dagli shader:
 // nessuna immagine presa da Google o da altri servizi.
 import * as T from 'three';
-import { Verde } from './verde.js?my25u3sa';
-import { hash, RIONI } from './mondo.js?my25u3sa';
-import { Cantiere, MATERIA } from './piazze.js?my25u3sa';
-import { ALTEZZE } from './sanfaustino.js?my25u3sa';
-import { MURO, TESTA, famiglia, griglia, h21, insegne, quanto, spezza, tinta } from './stili.js?my25u3sa';
-import { PORTICI, fascia, METRO_VITTORIA, RAMPA } from './piazze-dati.js?my25u3sa';
+import { Verde } from './verde.js?my26onfh';
+import { hash, RIONI } from './mondo.js?my26onfh';
+import { Cantiere, MATERIA } from './piazze.js?my26onfh';
+import { ALTEZZE } from './sanfaustino.js?my26onfh';
+import { MURO, TESTA, famiglia, griglia, h21, insegne, quanto, spezza, tinta } from './stili.js?my26onfh';
+import { PORTICI, fascia, METRO_VITTORIA, RAMPA } from './piazze-dati.js?my26onfh';
 
 function strisciaVuota() { const t = new T.DataArrayTexture(new Uint8Array(7 * 4).fill(148), 1, 1, 7); t.needsUpdate = true; return t; }
 // Grana fotografica dei muri (dati/materiali.webp, Poly Haven CC0): 0 intonaco, 1 mattoni, 2 sassi, 3 conci, 4 marmo e granito, 5 coppi, 6 ciottoli
@@ -150,12 +150,12 @@ export class Citta {
   }
   terreno() {
     const w = this.w, P = 7.5, nx = Math.ceil((w.x1 - w.x0) / P), nz = Math.ceil((w.z1 - w.z0) / P), g = new T.PlaneGeometry(1, 1, nx, nz), p = g.attributes.position;
-    for (let i = 0; i < p.count; i++) { const x = w.x0 + (p.getX(i) + .5) * (w.x1 - w.x0), z = w.z0 + (.5 - p.getY(i)) * (w.z1 - w.z0); p.setXYZ(i, x, w.quota(x, z), z); }
+    for (let i = 0; i < p.count; i++) { const x = w.x0 + (p.getX(i) + .5) * (w.x1 - w.x0), z = w.z0 + (.5 - p.getY(i)) * (w.z1 - w.z0); p.setXYZ(i, x, w.suolo(x, z), z); }
     if (!w.ril) { g.computeVertexNormals(); this.add(new T.Mesh(g, this.matTerra()), 2); return; }
     // dentro il riquadro del castello il terreno è a maglia fitta (1,5 m), così i salti delle mura sono netti
     const R = w.ril, ix = g.index.array, buoni = [], in_ = i => p.getX(i) > R.x0 && p.getX(i) < R.x1 && p.getZ(i) > R.z0 && p.getZ(i) < R.z1; for (let i = 0; i < ix.length; i += 3) if (!(in_(ix[i]) && in_(ix[i + 1]) && in_(ix[i + 2]))) buoni.push(ix[i], ix[i + 1], ix[i + 2]); g.setIndex(buoni);
     const X0 = R.x0 - 1, X1 = R.x1 + 1, Z0 = R.z0 - 1, Z1 = R.z1 + 1, fx = Math.ceil((X1 - X0) / 1.5), fz = Math.ceil((Z1 - Z0) / 1.5), f = new T.PlaneGeometry(1, 1, fx, fz), h = f.attributes.position;
-    for (let i = 0; i < h.count; i++) { const x = X0 + (h.getX(i) + .5) * (X1 - X0), z = Z0 + (.5 - h.getY(i)) * (Z1 - Z0), b = Math.min(x - X0, X1 - x, z - Z0, Z1 - z); h.setXYZ(i, x, w.quota(x, z) - (b < 9 ? .04 : 0), z); }
+    for (let i = 0; i < h.count; i++) { const x = X0 + (h.getX(i) + .5) * (X1 - X0), z = Z0 + (.5 - h.getY(i)) * (Z1 - Z0), b = Math.min(x - X0, X1 - x, z - Z0, Z1 - z); h.setXYZ(i, x, w.suolo(x, z) - (b < 9 ? .04 : 0), z); }
     f.computeVertexNormals();
     g.computeVertexNormals(); const mt = this.matTerra(); this.add(new T.Mesh(g, mt), 2); this.add(new T.Mesh(f, mt), 2);
   }
@@ -181,7 +181,7 @@ export class Citta {
       vec3 smorta=vec3(dot(diffuseColor.rgb,vec3(.3,.59,.11)))*vec3(1.02,.86,.8); float conf=(d2-d1)*.5; diffuseColor.rgb=mix(mix(smorta,diffuseColor.rgb,.55)*.9,diffuseColor.rgb,p1);
       if(abs(p1-p2)>.5) diffuseColor.rgb=mix(diffuseColor.rgb,p1>.5?vec3(.1,.35,.9):vec3(.85,.1,.04),(1.-smoothstep(.35,.6,conf))*step(.4,fract((p.x+p.y)*.35))*.8);` });
   }
-  piazze() { const c = this.cantiere = new Cantiere(this.w), mat = materiale({ vertexColors: true, side: T.DoubleSide, shadowSide: T.DoubleSide }, MATERIA); this.matPiazze = mat; this.parti = {}; for (const [n, g] of Object.entries(c.costruisci())) this.parti[n] = this.add(new T.Mesh(g, mat), 3); for (const n of ['attico']) this.parti[n].visible = false; }
+  piazze() { const c = this.cantiere = new Cantiere(this.w), mat = materiale({ vertexColors: true, side: T.DoubleSide, shadowSide: T.DoubleSide }, MATERIA); this.matPiazze = mat; this.parti = {}; for (const [n, g] of Object.entries(c.costruisci())) this.parti[n] = this.add(new T.Mesh(g, mat), 3); for (const n of ['attico', 'capi49']) this.parti[n].visible = false; }
   edifici() {
     const w = this.w, pos = [], nor = [], col = [], inf = [], uv = [], tp = [], tc = [], tt = [], ta = [], fam = [], C = new T.Color(); this.pareti = [];
     this.cime = []; const im = [], it = [];
@@ -189,7 +189,7 @@ export class Citta {
       im[n] = pos.length; it[n] = tp.length; const STILE = this.m.zona ? {} : STILI;
       let q = 0, qm = 1e9, qx = -1e9; for (const p of e.p) { const h = w.quota(...p); q += h; qm = Math.min(qm, h); qx = Math.max(qx, h); } q /= e.p.length;
       const base = qm - 1.5, cima = q + e.h, bianco = e.m === 'duomo-nuovo' || e.m === 'loggia', tipo = STILE[n] ? STILE[n][1] : bianco ? 1 : e.m === 'haynau' ? 0 : e.m === 'duomo-vecchio' ? 2 : { chiesa: 1, pietra: 2, moderno: 3 }[e.t] || 0, s = bianco ? .9 : hash(n * 17 + 5);
-      this.cime.push(cima); C.set(STILE[n] ? STILE[n][0] : e.m === 'haynau' ? '#e3b04a' : bianco ? '#ece7da' : tipo === 2 ? '#cfc6b2' : tipo === 1 ? ['#d9c7a0', '#c9a98a', '#e2dcca'][n % 3] : '#cfc8b8');
+      this.cime.push(cima); if (e.m === 'capitolium') return; /* lo costruisce capitolium.js */ C.set(STILE[n] ? STILE[n][0] : e.m === 'haynau' ? '#e3b04a' : bianco ? '#ece7da' : tipo === 2 ? '#cfc6b2' : tipo === 1 ? ['#d9c7a0', '#c9a98a', '#e2dcca'][n % 3] : '#cfc8b8');
       const suMisura = STILE[n] || e.m, cx = e.p.reduce((t, p) => t + p[0], 0) / e.p.length, cz = e.p.reduce((t, p) => t + p[1], 0) / e.p.length, giroL = e.p.reduce((t, p, i) => { const b = e.p[(i + 1) % e.p.length]; return t + Math.hypot(b[0] - p[0], b[1] - p[1]); }, 0);
       const F0 = famiglia(n, e.h, cx, cz, tipo, !!this.m.zona), dividi = !suMisura && !e.n && tipo === 0 && !this.m.zona && giroL > 44 && !(F0 === 1 && hash(n * 61) < .6); // i palazzi nobili restano interi
       for (const [j, r] of [e.p, ...(e.b || [])].entries()) for (const { a, b, k: casa, dx } of spezza(r, n * 5 + j, dividi)) {
@@ -370,12 +370,11 @@ ${MURO}
     this.m.edifici.forEach((e, n) => {
       if (!e.m) return; let a = 1e9, b = -1e9, c = 1e9, d = -1e9; for (const p of e.p) { a = Math.min(a, p[0]); b = Math.max(b, p[0]); c = Math.min(c, p[1]); d = Math.max(d, p[1]); }
       const x = (a + b) / 2, z = (c + d) / 2, y = this.cime[n], L = b - a, P = d - c, r = Math.min(L, P);
-      if (/^(duomo|loggia|torre-littoria)/.test(e.m)) return; // li costruisce piazze.js
+      if (/^(duomo|loggia|torre-littoria|capitolium)/.test(e.m)) return; // li costruisce piazze.js
       if (e.m === 'duomo-nuovo') { const R = r * .24; M(cyl(R, R, 12, 28), marmo, x, y + 5, z); for (let i = 0; i < 16; i++) { const t = i / 16 * 6.283; M(sca(.9, 9, .9), marmo, x + Math.cos(t) * (R + .3), y + 5.5, z + Math.sin(t) * (R + .3)); } M(cupola, piombo, x, y + 11, z, [R * 1.05, R * 1.25, R * 1.05]); M(cyl(1.4, 1.6, 5, 10), marmo, x, y + 11 + R * 1.25 + 1.5, z); M(cupola, piombo, x, y + 15 + R * 1.25, z, [1.6, 2, 1.6]); }
       else if (e.m === 'duomo-vecchio') { M(cyl(r * .27, r * .27, 9, 32), marmo, a + L * .32, y + 3, z); M(cyl(.6, r * .29, 5, 32), cotto, a + L * .32, y + 10, z); }
       else if (e.m === 'loggia') { M(cupola, piombo, x, y - .2, z, [L * .43, 11, P * .43]); M(sca(L * .3, 2.4, P * .16), piombo, x, y + 10.4, z); for (let i = 0; i < 9; i++) for (const s of [c + .6, d - .6]) M(sca(.5, 2, .5), marmo, a + 1.5 + (L - 3) * i / 8, y + .8, s); }
       else if (e.m === 'torre' || e.m === 'pallata') { for (let i = 0; i < 4; i++) for (const [X, Z] of [[a + .7 + (L - 1.4) * i / 3, c + .5], [a + .7 + (L - 1.4) * i / 3, d - .5], [a + .5, c + .7 + (P - 1.4) * i / 3], [b - .5, c + .7 + (P - 1.4) * i / 3]]) M(sca(.9, 1.6, .9), marmo, X, y + .7, Z); if (e.m === 'pallata') { M(cyl(1.3, 1.5, 4, 8), marmo, x, y + 2, z); M(cyl(0, 1.7, 2.2, 8), piombo, x, y + 5, z); } }
-      else if (e.m === 'capitolium') { for (let i = 0; i < 6; i++) { const X = a + 2 + (L - 4) * i / 5; M(cyl(.55, .65, 10, 12), marmo, X, y - 7, d + 2.2); } M(sca(L * .85, 1.4, 1.6), marmo, x, y - 1.4, d + 2.2); }
       else if (e.m === 'mirabella') { const R = r / 2 + .12, g = this.w.quota(x, z) - 1, h = y - 7 - g, tm = c => materiale({ color: c, side: T.DoubleSide }, { colore: this.colPietra, chioma: 'foglie' }), mattone = tm('#b39480'), sasso = tm('#b9b2a2'); /* pietra sotto, mattone in cima; vicino al giocatore diventa trasparente tutta insieme */ if (h > 0) M(cyl(R, R + .25, h, 24), sasso, x, g + h / 2, z); M(cyl(R, R, 7, 24), mattone, x, y - 3.5, z); M(cyl(R + .35, R, .8, 24), mattone, x, y + .3, z); for (let i = 0; i < 12; i++) { const t = i / 12 * 6.283; M(sca(.7, .9, .7), mattone, x + Math.cos(t) * R, y + 1.1, z + Math.sin(t) * R); } ['#1d8a45', '#1c62b7', '#c1272d'].forEach((c, i) => { M(cyl(.06, .06, 5, 6), piombo, x + i - 1, y + 3, z); M(sca(1.5, .9, .05), mat(c), x + i - .2, y + 5, z + i * .3); }); }
       else if (e.m === 'tonda') { const R = r / 2, basso = R > 7; for (let i = 0, N = Math.round(R * 4.2); i < N; i++) { const t = i / N * 6.283; const b = M(sca(.45, 1.5, .8), marmo, x + Math.cos(t) * (R + .3), y - 2.4, z + Math.sin(t) * (R + .3)); b.rotation.y = -t + 1.57; } M(new T.CylinderGeometry(R + .8, R + .8, 2, 36, 1, true), marmo, x, y - .8, z); if (basso) M(cyl(R + .7, R + .7, .2, 36), marmo, x, y - .3, z); else M(cyl(.3, R + 1.2, 2.6, 36), cotto, x, y + 1.4, z); }
       

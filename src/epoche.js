@@ -1,10 +1,10 @@
 // L'aspetto delle epoche: cosa si vede e cosa no, il quartiere delle Pescherie, banchi, tram, automobili e abiti.
 import * as T from 'three';
-import { Cantiere, BIANCO, MARMO } from './piazze.js?my25u3sa';
-import { uni } from './citta.js?my25u3sa';
-import { hash } from './mondo.js?my25u3sa';
-import { nuovi } from './tempo.js?my25u3sa';
-import { monta, base, chioma, corpo, eroe, Folla, CIVILI } from './attori.js?my25u3sa';
+import { Cantiere, BIANCO, MARMO } from './piazze.js?my26onfh';
+import { uni } from './citta.js?my26onfh';
+import { hash } from './mondo.js?my26onfh';
+import { nuovi } from './tempo.js?my26onfh';
+import { monta, base, chioma, corpo, eroe, Folla, CIVILI } from './attori.js?my26onfh';
 
 const P = ['#e0b08e', '#d2a07c', '#edc4a6', '#c98f64'], occhi = [[0, '#241c16', .036, .042, .03, -.065, 1.69, .158], [0, '#241c16', .036, .042, .03, .065, 1.69, .158]], baffi = c => [0, c, .17, .04, .05, 0, 1.605, .17];
 const gonna = (c, giu = .05, l = .72) => [[0, c, l, .98 - giu, l * .92, 0, giu + (.98 - giu) / 2, 0, 'gonna'], [0, c, l * 1.03, .06, l * .95, 0, giu + .05, 0, 'cil', 1]];
@@ -82,7 +82,7 @@ export class Epoche {
   binari(c, P) { for (let i = 0; i + 1 < P.length; i++) { const [a, b] = [P[i], P[i + 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L]; for (let t = 0; t < L; t += 2) for (const s of [-.72, .72]) { const p = (T_, S) => { const x = a[0] + u[0] * T_ - u[1] * S, z = a[1] + u[1] * T_ + u[0] * S; return [x, this.w.quota(x, z) + .03, z]; }, t1 = Math.min(L, t + 2); c.quad([p(t, s - .04), p(t1, s - .04), p(t1, s + .04), p(t, s + .04)], [0, 1, 0], 10, '#6d6a62', [[0, 0], [1, 0], [1, 1], [0, 1]]); } }
     for (let i = 0; i < P.length; i++) { const [x, z] = P[i], y = this.w.quota(x, z) + 5.45; if (i) { const [X, Z] = P[i - 1], L = Math.hypot(X - x, Z - z), g = c.lato([x, z], [X, Z], 0, false); g.box(0, L, y - .015, y + .015, -.015, .015, 'metallo', '#1b1c1a', 1); } } }
   imposta(sim) { // sim = passeggiata in corso, oppure null per tornare alla città di oggi
-    const a = sim ? sim.E.anno : 2026, v = this.ci.parti; this.att = !!sim; uni.uEpoca.value = a; for (const [n, si] of Object.entries({ novecento: a > 1930, oggi: a > 2000, bigio: a > 1930 && a < 1945, attico: a < 1914, cupola: a > 1914 })) if (v[n]) v[n].visible = si; this.ci.auto.visible = this.ci.tavolini.visible = a > 2000; if (this.w.m.zona) { if (sim) this.ci.epoca(a, sim.tolte); } else this.ci.togli(a < 1929 ? nuovi(this.w) : []);
+    const a = sim ? sim.E.anno : 2026, v = this.ci.parti; this.att = !!sim; uni.uEpoca.value = a; for (const [n, si] of Object.entries({ novecento: a > 1930, oggi: a > 2000, bigio: a > 1930 && a < 1945, attico: a < 1914, cupola: a > 1914, capi49: a < 1938, capi38: a >= 1938 })) if (v[n]) v[n].visible = si; this.ci.auto.visible = this.ci.tavolini.visible = a > 2000; if (this.w.m.zona) { if (sim) this.ci.epoca(a, sim.tolte); } else this.ci.togli(a < 1929 ? nuovi(this.w) : []);
     this.g.traverse(o => { if (o.isMesh) o.geometry.dispose(); }); this.g.clear(); this.m = []; for (const f of Object.values(this.f)) { this.s.remove(f.m); f.g.dispose(); f.m.dispose(); } this.f = {}; const st = document.getElementById('scena').style; st.filter = sim ? sim.E.filtro : ''; if (!sim) return;
     if (this.w.case.length) for (let i = 0; i < this.w.case.length; i += 24) { const c = this.cantiere(); for (const h of this.w.case.slice(i, i + 24)) this.casa(c, h); const m = this.mesh(c); m.geometry.computeBoundingSphere(); this.g.add(m); }
     const c = this.cantiere(); for (const q of sim.arredi) COSE[q.tipo]?.(new Banco(c, q.x, this.w.quota(q.x, q.z), q.z, q.a), q); for (const m of sim.mezzi) if (m.tipo === 'tram') this.binari(c, m.p); this.g.add(this.mesh(c));

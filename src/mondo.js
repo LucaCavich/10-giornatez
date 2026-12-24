@@ -1,6 +1,7 @@
 // Mondo di gioco: trasforma la mappa in una griglia calpestabile. Nessuna dipendenza dalla grafica.
-import { RELIQUIE } from './reliquie.js?my25u3sa';
-import { ritocca, PORTICI, fascia, METRO_VITTORIA, RAMPA, FONTANA, CENTRO_FONTANA, ARENGARIO, allarga } from './piazze-dati.js?my25u3sa';
+import { RELIQUIE } from './reliquie.js?my26onfh';
+import { grigliaForo, quotaForo } from './foro-dati.js?my26onfh';
+import { ritocca, PORTICI, fascia, METRO_VITTORIA, RAMPA, FONTANA, CENTRO_FONTANA, ARENGARIO, allarga } from './piazze-dati.js?my26onfh';
 export const CELLA = 1.5;
 export const hash = n => { let h = Math.imul(n | 0, 2654435761) >>> 0; h ^= h >>> 15; h = Math.imul(h, 2246822519) >>> 0; return ((h ^ (h >>> 13)) >>> 0) / 4294967296; };
 
@@ -72,7 +73,8 @@ export class Mondo {
   ripristina() { if (!this.prima) return; for (const [c, v] of this.prima) this.g[c] = v; this.prima = null; }
   libero(x, z) { const i = this.i(x, z); return i >= 0 && this.g[i] === 0; }
   nomeVia(x, z) { const i = this.i(x, z); return i < 0 ? '' : this.nomi[this.via[i]]; }
-  quota(x, z) { // terreno + rilievo del castello
+  quota(x, z) { return (this.m.zona ? null : quotaForo(x, z, this.terreno ??= (a, b) => this.suolo(a, b))) ?? this.suolo(x, z); } // dove appoggia i piedi chi cammina
+  suolo(x, z) { // terreno + rilievo del castello
     const R = this.ril; let e = 0;
     if (R && x > R.x0 && z > R.z0 && x < R.x1 && z < R.z1) {
       const u = (x - R.x0) / R.p, v = (z - R.z0) / R.p, i = u | 0, j = v | 0, a = u - i, b = v - j, k = j * R.nx + i, d = R.d;
@@ -165,6 +167,7 @@ export class Mondo {
     if (!m.zona) for (const { a, b, l } of [METRO_VITTORIA, RAMPA]) this.linea([a, b], l / 2, c => { g[c] = 2; });
     if (!m.zona) { this.riempi([allarga(FONTANA, CENTRO_FONTANA, 1.05)], c => { g[c] = 4; }); const [x, z] = ARENGARIO; this.riempi([[[x - 3, z - 3], [x + 3, z - 3], [x + 3, z + 3], [x - 3, z + 3]]], c => { g[c] = 2; }); }
     const [lx, lz] = m.zona ? [(this.x0 + this.x1) / 2, (this.z0 + this.z1) / 2] : this.xy(RIONI[0]);
+    if (!m.zona) grigliaForo(this);
     this.parcheggia();
     // tieni solo ciò che si raggiunge a piedi da piazza della Loggia
     const visto = new Uint8Array(g.length), q = [this.vicino(lx, lz)]; visto[q[0]] = 1;

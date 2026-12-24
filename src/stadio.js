@@ -1,6 +1,6 @@
 // Lo stadio Rigamonti di Mompiano. Perimetro, campo e tettoia vengono da OpenStreetMap; gradoni, altezze e colori sono ricostruiti guardando foto libere.
 // Impianto del 1959, curve in tubolare e tribuna rifatte fra 2012 e 2019 (it.wikipedia.org/wiki/Stadio_Mario_Rigamonti).
-import * as T from 'three'; import { materiale } from './citta.js?my25u3sa';
+import * as T from 'three'; import { materiale } from './citta.js?my26onfh';
 export const ANNO = 1959; const CX = 1211.3, CZ = -3492.9, L = [-.0787, .9969], W = [.9969, .0787], DU = -5, FUORI = [90, 108], DENTRO = [60, 83], N = 20, VARCHI = [3, 7, 13, 17];
 const P = (u, v) => [CX + W[0] * u + L[0] * v, CZ + W[1] * u + L[1] * v], RAD = Math.PI / 180, giro = (t, f) => [DU + (DENTRO[0] + (FUORI[0] - DENTRO[0]) * f) * Math.cos(t * RAD), (DENTRO[1] + (FUORI[1] - DENTRO[1]) * f) * Math.sin(t * RAD)];
 const spicchi = () => Array.from({ length: N }, (_, k) => [k * 18 + (VARCHI.includes(k) ? 1.7 : 0), (k + 1) * 18 - (VARCHI.includes((k + 1) % N) ? 1.7 : 0), k]);

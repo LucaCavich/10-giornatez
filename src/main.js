@@ -1,34 +1,36 @@
 import * as T from 'three';
-import { Mondo } from './mondo.js?my25u3sa';
-import { Sim, DT } from './sim.js?my25u3sa';
-import { Bot } from './bot.js?my25u3sa';
-import { Citta, uni, caricaMateriali } from './citta.js?my25u3sa';
-import { Attori, TINTE } from './attori.js?my25u3sa';
-import { Tocco, TOCCO, inPiedi, schermoIntero as intero } from './tocco.js?my25u3sa';
-import { accendi, muto, suona } from './suoni.js?my25u3sa';
-import { TeleRutto, FACCE, UMORE, TEMPO_TG, pezzo, inizio } from './telerutto.js?my25u3sa';
-import { CIVILI, TEMPO_SCELTA, ARMI, BANDE, BARRICATE, DIFESE, DIFFICOLTA, PERSONAGGI, RACCONTI } from './regole.js?my25u3sa';
-import { Opzioni } from './opzioni.js?my25u3sa';
-import { ottica, Vista } from './vista.js?my25u3sa';
-import { Sotto } from './sotto.js?my25u3sa';
-import { LEZIONI } from './scuola.js?my25u3sa';
-import { RELIQUIA, RELIQUIE } from './reliquie.js?my25u3sa';
-import { bravo, codiceBuono, Rete } from './rete.js?my25u3sa';
-import { GARE, ORDINE, SCENARI } from './scenari.js?my25u3sa';
-import { condivisa, esc, linkSfida, migliori, nome, pulisci, reclama, registra, riga, salva, sfida, tesori } from './classifica.js?my25u3sa';
-import { Clima } from './clima.js?my25u3sa';
-import { Arena, BotArena, CAMPO, Duello, RIPARI, SFIDANTI, Sfidante, nelMondo } from './arena.js?my25u3sa';
-import { CampoGara } from './campo.js?my25u3sa';
-import { EPOCHE, Passeggiata } from './tempo.js?my25u3sa';
-import { CENTRO, FOTO, FUORI, MAPPE, SUOLO, TUTTI } from './luoghi.js?my25u3sa';
-import { fotoAerea, indice, Trasloco } from './zone.js?my25u3sa';
-import { Epoche } from './epoche.js?my25u3sa';
-import { vesti } from './guardaroba.js?my25u3sa';
-import { POTERI } from './poteri.js?my25u3sa';
-import { profilo, registraPartita, salvaProfilo, giocabili, scopri } from './profilo.js?my25u3sa';
-import { NUOVO, novita, spogliatoio } from './spogliatoio.js?my25u3sa';
-import { Addobbi, AUGURI, eNatale } from './natale.js?my25u3sa';
-import { invito, pieno } from './schermo.js?my25u3sa';
+import { Mondo } from './mondo.js?my26onfh';
+import { Sim, DT } from './sim.js?my26onfh';
+import { Bot } from './bot.js?my26onfh';
+import { Citta, uni, caricaMateriali } from './citta.js?my26onfh';
+import { Attori, TINTE } from './attori.js?my26onfh';
+import { Tocco, TOCCO, inPiedi, schermoIntero as intero } from './tocco.js?my26onfh';
+import { accendi, muto, suona } from './suoni.js?my26onfh';
+import { TeleRutto, FACCE, UMORE, TEMPO_TG, pezzo, inizio } from './telerutto.js?my26onfh';
+import { CIVILI, TEMPO_SCELTA, ARMI, BANDE, BARRICATE, DIFESE, DIFFICOLTA, PERSONAGGI, RACCONTI } from './regole.js?my26onfh';
+import { Opzioni } from './opzioni.js?my26onfh';
+import { ottica, Vista } from './vista.js?my26onfh';
+import { Sotto } from './sotto.js?my26onfh';
+import { Santuario, TESTI } from './santuario.js?my26onfh';
+import { PORTA } from './foro-dati.js?my26onfh';
+import { LEZIONI } from './scuola.js?my26onfh';
+import { RELIQUIA, RELIQUIE } from './reliquie.js?my26onfh';
+import { bravo, codiceBuono, Rete } from './rete.js?my26onfh';
+import { GARE, ORDINE, SCENARI } from './scenari.js?my26onfh';
+import { condivisa, esc, linkSfida, migliori, nome, pulisci, reclama, registra, riga, salva, sfida, tesori } from './classifica.js?my26onfh';
+import { Clima } from './clima.js?my26onfh';
+import { Arena, BotArena, CAMPO, Duello, RIPARI, SFIDANTI, Sfidante, nelMondo } from './arena.js?my26onfh';
+import { CampoGara } from './campo.js?my26onfh';
+import { EPOCHE, Passeggiata } from './tempo.js?my26onfh';
+import { CENTRO, FOTO, FUORI, MAPPE, SUOLO, TUTTI } from './luoghi.js?my26onfh';
+import { fotoAerea, indice, Trasloco } from './zone.js?my26onfh';
+import { Epoche } from './epoche.js?my26onfh';
+import { vesti } from './guardaroba.js?my26onfh';
+import { POTERI } from './poteri.js?my26onfh';
+import { profilo, registraPartita, salvaProfilo, giocabili, scopri } from './profilo.js?my26onfh';
+import { NUOVO, novita, spogliatoio } from './spogliatoio.js?my26onfh';
+import { Addobbi, AUGURI, eNatale } from './natale.js?my26onfh';
+import { invito, pieno } from './schermo.js?my26onfh';
 
 const $ = id => document.getElementById(id), Q = new URLSearchParams(location.search), foglio = $('foglio');
 const CREDITI = 'Facciate da foto su Wikimedia Commons: Torre dell\'Orologio di Gianluca Cogoli (CC BY 3.0), Santa Maria dei Miracoli di Allan Parsons (CC BY 2.0), Torre della Pallata di Photo2023 (CC BY 4.0), raddrizzate e ritagliate.';
@@ -136,7 +138,7 @@ function inizia() {
   schermoIntero(); prepara(new (sc === 'passeggiata' ? Passeggiata : inGara() ? Arena : Sim)(mondo, { anno: annoP, posto: Q.get('posto') || undefined, difficolta: diff, personaggio: pg, aspetto: mioAsp(), oggetto: oggettoOra(), scenario: sc, seme: seme = gara?.seme || +Q.get('seme') || (Date.now() & 0xffffff) || 1 }));
 }
 function prepara(nuova) {
-  tele = new TeleRutto(); tgSalta = 0; rivale = null; $('dita').hidden = !dita; dita?.lascia(); accendi(); ambiente(); attori.pulisci(); sim = nuova; attori.segna(null); chiudi(); visti.clear(); bot = Q.has('bot') && !sim.passeggio && !(sim.duello && rete && !rete.ospite) ? new (sim.arena ? BotArena : Bot)(sim, sim.duello ? { bravura: +Q.get('bravura') || .8 } : undefined) : null; campo.mostra(!!sim.arena); attori.segnali(!sim.arena && !sim.passeggio); document.body.classList.toggle('passeggio', !!sim.passeggio); if (!sim.passeggio) epoche.imposta(null); document.body.classList.toggle('arena', !!sim.arena);
+  tele = new TeleRutto(); tgSalta = 0; rivale = null; $('dita').hidden = !dita; dita?.lascia(); accendi(); ambiente(); attori.pulisci(); if (santuario.dentro) risali(); sim = nuova; attori.segna(null); chiudi(); visti.clear(); bot = Q.has('bot') && !sim.passeggio && !(sim.duello && rete && !rete.ospite) ? new (sim.arena ? BotArena : Bot)(sim, sim.duello ? { bravura: +Q.get('bravura') || .8 } : undefined) : null; campo.mostra(!!sim.arena); attori.segnali(!sim.arena && !sim.passeggio); document.body.classList.toggle('passeggio', !!sim.passeggio); if (!sim.passeggio) epoche.imposta(null); document.body.classList.toggle('arena', !!sim.arena);
   fuoco.set(sim.g.x, mondo.quota(sim.g.x, sim.g.z), sim.g.z); citta.zone(sim.rioni); foglio.innerHTML = ''; $('hud').hidden = false; stato = 'gioco'; mappa(false); bandaSel = null; superato = false; acc = 0; tasti.clear(); mouse.sx = mouse.dx = false;
   $('eNome').textContent = sim.g.asp && nome() || PERSONAGGI[sim.idP].nome; $('lezione').hidden = true; for (const g of sim.gio) { g.rx = g.x; g.rz = g.z; } vista.arma = -1; guarda((opz.o.vista === 'prima' || !!sim.passeggio) && !regia); if (sim.passeggio) { vista.a = sim.g.a; $('tempo').hidden = false; } window.gioco = { volto, modella, vesti, sim, mondo, attori, bot, uni, R, cam, scena, vista, opz, rete, guarda, apri, citta, parti, viaggi, dallAlto, trasloco };
 }
@@ -170,7 +172,7 @@ function avviso(t, s = 1.8) { $('avviso').textContent = t; $('avviso').style.opa
 // ---------- comandi ----------
 addEventListener('keydown', e => {
   if (stato === 'menu' || stato === 'sala' || stato === 'fine' || e.target.tagName === 'INPUT') return; if (['Tab', 'Space'].includes(e.code)) e.preventDefault(); if (e.repeat) return; tasti.add(e.code); const k = e.code;
-  if (k === 'KeyP' || k === 'Escape') { if (mapAperta) mappa(false); else if (elenco) chiudi(); else pausa(stato === 'gioco'); return; } if (k === 'KeyN') { muta = !muta; muto(muta); avviso(muta ? 'Audio spento' : 'Audio acceso'); } if (stato !== 'gioco') return; if (sim.passeggio) return tastiPasseggio(k);
+  if (k === 'KeyP' || k === 'Escape') { if (mapAperta) mappa(false); else if (elenco) chiudi(); else pausa(stato === 'gioco'); return; } if (k === 'KeyN') { muta = !muta; muto(muta); avviso(muta ? 'Audio spento' : 'Audio acceso'); } if (stato !== 'gioco') return; if (santuario.dentro) { if (k === 'KeyE') risali(); return; } if (k === 'KeyE' && scendi()) return; if (sim.passeggio) return tastiPasseggio(k);
   const n = /^Digit([1-9])$/.exec(k)?.[1]; if (sim.fase === 'scelta') { if (k === 'Enter' || k === 'NumpadEnter') salta(); if (n && n < 4) foglio.querySelector(`[data-s="${n - 1}"]`)?.click(); return; }
   if (n && elenco) { usa(n - 1); return; } if (k === 'KeyF') apri('ordini'); else if (k === 'KeyR') apri('difese'); else if (k === 'KeyT') apri('viaggi'); else if (k === 'KeyV') { opz.metti({ vista: vista.on ? 'alto' : 'prima' }); guarda(!vista.on); }
   if (n && n < 4) sim.g.arma = n - 1; else if (n && n < 8) sim.evoca(n - 4); else if (k === 'KeyC') sim.partenza(); else if (k === 'KeyG') sim.bomba(); else if (k === 'KeyQ') sim.usaDote(); else if (k === 'KeyM' || k === 'Tab') mappa(!mapAperta);
@@ -352,6 +354,12 @@ function eventi() {
   } }
   sim.eventi.length = 0;
 }
+// La stanza affrescata sotto il Capitolium: solo da soli, perché mentre si guarda il tempo si ferma
+const santuario = new Santuario(); let primaVista = false, tTesto = 0; const allaPorta = () => !!sim && !santuario.dentro && !rete && !sim.arena && !sim.scuola && !mondo.m.zona && !(sim.passeggio && sim.E.anno < 2015) && !sim.g.morto && !sim.g.viaggio && !sim.g.fuori && Math.hypot(sim.g.x - PORTA.x, sim.g.z - PORTA.z) < 3.4;
+function scendi() { if (stato !== 'gioco' || !allaPorta()) return false; primaVista = vista.on; tasti.clear(); mouse.sx = mouse.dx = false; chiudi(); guarda(true); santuario.entra(vista); document.body.classList.add('santuario'); suona('giorno'); $('scendi').innerHTML = `<strong>${TESTI.titolo}</strong><p>${TESTI.t}</p><button data-s="1">${dita ? 'Risali' : '<kbd>E</kbd> Risali'}</button>`; $('scendi').className = 'dentro'; $('scendi').hidden = false; clearTimeout(tTesto); tTesto = setTimeout(() => { if (santuario.dentro) $('scendi').classList.add('breve'); }, 11000); return true; }
+function risali() { santuario.dentro = false; document.body.classList.remove('santuario'); $('scendi').hidden = true; tasti.clear(); sim.inp.mx = sim.inp.mz = 0; guarda(primaVista); vista.a = sim.g.a; }
+$('scendi').addEventListener(TOCCO ? 'pointerdown' : 'click', e => { if (!e.target.closest('button') || stato !== 'gioco') return; e.preventDefault(); if (santuario.dentro) risali(); else scendi(); });
+function invitoPorta() { if (santuario.dentro) return; const si = stato === 'gioco' && allaPorta(), b = $('scendi'); if (b.hidden === !si) return; b.hidden = !si; b.className = ''; if (si) b.innerHTML = `<button data-s="1">${dita ? 'Scendi sotto il tempio' : '<kbd>E</kbd> Scendi sotto il tempio'}</button>`; }
 let partito = '', trovata = 0; const visti = new Set();
 function lezione(n) { const l = LEZIONI[n], e = $('lezione'); e.className = ''; e.hidden = false; e.innerHTML = `<small>Lezione ${n + 1} di ${LEZIONI.length}</small><b>${l.titolo}</b><p>${l.testo}</p>${dita && l.fai ? `<button id="lFai">${l.tocco}</button>` : `<em>${dita ? l.tocco : l.tasto}</em>`}`; if ($('lFai')) $('lFai').addEventListener('pointerdown', q => { q.preventDefault(); q.stopPropagation(); if (stato === 'gioco') sim[l.fai](); }); attori.segna(sim.scuola.meta); }
 // ---------- TELE RUTTO: il telegiornale tra una giornata e l'altra ----------
@@ -512,6 +520,7 @@ function giro(ora, nascosto) {
   if (!sim || stato === 'menu' || stato === 'sala') { // dietro al menu la città gira piano
     const a = ora / 16000; fuoco.set(L0.x + 45, mondo.quota(L0.x, L0.z), L0.z + 10); uni.uGio.value.set(1e6, 1e6, 1e6); cam.position.set(fuoco.x + Math.sin(a) * 120, fuoco.y + 85, fuoco.z + Math.cos(a) * 120); cam.lookAt(fuoco); luce(.8, false); opz.misura(dt * 1000); clima.aggiorna(fuoco, 90, dt); addobbi.aggiorna(dt, attori.punti.material.uniforms.k.value, uni.uNotte.value); R.render(scena, cam); return;
   }
+  if (santuario.dentro) { if (stato === 'gioco') { comandi(); santuario.muovi(sim.inp, dt); } santuario.disegna(R, cam, vista); return; } invitoPorta();
   if (stato === 'gioco' || stato === 'fine' || (rete && stato === 'pausa')) {
     if (stato === 'gioco' || rete) {
       acc += dt * (mapAperta && !rete ? .25 : 1) * (+Q.get('vel') || 1); let n = 0; while (acc >= DT && n++ < 40) { acc -= DT; for (const l of [sim.nemici, sim.alleati, sim.civ, sim.gente || [], sim.mezzi || [], sim.asino ? [...sim.gio, sim.asino] : sim.gio]) for (const e of l) { e.ox = e.x; e.oz = e.z; } if (bot) bot.passo(); else comandi(); rivale?.passo(); if (sim.fase !== 'fine') sim.passo(); rete?.passo(sim); eventi(); if (stato !== 'gioco' && !rete) break; }

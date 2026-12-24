@@ -24,3 +24,9 @@ Nessuna foto è copiata nel gioco: queste, da Wikimedia Commons, sono servite so
 - Monastero di San Faustino Universitá di Brescia.jpg (Moroder, CC BY-SA 3.0)
 - Chiesa di San Giacomo e San Faustino Brescia.jpg (Moroder, CC BY-SA 3.0)
 - Brescia San Faustino campanile by Stefano Bolognini.JPG (Stefano Bolognini, CC BY 3.0)
+
+Per il Capitolium, il teatro romano e l'aula affrescata (modelli e disegni fatti a mano, nessuna foto usata come texture), guardate come riferimento:
+
+- Brescia Capitolium 03 (Zairon, CC BY-SA 4.0)
+- Museo del Tempio Capitolino 01 e 02 (CC BY-SA 2.0)
+- Teatro romano (Wolfgang Moroder, CC BY-SA 3.0)

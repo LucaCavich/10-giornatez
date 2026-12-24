@@ -1,7 +1,7 @@
 // Classifica: sempre salvata sul dispositivo; se c'è il servizio condiviso, anche lì. In più, le sfide via link.
-import { CLASSIFICA } from './config.js?my25u3sa';
-import { SCENARI } from './scenari.js?my25u3sa';
-import { DIFFICOLTA, PERSONAGGI } from './regole.js?my25u3sa';
+import { CLASSIFICA } from './config.js?my26onfh';
+import { SCENARI } from './scenari.js?my26onfh';
+import { DIFFICOLTA, PERSONAGGI } from './regole.js?my26onfh';
 
 const CHIAVE = 'giornatez-classifica', URL_ = new URLSearchParams(location.search).get('classifica') === 'prova' && ['127.0.0.1', 'localhost'].includes(location.hostname) ? 'http://127.0.0.1:5860' : CLASSIFICA;
 export const condivisa = !!URL_;

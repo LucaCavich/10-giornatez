@@ -1,21 +1,26 @@
 // Passeggiata nel tempo: la stessa Brescia in cinque anni diversi, senza nemici. Qui i dati e la vita della gente, in src/epoche.js l'aspetto.
-import { Sim, DT } from './sim.js?my25u3sa';
-import { hash } from './mondo.js?my25u3sa';
-import { METRO_VITTORIA, RAMPA } from './piazze-dati.js?my25u3sa';
+import { Sim, DT } from './sim.js?my26onfh';
+import { hash } from './mondo.js?my26onfh';
+import { METRO_VITTORIA, RAMPA } from './piazze-dati.js?my26onfh';
 
-import { CENTRO, FOTO, SUOLO } from './luoghi.js?my25u3sa';
-import { EPOCHE_ZONA } from './zone.js?my25u3sa';
+import { CENTRO, FOTO, SUOLO } from './luoghi.js?my26onfh';
+import { EPOCHE_ZONA } from './zone.js?my26onfh';
 // n = com'era il posto in quell'anno. "libera" = ricostruzione nostra, senza una foto a cui appoggiarsi
 export const EPOCHE = [
   { anno: 1849, titolo: 'Vigilia delle Dieci Giornate', filtro: 'sepia(.25) saturate(.9) brightness(.94)', luce: .3, n: {
+    capitolium: 'Il tempio di Vespasiano, del 73 d.C., è riemerso con gli scavi del 1823. Le colonne sono tronconi: una sola è rimasta intera.',
     vittoria: 'La piazza non c\'è: al suo posto le case strette del quartiere delle Pescherie. Vicoli e case sono immaginati da noi.', loggia: 'In cima al palazzo c\'è l\'attico del Vanvitelli, messo dopo l\'incendio che nel 1575 distrusse la prima cupola.', duomo: 'La cupola del Duomo nuovo è finita da poco: 1825, dopo più di due secoli di cantiere.' } },
   { anno: 1910, titolo: 'Arriva il tram elettrico', filtro: 'sepia(.6) saturate(.75) brightness(.86) contrast(1.06)', luce: .25, n: {
+    capitolium: 'I turisti vengono per la Vittoria alata, trovata qui nel 1826. Le colonne sono ancora spezzate.',
     vittoria: 'Piazzetta delle Pescherie: la fontana, gli alberi e il tram ci sono nelle lastre dell\'Archivio Negri. I vicoli dietro sono immaginati da noi.', loggia: 'Il tram passa davanti al palazzo, come nella cartolina. L\'attico verrà tolto nel 1914.', duomo: 'Come nella guida stampata intorno al 1910: la piazza è quasi quella di oggi.' } },
   { anno: 1932, titolo: 'La piazza nuova', filtro: 'grayscale(.72) sepia(.18) contrast(1.08)', luce: .55, n: {
+    capitolium: 'Ancora pochi anni e le colonne saranno rialzate con il mattone, tra il 1935 e il 1938.',
     vittoria: 'Inaugurata il 1° novembre 1932 su progetto di Marcello Piacentini. Per farle posto è stato abbattuto il quartiere. La statua chiara è il «Bigio» di Arturo Dazzi.', loggia: 'L\'attico non c\'è più: al suo posto la cupola di piombo che vedi ancora oggi.', duomo: 'Tram, biciclette e le prime automobili.' } },
   { anno: 1955, titolo: 'La Mille Miglia', filtro: 'saturate(1.28) contrast(1.04) sepia(.1)', luce: .5, n: {
+    capitolium: 'Il pronao è stato rialzato tra il 1935 e il 1938: il marmo è romano, il mattone è moderno.',
     vittoria: '30 aprile 1955: le auto della Mille Miglia in piazza, tra due ali di folla. Il Bigio è stato rimosso nell\'ottobre 1945.', loggia: 'La cupola è al suo posto, in piazza girano le utilitarie.', duomo: 'Ci si dà appuntamento qui, sotto la cupola.' } },
   { anno: 2026, titolo: 'Oggi', filtro: '', luce: .4, n: {
+    capitolium: 'Marmo romano e mattone moderno. Sotto c\'è un tempio più antico: cerca una porticina a sinistra della gradinata.',
     vittoria: 'Sotto i piedi hai il parcheggio e accanto la fermata della metro, aperta nel 2013.', loggia: 'Il palazzo è il municipio della città.', duomo: 'Oggi si chiama piazza Paolo VI, dal papa bresciano.' } },
 ];
 export const FRASI = {
