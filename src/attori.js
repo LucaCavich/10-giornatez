@@ -1,10 +1,10 @@
 // Personaggi, zombie, bandiere, barricate ed effetti.
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { hash } from './mondo.js?my0dlrfp';
-import { costumi } from './modelli.js?my0dlrfp';
-import { DIFESE, PERSONAGGI } from './regole.js?my0dlrfp';
-import { RELIQUIA } from './reliquie.js?my0dlrfp';
+import { hash } from './mondo.js?my0ucg0w';
+import { costumi } from './modelli.js?my0ucg0w';
+import { DIFESE, PERSONAGGI } from './regole.js?my0ucg0w';
+import { RELIQUIA } from './reliquie.js?my0ucg0w';
 
 // Un corpo è un elenco di pezzi [parte, colore, sx, sy, sz, x, y, z, forma, fino]. parte: 0 busto, 1-2 gambe, 3-4 braccia.
 // "fino" = si vede solo col dettaglio alto. Da qui il montaggio ricava ginocchia, gomiti e ciò che sta in mano (lo anima lo shader).
