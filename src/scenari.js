@@ -3,7 +3,7 @@
 //   ritirata  parti con la città in mano e la perdi un pezzo alla volta: conta quanti ne porti fuori
 //   assedio   le macchine d'assedio tirano finché non le smonti
 // Fonti storiche e idee per i prossimi: documenti/scenari-e-sequel.md
-import { ALBA_PRIMA, DURATA, FLASH, GIORNATE, NEMICI } from './regole.js?my0wqmfu';
+import { ALBA_PRIMA, DURATA, FLASH, GIORNATE, NEMICI } from './regole.js?my1lxpcd';
 
 // Cambia nome (e se serve i numeri) ai nemici di base, lasciando intatti i loro ruoli
 const schiera = o => Object.fromEntries(Object.entries(NEMICI).map(([k, v]) => [k, { ...v, ...(typeof o[k] === 'string' ? { nome: o[k] } : o[k]) }]));
@@ -85,7 +85,7 @@ SCENARI.fame = { ...gara, nome: 'Ultimo in piedi', veste: 'arena', nemico: 'conc
 SCENARI.ondate = { ...gara, nome: 'Ondate', veste: 'austriaci', nemico: 'austriaci', modo: 'ondate', durataTxt: '12 ondate, una vita sola', breve: 'Stesso campo, ma entrano gli zombie. Quante ondate reggi?',
   intro: 'Le reti sono chiuse, e dentro ci sei solo tu. Gli austriaci passano sotto a ondate, sempre di più. Una vita sola, dodici ondate, casse nuove a ogni pausa.', nemici: schiera({}), giornate: [{ data: 'Piazza della Vittoria', titolo: 'Ondate', testo: 'Prendi le armi al centro', tg: 'Austriaci sotto le reti della Vittoria. Non hanno pagato il biglietto.', orda: 0, porte: ['pile'], mix: { fante: 1 }, bombe: 0 }],
   vinta: 'Dodici ondate, e la piazza è ancora tua. Per il Guinness serve un notaio.', titoli: ['La piazza è tua', 'La piazza è loro'] };
-SCENARI.passeggiata = { ...gara, nemici: schiera({}), giornate: [{ data: '', titolo: '', testo: '', tg: '', orda: 0, porte: ['pile'], mix: { fante: 1 }, bombe: 0 }], vinta: '', nome: 'A passeggio nel tempo', veste: 'austriaci', nemico: 'passanti', modo: 'passeggio', durataTxt: 'quanto vuoi, senza nemici', breve: 'Cinque anni, tre piazze, nessuno zombie.', intro: 'Le stesse piazze nel 1849, nel 1910, nel 1932, nel 1955 e oggi. Cambi anno mentre cammini, ascolti la gente e ti metti dove stava chi scattò le foto d\'epoca.' };
+SCENARI.passeggiata = { ...gara, nemici: schiera({}), giornate: [{ data: '', titolo: '', testo: '', tg: '', orda: 0, porte: ['pile'], mix: { fante: 1 }, bombe: 0 }], vinta: '', nome: 'A passeggio nel tempo', veste: 'austriaci', nemico: 'passanti', modo: 'passeggio', durataTxt: 'quanto vuoi, senza nemici', breve: 'Tutta Brescia, dal 1849 a oggi, nessuno zombie.', intro: 'Le stesse piazze nel 1849, nel 1910, nel 1932, nel 1955 e oggi. Cambi anno mentre cammini, ascolti la gente e ti metti dove stava chi scattò le foto d\'epoca.' };
 SCENARI.duello = { ...SCENARI.fame, duello: true, nome: 'Duello', anno: 'Duello', durataTxt: 'vince chi arriva a tre round', breve: 'Contro il computer o contro un amico, con la vernice.', giornate: [{ ...SCENARI.fame.giornate[0], titolo: 'Duello', testo: 'Vince chi arriva a tre round', tg: 'Duello in piazza della Vittoria. I padrini hanno già ordinato il pirlo.' }], vinta: 'La piazza è tua, e la giacca dell\'altro va in lavanderia.', titoli: ['Duello vinto', 'Duello perso'] };
 export const GARE = ['fame', 'ondate'];
 export const ORDINE = Object.keys(SCENARI).filter(k => k !== 'scuola' && k !== 'passeggiata' && k !== 'duello' && !GARE.includes(k));

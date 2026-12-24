@@ -1,6 +1,6 @@
 // Il profilo salvato su questo dispositivo: personaggio creato e progressi.
-import { ABITI, aperto, BASE, buono, OGGETTI, somma, TESTE } from './guardaroba.js?my0wqmfu';
-import { PERSONAGGI } from './regole.js?my0wqmfu';
+import { ABITI, aperto, BASE, buono, OGGETTI, somma, TESTE } from './guardaroba.js?my1lxpcd';
+import { PERSONAGGI } from './regole.js?my1lxpcd';
 const leggi = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, scrivi = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* niente memoria nel browser */ } };
 const PR = 'giornatez-progressi', PF = 'giornatez-profilo';
 // La prima volta si parte da quello che il dispositivo ricorda già: partite firmate, record vinti, addestramento
@@ -13,6 +13,8 @@ export const progressi = () => { let p = leggi(PR); if (!p || typeof p !== 'obje
 export function registraPartita(x) { const r = somma(progressi(), x); scrivi(PR, r.pr); return r.nuovi; }
 export function profilo() {
   const p = leggi(PF), pr = progressi(); if (!p) return null; const asp = buono(p.asp) || BASE.slice(); if (!aperto(TESTE[asp[8]], pr)) asp[8] = 0; if (!aperto(ABITI[asp[9]], pr)) asp[9] = 0;
-  return { base: Object.hasOwn(PERSONAGGI, p.base) ? p.base : 'juan', asp, ogg: OGGETTI[p.ogg] && aperto(OGGETTI[p.ogg], pr) ? p.ogg : 0, attivo: p.attivo !== false };
+  return { base: Object.hasOwn(PERSONAGGI, p.base) && aperto(PERSONAGGI[p.base], pr) ? p.base : 'juan', asp, ogg: OGGETTI[p.ogg] && aperto(OGGETTI[p.ogg], pr) ? p.ogg : 0, attivo: p.attivo !== false };
 }
 export const salvaProfilo = p => scrivi(PF, p);
+export const giocabili = () => { const pr = progressi(); return Object.keys(PERSONAGGI).filter(k => aperto(PERSONAGGI[k], pr)); };
+export function scopri(k) { const pr = progressi(); if (pr[k]) return false; scrivi(PR, { ...pr, [k]: 1 }); return true; } // segreti trovati fuori dalle partite

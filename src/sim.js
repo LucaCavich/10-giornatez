@@ -1,10 +1,10 @@
 // Simulazione completa della partita. Non conosce la grafica: gira uguale nel browser e nei test.
-import { Campo } from './mondo.js?my0wqmfu';
-import { CIVILI, FURIA, PRESIDIO, REGISTA, SOS, BANDE, ARMI, BARRICATE, DIFESE, PREMI, DIFFICOLTA, PERSONAGGI, PIATTI, TEMPO_SCELTA, MAX_NEMICI } from './regole.js?my0wqmfu';
-import { SCENARI } from './scenari.js?my0wqmfu';
-import { doti, vesti } from './guardaroba.js?my0wqmfu';
-import { attratto, forse, passoPoteri, poteriVuoti, usaPotere } from './poteri.js?my0wqmfu';
-import { Scuola } from './scuola.js?my0wqmfu';
+import { Campo } from './mondo.js?my1lxpcd';
+import { CIVILI, FURIA, PRESIDIO, REGISTA, SOS, BANDE, ARMI, BARRICATE, DIFESE, PREMI, DIFFICOLTA, PERSONAGGI, PIATTI, TEMPO_SCELTA, MAX_NEMICI } from './regole.js?my1lxpcd';
+import { SCENARI } from './scenari.js?my1lxpcd';
+import { doti, vesti } from './guardaroba.js?my1lxpcd';
+import { attratto, forse, passoPoteri, poteriVuoti, usaPotere } from './poteri.js?my1lxpcd';
+import { Scuola } from './scuola.js?my1lxpcd';
 
 export const DT = 1 / 30;
 const H2 = 3; // lato (m) delle caselle usate per cercare i vicini
@@ -281,6 +281,7 @@ export class Sim {
     if (this.idP === 'juan') { g.dote = 4; g.inv = Math.max(g.inv, .8); }
     else if (this.idP === 'cidneo') { for (const b of this.barricate) b.hp = Math.min(b.max, b.hp + b.max * .5); for (const r of this.presi()) r.hp = Math.min(r.max, r.hp + r.max * .5); }
     else if (this.idP === 'faustino') { g.dote = 5; g.inv = 5; }
+    else if (this.idP === 'nonno') { g.dote = 1.5; if (this.arena) this.cura(45); for (const n of this.nemici) if (Math.hypot(n.x - g.x, n.z - g.z) < 16) { if (this.sc.nemici[n.tipo]?.boss) n.lento = this.t + 5; else n.sonno = this.t + 5; } }
     else { g.dote = 7; this.cura(60); for (const a of this.alleati) if (Math.hypot(a.x - g.x, a.z - g.z) < 25) a.hp = a.max; }
   }
   // ---------- viaggi: la metro tra le fermate vere, i canali coperti tra le tue bandiere ----------
@@ -474,7 +475,7 @@ export class Sim {
     const As = this.asino?.stato !== 'fuga' ? this.asino : null;
     for (const n of [...this.nemici]) {
       if (n.hp <= 0) continue; if (n.tipo === 'mangano') { n.v = 0; n.att = Math.max(0, n.att - dt * .8); this.tiraMangano(n, dt); continue; }
-      const T = this.sc.nemici[n.tipo]; n.cd -= dt; n.att = Math.max(0, n.att - dt * 3); n.ira -= dt; n.vx = n.vz = 0;
+      const T = this.sc.nemici[n.tipo]; n.cd -= dt; n.att = Math.max(0, n.att - dt * 3); n.ira -= dt; n.vx = n.vz = 0; if (n.sonno > this.t) { n.v = n.mira = 0; continue; } // il nonno racconta
       const { g, d: dg } = this.presso(n.x, n.z), c = w.i(n.x, n.z), dBand = this.cNem.dist(c);
       const mult = capi.some(u => u !== n && (u.x - n.x) ** 2 + (u.z - n.z) ** 2 < 150) ? 1.35 : 1;
       // lontano da tutto le colonne marciano più svelte, così l'orda arriva nella giornata giusta

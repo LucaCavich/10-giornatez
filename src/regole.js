@@ -31,7 +31,12 @@ export const PERSONAGGI = {
     dote: { nome: 'Miracolo dei patroni', desc: '5 secondi invulnerabile: luce che brucia gli zombie e respinge le bombe', attesa: 42 }, veste: { giacca: '#f1ead6', maglia: '#b3262a', gambe: '#8a6a3a', pelle: '#d9a67e', capelli: '#7a4a22', aureola: 1 } },
   golosone: { nome: 'Golosone', chi: 'Oste, sessantina, ricci neri tirati indietro. Con lo spiedo e col fucile non sbaglia.', hp: 125, v: .89, fiato: -1.5, danno: 1.32, costi: 1, rendita: 1, cibo: 1.7,
     dote: { nome: 'Giro di pirli', desc: 'Offre lui: cura te e la banda, e per 7 secondi spari a raffica', attesa: 36 }, veste: { giacca: '#f2f2ee', maglia: '#7a1f2b', gambe: '#2a2a2e', pelle: '#dba884', capelli: '#17140f', ricci: 1, grosso: 1 } },
+  // Segreto: si sblocca andando a controllare se una volta era davvero tutta campagna (viaggio nel tempo, fuori dal centro, 1954)
+  nonno: { nome: 'Il Nonno', chi: 'Ha sempre ragione. Va piano, ma si ricorda tutto e coi piatti giusti torna un ragazzino.', hp: 92, v: .85, fiato: -1, danno: 1.12, costi: .9, rendita: 1, memoria: 1.4, cibo: 1.5,
+    u: { k: 'nonno', n: 1, t: '«Qui una volta era tutta campagna!» Sarà vero?', t2: 'Vai a controllare: viaggio nel tempo, fuori dal centro, anno 1954.' },
+    dote: { nome: 'Ai miei tempi', desc: 'Attacca a raccontare: gli zombie vicini si addormentano per 5 secondi', attesa: 36 }, veste: { giacca: '#75603f', maglia: '#ece4d0', gambe: '#3b3c42', pelle: '#dcab8a', capelli: '#efece4', coppola: '#5a5348', pezzi: [[3, '#6b4526', .055, .95, .055, -.42, .45, .16], [3, '#6b4526', .055, .055, .2, -.42, .92, .1]] } },
 };
+export const RACCONTI = ['«Ai miei tempi qui era tutta campagna…»', '«E il parcheggio si trovava sempre…»', '«Davanti alla Loggia c\'era il tram…»', '«La Mille Miglia? Passava sotto casa mia…»', '«Te la faccio breve…»'];
 
 export const PIATTI = [
   { id: 'casoncelli', nome: 'Casoncelli burro e salvia', desc: '+45 vita', f: (s, k) => s.cura(45 * k) },

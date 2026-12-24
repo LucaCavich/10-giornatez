@@ -1,31 +1,31 @@
 import * as T from 'three';
-import { Mondo } from './mondo.js?my0wqmfu';
-import { Sim, DT } from './sim.js?my0wqmfu';
-import { Bot } from './bot.js?my0wqmfu';
-import { Citta, uni, caricaMateriali } from './citta.js?my0wqmfu';
-import { Attori, TINTE } from './attori.js?my0wqmfu';
-import { Tocco, TOCCO, consiglioIphone, inPiedi, schermoIntero as intero } from './tocco.js?my0wqmfu';
-import { accendi, muto, suona } from './suoni.js?my0wqmfu';
-import { CIVILI, TEMPO_SCELTA, ARMI, BANDE, BARRICATE, DIFESE, DIFFICOLTA, PERSONAGGI } from './regole.js?my0wqmfu';
-import { Opzioni } from './opzioni.js?my0wqmfu';
-import { ottica, Vista } from './vista.js?my0wqmfu';
-import { Sotto } from './sotto.js?my0wqmfu';
-import { LEZIONI } from './scuola.js?my0wqmfu';
-import { RELIQUIA, RELIQUIE } from './reliquie.js?my0wqmfu';
-import { bravo, codiceBuono, Rete } from './rete.js?my0wqmfu';
-import { GARE, ORDINE, SCENARI } from './scenari.js?my0wqmfu';
-import { condivisa, esc, linkSfida, migliori, nome, pulisci, reclama, registra, riga, salva, sfida, tesori } from './classifica.js?my0wqmfu';
-import { Clima } from './clima.js?my0wqmfu';
-import { Arena, BotArena, CAMPO, Duello, RIPARI, SFIDANTI, Sfidante, nelMondo } from './arena.js?my0wqmfu';
-import { CampoGara } from './campo.js?my0wqmfu';
-import { EPOCHE, Passeggiata } from './tempo.js?my0wqmfu';
-import { CENTRO, FOTO, FUORI, MAPPE, SUOLO, TUTTI } from './luoghi.js?my0wqmfu';
-import { fotoAerea, indice, Trasloco } from './zone.js?my0wqmfu';
-import { Epoche } from './epoche.js?my0wqmfu';
-import { vesti } from './guardaroba.js?my0wqmfu';
-import { POTERI } from './poteri.js?my0wqmfu';
-import { profilo, registraPartita, salvaProfilo } from './profilo.js?my0wqmfu';
-import { NUOVO, novita, spogliatoio } from './spogliatoio.js?my0wqmfu';
+import { Mondo } from './mondo.js?my1lxpcd';
+import { Sim, DT } from './sim.js?my1lxpcd';
+import { Bot } from './bot.js?my1lxpcd';
+import { Citta, uni, caricaMateriali } from './citta.js?my1lxpcd';
+import { Attori, TINTE } from './attori.js?my1lxpcd';
+import { Tocco, TOCCO, consiglioIphone, inPiedi, schermoIntero as intero } from './tocco.js?my1lxpcd';
+import { accendi, muto, suona } from './suoni.js?my1lxpcd';
+import { CIVILI, TEMPO_SCELTA, ARMI, BANDE, BARRICATE, DIFESE, DIFFICOLTA, PERSONAGGI, RACCONTI } from './regole.js?my1lxpcd';
+import { Opzioni } from './opzioni.js?my1lxpcd';
+import { ottica, Vista } from './vista.js?my1lxpcd';
+import { Sotto } from './sotto.js?my1lxpcd';
+import { LEZIONI } from './scuola.js?my1lxpcd';
+import { RELIQUIA, RELIQUIE } from './reliquie.js?my1lxpcd';
+import { bravo, codiceBuono, Rete } from './rete.js?my1lxpcd';
+import { GARE, ORDINE, SCENARI } from './scenari.js?my1lxpcd';
+import { condivisa, esc, linkSfida, migliori, nome, pulisci, reclama, registra, riga, salva, sfida, tesori } from './classifica.js?my1lxpcd';
+import { Clima } from './clima.js?my1lxpcd';
+import { Arena, BotArena, CAMPO, Duello, RIPARI, SFIDANTI, Sfidante, nelMondo } from './arena.js?my1lxpcd';
+import { CampoGara } from './campo.js?my1lxpcd';
+import { EPOCHE, Passeggiata } from './tempo.js?my1lxpcd';
+import { CENTRO, FOTO, FUORI, MAPPE, SUOLO, TUTTI } from './luoghi.js?my1lxpcd';
+import { fotoAerea, indice, Trasloco } from './zone.js?my1lxpcd';
+import { Epoche } from './epoche.js?my1lxpcd';
+import { vesti } from './guardaroba.js?my1lxpcd';
+import { POTERI } from './poteri.js?my1lxpcd';
+import { profilo, registraPartita, salvaProfilo, giocabili, scopri } from './profilo.js?my1lxpcd';
+import { NUOVO, novita, spogliatoio } from './spogliatoio.js?my1lxpcd';
 
 const $ = id => document.getElementById(id), Q = new URLSearchParams(location.search), foglio = $('foglio');
 const CREDITI = 'Facciate da foto su Wikimedia Commons: Torre dell\'Orologio di Gianluca Cogoli (CC BY 3.0), Santa Maria dei Miracoli di Allan Parsons (CC BY 2.0), Torre della Pallata di Photo2023 (CC BY 4.0), raddrizzate e ritagliate.';
@@ -44,7 +44,7 @@ const lampada = new T.PointLight('#ffcf94', 0, 26, 1.4); scena.add(lampada);
 caricaMateriali(Math.min(8, R.capabilities.getMaxAnisotropy())); const clima = new Clima(scena); const citta = new Citta(mondo), attori = new Attori(scena, mondo); scena.add(citta.gruppo); attori.bandiere(mondo.rioni); attori.vie(mondo.uscite);
 function misura() { R.setSize(innerWidth, innerHeight, false); ottica(cam); attori.punti.material.uniforms.k.value = innerHeight * R.getPixelRatio() * 1.37; } addEventListener('resize', misura); misura();
 
-let sim = null, bot = null, rivale = null, stato = 'menu', pg = Q.get('eroe') || 'juan', diff = Q.get('diff') || 'recluta', sc = SCENARI[Q.get('scenario')] && Q.get('scenario') !== 'duello' ? Q.get('scenario') : 'giornate', gara = sfida(), seme = 0, zoom = TOCCO ? .92 : 1.12, scossa = 0, superato = false, gradi = 0, acc = 0, prima = performance.now(), mapAperta = false, muta = false, bandaSel = null, tgT = 0, avT = 0;
+let sim = null, bot = null, rivale = null, stato = 'menu', pg = giocabili().includes(Q.get('eroe')) ? Q.get('eroe') : 'juan', diff = Q.get('diff') || 'recluta', sc = SCENARI[Q.get('scenario')] && Q.get('scenario') !== 'duello' ? Q.get('scenario') : 'giornate', gara = sfida(), seme = 0, zoom = TOCCO ? .92 : 1.12, scossa = 0, superato = false, gradi = 0, acc = 0, prima = performance.now(), mapAperta = false, muta = false, bandaSel = null, tgT = 0, avT = 0;
 const regia = Q.has('regia') ? {} : null, tasti = new Set(), mouse = { x: innerWidth / 2, y: innerHeight / 2, sx: false, dx: false }, fuoco = new T.Vector3(), raggio = new T.Raycaster(), piano = new T.Plane(new T.Vector3(0, 1, 0), 0), mira = new T.Vector3();
 const dita = TOCCO ? new Tocco({ gioca: () => stato === 'gioco' && !mapAperta && sim.fase === 'gioco', sim: () => sim, pausa: () => pausa(true), mappa: () => mappa(true), elenco: t => apri(t), vista: () => vista.on ? vista : null, cambia: () => { opz.metti({ vista: vista.on ? 'alto' : 'prima' }); guarda(!vista.on); } }) : null;
 const epoche = new Epoche(scena, citta, mondo), trasloco = new Trasloco(mondo, citta, scena); const campo = new CampoGara(scena, mondo), inGara = () => GARE.includes(sc); const vista = new Vista(scena, cam, mondo), sotto = new Sotto(mondo); let rete = null, elenco = null, lontano = 1;
@@ -74,7 +74,7 @@ function scatta({ s, c, f, r, px }, cv, a, passo) { const { width: W, height: H 
 function ritratti() {
   const s = new T.Scene(), c = new T.PerspectiveCamera(26, 1.25, .1, 30), l = new T.DirectionalLight('#fff4e0', 3.2), r = new T.WebGLRenderTarget(320, 256, { samples: 4, colorSpace: T.SRGBColorSpace }), px = new Uint8Array(320 * 256 * 4);
   l.position.set(2, 4, 5); s.add(l, new T.HemisphereLight('#fff', '#998', 1.8)); s.background = new T.Color('#b9c9c4'); c.position.set(.9, 1.75, 4.6); c.lookAt(0, 1.3, 0);
-  for (const k in PERSONAGGI) { attori.scegliEroe(PERSONAGGI[k]); const f = attori.eroe; f.inizio(); f.metti(0, 0, 0, .35, 1.05, 1, .35, 0, 0); f.fine(); scena.remove(f.m); s.add(f.m); R.setRenderTarget(r); R.render(s, c); R.readRenderTargetPixels(r, 0, 0, 320, 256, px); R.setRenderTarget(null); s.remove(f.m); scena.add(f.m); const v = $('rit-' + k), x = v.getContext('2d'), im = x.createImageData(320, 256); for (let y = 0; y < 256; y++) im.data.set(px.subarray((255 - y) * 1280, (256 - y) * 1280), y * 1280); x.putImageData(im, 0, 0); }
+  for (const k in PERSONAGGI) { attori.scegliEroe(PERSONAGGI[k]); const f = attori.eroe; f.inizio(); f.metti(0, 0, 0, .35, 1.05, 1, .35, 0, 0); f.fine(); scena.remove(f.m); s.add(f.m); R.setRenderTarget(r); R.render(s, c); R.readRenderTargetPixels(r, 0, 0, 320, 256, px); R.setRenderTarget(null); s.remove(f.m); scena.add(f.m); if (!giocabili().includes(k)) for (let i = px.length - 4; i >= 0; i -= 4) if (Math.abs(px[i] - 185) + Math.abs(px[i + 1] - 201) + Math.abs(px[i + 2] - 196) > 14) { px[i] = 29; px[i + 1] = 25; px[i + 2] = 19; } /* ancora segreto: solo la sagoma */ const v = $('rit-' + k), x = v.getContext('2d'), im = x.createImageData(320, 256); for (let y = 0; y < 256; y++) im.data.set(px.subarray((255 - y) * 1280, (256 - y) * 1280), y * 1280); x.putImageData(im, 0, 0); }
   if (prof && $('rit-mio')) { const f = attori.modello(vesti(prof.asp), s); scatta({ s, c, f, r, px }, $('rit-mio'), .35, .9); s.remove(f.m); f.m.dispose(); f.g.dispose(); } r.dispose(); attori.scegliEroe(PERSONAGGI[pg]);
 }
 const record = () => { try { return JSON.parse(localStorage.getItem('giornatez') || '{}'); } catch { return {}; } };
@@ -87,7 +87,7 @@ function menu() { if (sc === 'duello') sc = 'giornate';
   <div class="secoli">${ORDINE.map(k => `<button data-s="${k}" class="s-${k}${k === sc ? ' on' : ''}"><i class="anno">${SCENARI[k].anno}</i><b>${SCENARI[k].nome}</b><small>${SCENARI[k].breve}</small></button>`).join('')}</div>
   <div class="fuori"><button data-s="passeggiata" class="${sc === 'passeggiata' ? 'on' : ''}"><b>${SCENARI.passeggiata.nome}</b><small>${SCENARI.passeggiata.breve}</small></button>${GARE.map(k => `<button data-s="${k}" class="${k === sc ? 'on' : ''}"><b>${SCENARI[k].nome}</b><small>${SCENARI[k].breve}</small></button>`).join('')}<button id="mDuello"><b>${SCENARI.duello.nome}</b><small>${SCENARI.duello.breve}</small></button></div>
   <p>${X.intro} <b class="dur">${X.durataTxt[0].toUpperCase() + X.durataTxt.slice(1)}.</b></p>
-  ${sc === 'passeggiata' ? `<div class="anni">${EPOCHE.map(e => `<button data-y="${e.anno}" class="${e.anno === annoP ? 'on' : ''}"><strong>${e.anno}</strong><small>${e.titolo}</small></button>`).join('')}</div>` : ''}<div class="eroi"${sc === 'passeggiata' ? ' hidden' : ''}><button data-p="mio" class="mio${conMio() ? ' on' : ''}">${prof ? '<canvas id="rit-mio" width="320" height="256"></canvas>' : '<i class="vuoto">+</i>'}<b>${prof ? esc(nome() || 'Il tuo personaggio') : 'Crea il tuo'}</b><small>${prof ? `Doti di ${PERSONAGGI[prof.base].nome}. Tocca di nuovo per cambiarlo.` : 'Volto, vestiti e abiti da sbloccare giocando.'}</small></button>${Object.entries(PERSONAGGI).map(([k, p]) => `<button data-p="${k}" class="${k === pg && !conMio() ? 'on' : ''}"><canvas id="rit-${k}" width="320" height="256"></canvas><b>${p.nome}</b><small>${p.chi}</small><small class="d">${p.dote.nome}: ${p.dote.desc}</small></button>`).join('')}</div>
+  ${sc === 'passeggiata' ? `<div class="anni">${EPOCHE.map(e => `<button data-y="${e.anno}" class="${e.anno === annoP ? 'on' : ''}"><strong>${e.anno}</strong><small>${e.titolo}</small></button>`).join('')}</div>` : ''}<div class="eroi"${sc === 'passeggiata' ? ' hidden' : ''}><button data-p="mio" class="mio${conMio() ? ' on' : ''}">${prof ? '<canvas id="rit-mio" width="320" height="256"></canvas>' : '<i class="vuoto">+</i>'}<b>${prof ? esc(nome() || 'Il tuo personaggio') : 'Crea il tuo'}</b><small>${prof ? `Doti di ${PERSONAGGI[prof.base].nome}. Tocca di nuovo per cambiarlo.` : 'Volto, vestiti e abiti da sbloccare giocando.'}</small></button>${Object.entries(PERSONAGGI).map(([k, p]) => p.u && !giocabili().includes(k) ? `<button class="segreto" id="ignoto"><canvas id="rit-${k}" width="320" height="256"></canvas><b>?</b><small>${p.u.t}</small></button>` : `<button data-p="${k}" class="${p.u ? 'segreto ' : ''}${k === pg && !conMio() ? 'on' : ''}"><canvas id="rit-${k}" width="320" height="256"></canvas><b>${p.nome}</b><small>${p.chi}</small><small class="d">${p.dote.nome}: ${p.dote.desc}</small></button>`).join('')}</div>
   <div class="riga"><div class="seg"${sc === 'passeggiata' ? ' hidden' : ''}>${Object.entries(DIFFICOLTA).map(([k, d]) => `<button data-d="${k}" class="${k === diff ? 'on' : ''}">${d.nome}</button>`).join('')}</div><span>${rec ? `Il tuo record: ${rec.punti.toLocaleString('it')} punti` : TOCCO ? 'Pollice sinistro per muoverti: mira e spara da solo' : ''}</span><button class="via" id="gioca">${X.modo === 'asino' ? 'In cammino' : inGara() ? 'In campo' : sc === 'passeggiata' ? 'A passeggio' : 'Alle barricate'}</button></div>
   ${consiglioIphone ? '<p class="iph"><b>iPhone a tutto schermo:</b> tocca Condividi, poi «Aggiungi alla schermata Home», e apri il gioco da lì.</p>' : ''}
   <p class="fonte">Mappa © OpenStreetMap contributors (ODbL). Quote: Terrain Tiles, AWS Open Data. Foto aerea 1975 e uso del suolo 1954: Regione Lombardia, CC BY 4.0, rielaborati; quali case c'erano è una stima nostra. ${CREDITI} Personaggi e notiziario sono inventati.</p></div>`;
@@ -95,6 +95,7 @@ function menu() { if (sc === 'duello') sc = 'giornate';
   foglio.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { if (b.dataset.p === 'mio' && (!prof || conMio())) return camerino(); scegliEroe(b.dataset.p); foglio.querySelectorAll('[data-p]').forEach(q => q.classList.toggle('on', q === b)); });
   const via = f => { const y = foglio.scrollTop; if (gara) { gara = null; } f(); menu(); foglio.scrollTop = y; };
   foglio.querySelectorAll('[data-d]').forEach(b => b.onclick = () => via(() => { diff = b.dataset.d; })); foglio.querySelectorAll('[data-s]').forEach(b => b.onclick = () => via(() => { sc = b.dataset.s; ambiente(); }));
+  if ($('ignoto')) $('ignoto').onclick = () => { $('ignoto').querySelector('small').textContent = PERSONAGGI.nonno.u.t2; };
   $('cla').onclick = () => tabellone(); if (gara) $('noGara').onclick = () => via(() => {});
   $('gioca').onclick = () => { rete = null; inizia(); }; if ($('mScuola')) $('mScuola').onclick = () => { gara = null; sc = 'scuola'; inizia(); };
   $('mIo').onclick = camerino; $('mGuida').onclick = guida; $('mOpz').onclick = () => pannello(menu); $('mTes').onclick = museo; $('mInsieme').onclick = () => insieme(); if ($('mDuello')) $('mDuello').onclick = () => insieme('', true);
@@ -124,7 +125,7 @@ async function tabellone(mio) {
 function inizia() {
   if (rete) { if (sc === 'duello' && rete.posti.length < 2) { avviso('Manca lo sfidante', 3); return; } rete.via(); return; }
   if (sc === 'duello') { // da soli: contro il giocatore automatico, senza collegamento
-    const altri = Object.keys(PERSONAGGI).filter(k => k !== pg), s = new Duello(mondo, { difficolta: diff, personaggio: pg, aspetto: mioAsp(), nome: nome(), scenario: sc, seme: seme = +Q.get('seme') || (Date.now() & 0xffffff) || 1 }), k = altri[Math.floor(Math.random() * altri.length)]; s.eventi.length = 0; const g = s.entra(k, PERSONAGGI[k].nome); s.turno(); schermoIntero(); prepara(s); s.contro = g; rivale = new Sfidante(s, g, diff); return;
+    const altri = giocabili().filter(k => k !== pg), s = new Duello(mondo, { difficolta: diff, personaggio: pg, aspetto: mioAsp(), nome: nome(), scenario: sc, seme: seme = +Q.get('seme') || (Date.now() & 0xffffff) || 1 }), k = altri[Math.floor(Math.random() * altri.length)]; s.eventi.length = 0; const g = s.entra(k, PERSONAGGI[k].nome); s.turno(); schermoIntero(); prepara(s); s.contro = g; rivale = new Sfidante(s, g, diff); return;
   }
   schermoIntero(); prepara(new (sc === 'passeggiata' ? Passeggiata : inGara() ? Arena : Sim)(mondo, { anno: annoP, posto: Q.get('posto') || undefined, difficolta: diff, personaggio: pg, aspetto: mioAsp(), oggetto: oggettoOra(), scenario: sc, seme: seme = gara?.seme || +Q.get('seme') || (Date.now() & 0xffffff) || 1 }));
 }
@@ -276,7 +277,7 @@ function tastiPasseggio(k) {
 $('tempo').addEventListener(TOCCO ? 'pointerdown' : 'click', e => { const b = e.target.closest('button'); if (!b || stato !== 'gioco') return; e.preventDefault(); if (b.dataset.a) cambiaAnno(+b.dataset.a); else if (b.dataset.t) viaggi(); else if (b.dataset.g) dallAlto(); else if (b.dataset.f) altraFoto(); });
 $('fotona').addEventListener(TOCCO ? 'pointerdown' : 'click', e => { const k = e.target.closest('button')?.dataset.k; if (!k) return; e.preventDefault(); if (k === 'x') mostraFoto(-1); else if (k === 'n') altraFoto(); else comeFotografo(); }); $('fumetto').addEventListener('pointerdown', e => { e.preventDefault(); if (sim?.passeggio) sim.parla(); });
 function hudTempo(dt) {
-  if ((avT -= dt) < 0) $('avviso').style.opacity = 0; $('tg').hidden = true; if ((hudT -= dt) > 0) return; hudT = .1; tFum -= .1; const k = sim.qui(), E = sim.E, Z = sim.zona, via = mondo.nomeVia(sim.g.x, sim.g.z), us = Z && E.anno < 1960 ? sim.uso(sim.g.x, sim.g.z) : '', ch = E.anno + k + (Z || !k ? via : '') + us; if (ch !== postoP) { postoP = ch; const q = Z && sim.conta(); $('tempo').innerHTML = `<strong>${E.anno}</strong><b>${k === 'vittoria' && mondo.case?.length ? 'Le Pescherie' : Z ? esc(mondo.m.nome) : k ? CENTRO[k].nome : esc(via) || 'Centro storico'}</b><p>${Z ? testoZona(E.anno, q, us, via) : k && E.n[k] || E.titolo}</p><nav><div class="linea">${sim.epoche.map((e, i) => `<button data-a="${i}" class="${i === sim.ie ? 'on' : ''}"><kbd>${i + 1}</kbd>${e.anno}</button>`).join('')}</div><div class="posti"><button data-t="1"><kbd>T</kbd>Dove andiamo</button><button data-g="1"><kbd>G</kbd>Dall'alto</button>${fotoVicine().length ? '<button data-f="1"><kbd>F</kbd>Foto d\'epoca</button>' : ''}</div></nav>`; }
+  if ((avT -= dt) < 0) $('avviso').style.opacity = 0; $('tg').hidden = true; if ((hudT -= dt) > 0) return; hudT = .1; tFum -= .1; const k = sim.qui(), E = sim.E, Z = sim.zona, via = mondo.nomeVia(sim.g.x, sim.g.z), us = Z && E.anno < 1960 ? sim.uso(sim.g.x, sim.g.z) : '', ch = E.anno + k + (Z || !k ? via : '') + us; if (ch !== postoP) { postoP = ch; if (us[0] === '2' && scopri('nonno')) { suona('giorno'); avviso('Aveva ragione: qui era tutta campagna! Hai sbloccato un personaggio segreto: Il Nonno', 8); } const q = Z && sim.conta(); $('tempo').innerHTML = `<strong>${E.anno}</strong><b>${k === 'vittoria' && mondo.case?.length ? 'Le Pescherie' : Z ? esc(mondo.m.nome) : k ? CENTRO[k].nome : esc(via) || 'Centro storico'}</b><p>${Z ? testoZona(E.anno, q, us, via) : k && E.n[k] || E.titolo}</p><nav><div class="linea">${sim.epoche.map((e, i) => `<button data-a="${i}" class="${i === sim.ie ? 'on' : ''}"><kbd>${i + 1}</kbd>${e.anno}</button>`).join('')}</div><div class="posti"><button data-t="1"><kbd>T</kbd>Dove andiamo</button><button data-g="1"><kbd>G</kbd>Dall'alto</button>${fotoVicine().length ? '<button data-f="1"><kbd>F</kbd>Foto d\'epoca</button>' : ''}</div></nav>`; }
   const v = tFum > 0 ? null : sim.vicino(), f = $('fumetto'); if (tFum <= 0) { f.hidden = !v || fotoI >= 0; if (v) { f.className = 'invito'; f.innerHTML = dita ? 'Tocca per ascoltare' : '<kbd>E</kbd> Ascolta'; } }
 }
 
@@ -321,7 +322,7 @@ function eventi() {
     case 'evoca': suona('evoca'); avviso(`${e.nome}: di nuovo in piedi`); attori.spruzza(e.x, y(e.x, e.z) + .3, e.z, 50, '#7fe4ff', { v: 5, su: 5, s: .4, t: 1.2, g: 1 }); break;
     case 'speri': suona('evoca'); if (sc !== 'giornate') avviso(`${e.nome} si rialza e combatte con te`, 3); attori.spruzza(e.x, y(e.x, e.z), e.z, 60, '#ffffff', { v: 5, su: 7, s: .4, t: 1.4, g: 2 }); break;
     case 'boss': suona('boss'); avviso(`${e.nome} è entrato da ${e.porta}`, 4); break;
-    case 'dote': suona('dote'); avviso(e.nome); attori.spruzza(e.x, y(e.x, e.z) + 1, e.z, 50, '#ffe9a0', { v: 9, su: 4, s: .4, t: .8, g: 0 }); break;
+    case 'dote': suona('dote'); avviso(e.id === 'nonno' ? RACCONTI[Math.floor(Math.random() * RACCONTI.length)] : e.nome, e.id === 'nonno' ? 3 : 1.8); attori.spruzza(e.x, y(e.x, e.z) + 1, e.z, 50, '#ffe9a0', { v: 9, su: 4, s: .4, t: .8, g: 0 }); break;
     case 'parata': suona('parata'); attori.spruzza(e.x, y(e.x, e.z) + 5, e.z, 30, '#fff3c0', { v: 6, su: 2, s: .5, t: .7 }); break;
     case 'no': case 'ordine': if (!io) break; avviso(e.msg, 2.2); suona(e.t === 'no' ? 'no' : 'barricata'); break;
     case 'difesa': suona('barricata'); if (io) avviso(`${e.nome}: al lavoro da sola`, 2.4); attori.spruzza(e.x, y(e.x, e.z) + .5, e.z, 24, '#b9ab90', { v: 4, su: 3, s: .7, t: .7, g: 1, a: .6 }); break;
@@ -440,7 +441,7 @@ function sala() {
   stato = 'sala'; $('hud').hidden = true; if (!rete.ospite && rete.dati) { sc = rete.dati.scenario; diff = rete.dati.livello; } const o = rete.ospite, link = rete.codice ? new URL(location.pathname, location.origin).href + '?lobby=' + rete.codice : '';
   foglietto(rete.codice ? 'La tua compagnia' : 'La piazza', `${rete.codice ? `<div class="codice"><b>${rete.codice}</b><button class="link" id="link">Copia il link d'invito</button></div>` : '<p>Aperta a tutti. Puoi cominciare anche da solo: chi arriva dopo entra a partita in corso.</p>'}
   <div class="posti">${rete.posti.map(p => `<div><b>${esc(p.nome)}</b><span>${p.asp ? 'Come ' : ''}${PERSONAGGI[p.idP].nome}</span>${p.i === 0 ? '<em>Ospita</em>' : ''}</div>`).join('')}</div>
-  <div class="voce"><span>Il tuo personaggio</span><div class="seg">${prof ? `<button data-p="mio" class="${rete.io.asp ? 'on' : ''}">Il tuo</button>` : ''}${Object.entries(PERSONAGGI).map(([k, p]) => `<button data-p="${k}" class="${k === rete.io.idP && !rete.io.asp ? 'on' : ''}">${p.nome}</button>`).join('')}</div></div>
+  <div class="voce"><span>Il tuo personaggio</span><div class="seg">${prof ? `<button data-p="mio" class="${rete.io.asp ? 'on' : ''}">Il tuo</button>` : ''}${giocabili().map(k => [k, PERSONAGGI[k]]).map(([k, p]) => `<button data-p="${k}" class="${k === rete.io.idP && !rete.io.asp ? 'on' : ''}">${p.nome}</button>`).join('')}</div></div>
   ${o ? `<div class="voce"><span>Storia</span><div class="seg">${[...ORDINE, 'duello'].map(k => `<button data-s="${k}" class="${k === sc ? 'on' : ''}">${SCENARI[k].anno}</button>`).join('')}</div></div><div class="voce"><span>Difficoltà</span><div class="seg">${Object.entries(DIFFICOLTA).map(([k, d]) => `<button data-d="${k}" class="${k === diff ? 'on' : ''}">${d.nome}</button>`).join('')}</div></div>` : ''}
   <div class="riga" style="margin-top:16px"><span>${SCENARI[sc].nome}, ${DIFFICOLTA[diff].nome}. ${o ? 'Tieni aperta questa pagina: se esci, la partita finisce per tutti.' : 'Aspetta che chi ospita cominci.'}</span>${o ? '<button class="via" id="gioca">Si comincia</button>' : ''}</div>`, 'insieme');
   $('chiudi').textContent = 'Esci'; $('chiudi').onclick = () => { lascia(); menu(); }; foglio.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { scegliEroe(b.dataset.p); rete.cambia(pg, mioAsp()); if (!o) sala(); }); foglio.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { sc = b.dataset.s; rete.elenco(); }); foglio.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { diff = b.dataset.d; rete.elenco(); });

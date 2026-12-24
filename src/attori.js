@@ -1,11 +1,11 @@
 // Personaggi, zombie, bandiere, barricate ed effetti.
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { hash } from './mondo.js?my0wqmfu';
-import { POTERI } from './poteri.js?my0wqmfu';
-import { costumi } from './modelli.js?my0wqmfu';
-import { DIFESE, PERSONAGGI } from './regole.js?my0wqmfu';
-import { RELIQUIA } from './reliquie.js?my0wqmfu';
+import { hash } from './mondo.js?my1lxpcd';
+import { POTERI } from './poteri.js?my1lxpcd';
+import { costumi } from './modelli.js?my1lxpcd';
+import { DIFESE, PERSONAGGI } from './regole.js?my1lxpcd';
+import { RELIQUIA } from './reliquie.js?my1lxpcd';
 
 // Un corpo è un elenco di pezzi [parte, colore, sx, sy, sz, x, y, z, forma, fino]. parte: 0 busto, 1-2 gambe, 3-4 braccia.
 // "fino" = si vede solo col dettaglio alto. Da qui il montaggio ricava ginocchia, gomiti e ciò che sta in mano (lo anima lo shader).
@@ -194,7 +194,8 @@ export class Attori {
     for (const k in this.f) this.f[k].fine();
     this.giocatori(sim); this.scudi.forEach(m => { m.visible = false; });
     for (const p of sim.gio) { const e = this.eroi.get(p.i), y = q(p.rx, p.rz), v = Math.hypot(p.vx, p.vz), io = p === g, via = p.viaggio || p.fuori || (io && this.fp); e.fe += dt * v * 1.25; e.f.inizio(); if (!via) e.f.metti(p.rx, y, p.rz, p.a, e.s * 1.06, e.fe, Math.min(.85, v * .08), p.morto ? 0 : .95, sim.t - p.colpito < .12 ? .8 : 0, p.morto ? 1.5 : 0); e.f.fine(); e.f.o.visible = !this.fp; e.t.visible = !io && !via; if (e.t.visible) { e.t.position.set(p.rx, y + 2.9, p.rz); if (p.hp < p.max) BAR(p.rx, y + 2.45, p.rz, 1.1, Math.max(0, p.hp / p.max), '#7be0a0'); }
-      if (p.dote > 0 && !p.viaggio) { const m = this.scudi[p.i % 4]; m.visible = true; m.position.set(p.rx, y + .15, p.rz); m.scale.setScalar(p.idP === 'faustino' ? 1 : .25); m.material.color.set({ juan: '#ff7a3a', faustino: '#ffe9a0', golosone: '#ff8a4a' }[p.idP] || '#fff'); } }
+      if (p.dote > 0 && !p.viaggio) { const m = this.scudi[p.i % 4]; m.visible = true; m.position.set(p.rx, y + .15, p.rz); m.scale.setScalar(p.idP === 'faustino' ? 1 : .25); m.material.color.set({ juan: '#ff7a3a', faustino: '#ffe9a0', golosone: '#ff8a4a', nonno: '#cfe0ff' }[p.idP] || '#fff'); } }
+    for (const n of sim.nemici) if (n.sonno > sim.t && Math.random() < dt * 2) this.spruzza(n.x, q(n.x, n.z) + 2.3, n.z, 1, '#cfe0ff', { v: .3, su: 1.1, s: .4, t: 1.1, g: -.4, a: .8 });
     // difese fisse
     const dv = new Set(sim.difese.map(d => d.id)); for (const [i, o] of this.dif) if (!dv.has(i)) { this.s.remove(o); this.dif.delete(i); }
     for (const d of sim.difese) { let o = this.dif.get(d.id); if (!o) { o = difesa(DIFESE[d.k].id); o.position.set(d.x, q(d.x, d.z), d.z); this.s.add(o); this.dif.set(d.id, o); } const T_ = o.userData.testa; if (T_) { if (d.k === 0) { T_.rotation.y = d.a; T_.position.z = -d.att * .15 * Math.cos(d.a); T_.position.x = -d.att * .15 * Math.sin(d.a); } else if (d.k === 1) T_.scale.setScalar(1 + .03 * Math.sin(t * 6) * (1 + d.att * 3)); else T_.rotation.x = d.att > .1 ? Math.sin(t * 7) * .5 : 0; } if (d.k === 1 && Math.random() < dt * 5) this.spruzza(d.x, o.position.y + 1.3, d.z, 1, '#fff2c0', { v: .6, su: 1.4, s: .6, t: 1, g: -1, a: .5 }); if (d.hp < d.max) BAR(d.x, o.position.y + 2.7, d.z, 1.4, d.hp / d.max, '#7fc4ff'); }

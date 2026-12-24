@@ -1,8 +1,8 @@
 // Lo spogliatoio: si crea il proprio personaggio e si vede cosa resta da sbloccare.
-import { ABITI, aperto, CAMPI, CHIOME, CORPI, OGGETTI, PELLI, quanti, sbloccabili, sbloccati, STOFFE, TAGLI, TESTE, vesti, VISI } from './guardaroba.js?my0wqmfu';
-import { PERSONAGGI } from './regole.js?my0wqmfu';
-import { progressi, salvaProfilo } from './profilo.js?my0wqmfu';
-import { condivisa, esc, mio, nome, pulisci, registra } from './classifica.js?my0wqmfu';
+import { ABITI, aperto, CAMPI, CHIOME, CORPI, OGGETTI, PELLI, quanti, sbloccabili, sbloccati, STOFFE, TAGLI, TESTE, vesti, VISI } from './guardaroba.js?my1lxpcd';
+import { PERSONAGGI } from './regole.js?my1lxpcd';
+import { progressi, salvaProfilo } from './profilo.js?my1lxpcd';
+import { condivisa, esc, mio, nome, pulisci, registra } from './classifica.js?my1lxpcd';
 const $ = id => document.getElementById(id), I = k => CAMPI.indexOf(k);
 export const NUOVO = () => ({ base: 'juan', asp: [1, 2, 0, 1, 0, 10, 1, 15, 0, 0], ogg: 0, attivo: true });
 let scheda = 'aspetto';
@@ -14,7 +14,7 @@ export function spogliatoio({ foglio, foglietto, modella, torna }, p) {
     aspetto: () => voce('Pelle', tinte('pelle', PELLI)) + voce('Capelli', tinte('chioma', CHIOME)) + voce('Taglio', seg('taglio', TAGLI)) + voce('Viso', seg('viso', VISI)) + voce('Corporatura', seg('corpo', CORPI)) + (a[I('abito')] ? '<p>I colori dei vestiti li decide l\'abito che indossi.</p>' : voce('Giacca', tinte('giacca', STOFFE)) + voce('Maglia', tinte('maglia', STOFFE)) + voce('Pantaloni', tinte('gambe', STOFFE))),
     abiti: () => `<h2>Abiti</h2>${capi('abito', ABITI, a[I('abito')])}<h2>Copricapi</h2>${ABITI[a[I('abito')]].testa ? '<p>L\'abito che indossi ha già il suo: il copricapo si vede con gli altri.</p>' : ''}${capi('testa', TESTE, a[I('testa')])}`,
     oggetti: () => `<p>Ne porti uno alla volta. Funzionano nei quattro scenari storici giocati da soli; nei duelli, in compagnia e nelle sfide a punteggio si parte alla pari.</p>${capi('ogg', OGGETTI, p.ogg)}`,
-    stile: () => `<p>Da chi prendi doti e potere speciale. L'aspetto resta il tuo.</p><div class="capi">${Object.entries(PERSONAGGI).map(([k, x]) => `<button data-b="${k}" class="${p.base === k ? 'on' : ''}"><b>Come ${x.nome}</b><small>${x.chi}</small><small><strong>${x.dote.nome}</strong>: ${x.dote.desc}</small></button>`).join('')}</div>`,
+    stile: () => `<p>Da chi prendi doti e potere speciale. L'aspetto resta il tuo.</p><div class="capi">${Object.entries(PERSONAGGI).filter(([, x]) => aperto(x, pr)).map(([k, x]) => `<button data-b="${k}" class="${p.base === k ? 'on' : ''}"><b>Come ${x.nome}</b><small>${x.chi}</small><small><strong>${x.dote.nome}</strong>: ${x.dote.desc}</small></button>`).join('')}</div>`,
   };
   const n0 = nome(); foglietto('Il tuo personaggio', `<div class="spoglia"><div class="lato"><canvas id="posa" width="420" height="520"></canvas><p id="diProva"></p></div><div class="scelta"><form id="nick" class="riga"><label for="chi">Nickname</label><input id="chi" maxlength="16" autocomplete="off" placeholder="Il tuo soprannome" value="${esc(n0)}"><button class="via">Registra</button></form><p id="nickEsito" class="nota"></p>
     <div class="seg schede">${[['aspetto', 'Aspetto'], ['abiti', 'Abiti'], ['oggetti', 'Oggetti'], ['stile', 'Stile di gioco']].map(([k, t]) => `<button data-t="${k}">${t}</button>`).join('')}</div><div id="capo"></div><div class="riga fondo"><span>${sbloccati(pr)} di ${sbloccabili()} sbloccati</span><button class="link" id="caso">A caso</button><button class="via" id="fatto">Fatto</button></div></div></div>`, 'guardaroba');
