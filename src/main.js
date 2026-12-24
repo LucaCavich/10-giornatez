@@ -1,27 +1,27 @@
 import * as T from 'three';
-import { Mondo } from './mondo.js?my0ucg0w';
-import { Sim, DT } from './sim.js?my0ucg0w';
-import { Bot } from './bot.js?my0ucg0w';
-import { Citta, uni, caricaMateriali } from './citta.js?my0ucg0w';
-import { Attori, TINTE } from './attori.js?my0ucg0w';
-import { Tocco, TOCCO, consiglioIphone, inPiedi, schermoIntero as intero } from './tocco.js?my0ucg0w';
-import { accendi, muto, suona } from './suoni.js?my0ucg0w';
-import { CIVILI, TEMPO_SCELTA, ARMI, BANDE, BARRICATE, DIFESE, DIFFICOLTA, PERSONAGGI } from './regole.js?my0ucg0w';
-import { Opzioni } from './opzioni.js?my0ucg0w';
-import { ottica, Vista } from './vista.js?my0ucg0w';
-import { Sotto } from './sotto.js?my0ucg0w';
-import { LEZIONI } from './scuola.js?my0ucg0w';
-import { RELIQUIA, RELIQUIE } from './reliquie.js?my0ucg0w';
-import { bravo, codiceBuono, Rete } from './rete.js?my0ucg0w';
-import { GARE, ORDINE, SCENARI } from './scenari.js?my0ucg0w';
-import { condivisa, esc, linkSfida, migliori, nome, pulisci, reclama, riga, salva, sfida, tesori } from './classifica.js?my0ucg0w';
-import { Clima } from './clima.js?my0ucg0w';
-import { Arena, BotArena, CAMPO, Duello, RIPARI, SFIDANTI, Sfidante, nelMondo } from './arena.js?my0ucg0w';
-import { CampoGara } from './campo.js?my0ucg0w';
-import { EPOCHE, Passeggiata } from './tempo.js?my0ucg0w';
-import { CENTRO, FOTO, FUORI, MAPPE, SUOLO, TUTTI } from './luoghi.js?my0ucg0w';
-import { fotoAerea, indice, Trasloco } from './zone.js?my0ucg0w';
-import { Epoche } from './epoche.js?my0ucg0w';
+import { Mondo } from './mondo.js?my0vn2h6';
+import { Sim, DT } from './sim.js?my0vn2h6';
+import { Bot } from './bot.js?my0vn2h6';
+import { Citta, uni, caricaMateriali } from './citta.js?my0vn2h6';
+import { Attori, TINTE } from './attori.js?my0vn2h6';
+import { Tocco, TOCCO, consiglioIphone, inPiedi, schermoIntero as intero } from './tocco.js?my0vn2h6';
+import { accendi, muto, suona } from './suoni.js?my0vn2h6';
+import { CIVILI, TEMPO_SCELTA, ARMI, BANDE, BARRICATE, DIFESE, DIFFICOLTA, PERSONAGGI } from './regole.js?my0vn2h6';
+import { Opzioni } from './opzioni.js?my0vn2h6';
+import { ottica, Vista } from './vista.js?my0vn2h6';
+import { Sotto } from './sotto.js?my0vn2h6';
+import { LEZIONI } from './scuola.js?my0vn2h6';
+import { RELIQUIA, RELIQUIE } from './reliquie.js?my0vn2h6';
+import { bravo, codiceBuono, Rete } from './rete.js?my0vn2h6';
+import { GARE, ORDINE, SCENARI } from './scenari.js?my0vn2h6';
+import { condivisa, esc, linkSfida, migliori, nome, pulisci, reclama, riga, salva, sfida, tesori } from './classifica.js?my0vn2h6';
+import { Clima } from './clima.js?my0vn2h6';
+import { Arena, BotArena, CAMPO, Duello, RIPARI, SFIDANTI, Sfidante, nelMondo } from './arena.js?my0vn2h6';
+import { CampoGara } from './campo.js?my0vn2h6';
+import { EPOCHE, Passeggiata } from './tempo.js?my0vn2h6';
+import { CENTRO, FOTO, FUORI, MAPPE, SUOLO, TUTTI } from './luoghi.js?my0vn2h6';
+import { fotoAerea, indice, Trasloco } from './zone.js?my0vn2h6';
+import { Epoche } from './epoche.js?my0vn2h6';
 
 const $ = id => document.getElementById(id), Q = new URLSearchParams(location.search), foglio = $('foglio');
 const CREDITI = 'Facciate da foto su Wikimedia Commons: Torre dell\'Orologio di Gianluca Cogoli (CC BY 3.0), Santa Maria dei Miracoli di Allan Parsons (CC BY 2.0), Torre della Pallata di Photo2023 (CC BY 4.0), raddrizzate e ritagliate.';
@@ -127,10 +127,12 @@ function fine(ok) {
   if (sim.duello) voci.splice(0, 99, [segna(), 'round'], [sim.g.uccisi, 'volte che hai preso l\'altro'], [`${Math.floor(sim.t / 60)}:${String(Math.floor(sim.t % 60)).padStart(2, '0')}`, 'durata']);
   setTimeout(() => {
     if (stato !== 'fine') return;
-    foglio.innerHTML = `<div class="proclama" style="max-width:820px"><h1>${sim.sc.titoli ? sim.sc.titoli[ok ? 0 : 1] : ok ? 'Brescia è salva' : 'Brescia è caduta'}</h1><p>${sim.duello && sim.solo ? 'Lo sfidante se n\'è andato: vittoria a tavolino.' : ok ? sim.sc.vinta : `${esc(sim.perche)}${sim.arena ? '' : ` ${U} ${sim.giorno + 1} di ${N}.`}`}</p>${g ? `<p class="gara">${punti > g.punti ? `Hai battuto <b>${esc(g.nome)}</b> di ${(punti - g.punti).toLocaleString('it')} punti.` : `<b>${esc(g.nome)}</b> resta davanti di ${(g.punti - punti).toLocaleString('it')} punti.`}</p>` : ''}<div class="tab">${voci.map(([a, b]) => `<div><b>${a}</b>${b}</div>`).join('')}</div>
+    foglio.innerHTML = `<div class="proclama fin" style="max-width:820px"><h1>${sim.sc.titoli ? sim.sc.titoli[ok ? 0 : 1] : ok ? 'Brescia è salva' : 'Brescia è caduta'}</h1><p>${sim.duello && sim.solo ? 'Lo sfidante se n\'è andato: vittoria a tavolino.' : ok ? sim.sc.vinta : `${esc(sim.perche)}${sim.arena ? '' : ` ${U} ${sim.giorno + 1} di ${N}.`}`}</p>${g ? `<p class="gara">${punti > g.punti ? `Hai battuto <b>${esc(g.nome)}</b> di ${(punti - g.punti).toLocaleString('it')} punti.` : `<b>${esc(g.nome)}</b> resta davanti di ${(g.punti - punti).toLocaleString('it')} punti.`}</p>` : ''}${bot || sim.duello || (sim.gio.length > 1 && !trovate.length) ? '' : `<form id="firma" class="riga"><label for="chi">Firma il risultato</label><input id="chi" maxlength="16" autocomplete="off" placeholder="Il tuo soprannome" value="${esc(nome())}"><button class="via">${sim.gio.length > 1 ? 'Reclama' : 'In classifica'}</button></form><div id="esito"></div>`}<div class="tab">${voci.map(([a, b]) => `<div><b>${a}</b>${b}</div>`).join('')}</div>
     ${trovate.length ? `<div class="trovate"><b>Hai trovato ${trovate.length === 1 ? 'un oggetto unico' : trovate.length + ' oggetti unici'}</b>${trovate.map(id => `<span>${RELIQUIA[id].nome}</span>`).join('')}<em>Firma il risultato per reclamarl${trovate.length === 1 ? 'o' : 'i'}.</em></div>` : ''}${sim.gio.length > 1 && !sim.duello ? `<p class="squadra">${sim.gio.map(g => `<b>${esc(g.nome || PERSONAGGI[g.idP].nome)}</b> ${g.uccisi} battuti`).join(', ')}. Le partite in compagnia non entrano nella classifica dei singoli.</p>` : ''}
-    ${bot || sim.duello || (sim.gio.length > 1 && !trovate.length) ? '' : `<form id="firma" class="riga"><label for="chi">Firma il risultato</label><input id="chi" maxlength="16" autocomplete="off" placeholder="Il tuo soprannome" value="${esc(nome())}"><button class="via">${sim.gio.length > 1 ? 'Reclama' : 'In classifica'}</button></form><div id="esito"></div>`}<div class="riga"><button class="via" id="anc">Ancora</button><div class="seg"><button id="men">Cambia storia</button></div></div></div>`;
-    $('anc').onclick = () => rete && !rete.ospite ? ($('anc').textContent = 'Decide chi ospita') : inizia(); if (sim.arena) $('men').textContent = 'Torna al menu'; $('men').onclick = () => { if (rete) lascia(); menu(); }; if (!$('firma')) return;
+    <div class="riga"><button class="via" id="anc">Ancora</button><div class="seg"><button id="men">Cambia storia</button></div></div></div>`;
+    // Chi se ne va senza firmare perde il posto in classifica (e gli oggetti): prima si chiede
+    const uscendo = f => () => { const m = $('firma'); if (!m || m.hidden) return f(); $('senza')?.remove(); const d = document.createElement('div'); d.id = 'senza'; d.setAttribute('role', 'alertdialog'); d.innerHTML = `<div><h2>Vuoi andare via senza lasciare il nome?</h2><p>${sim.gio.length > 1 ? '' : `I tuoi <b>${punti.toLocaleString('it')} punti</b> non entreranno in classifica${trovate.length ? ' e ' : '.'}`}${trovate.length ? `${sim.gio.length > 1 ? 'P' : 'p'}erderai ${trovate.map(id => `<b>${RELIQUIA[id].nome}</b>`).join(' e ')}: potrà prenderl${trovate.length === 1 ? 'o' : 'i'} qualcun altro.` : ''}</p><div class="riga"><button class="via" id="resto">Lascio il nome</button><div class="seg"><button id="vado">Vado senza firmare</button></div></div></div>`; foglio.append(d); $('resto').onclick = () => { d.remove(); $('chi').scrollIntoView({ block: 'center' }); $('chi').focus(); }; $('vado').onclick = () => { d.remove(); m.hidden = true; f(); }; $('resto').focus(); };
+    $('anc').onclick = uscendo(() => rete && !rete.ospite ? ($('anc').textContent = 'Decide chi ospita') : inizia()); if (sim.arena) $('men').textContent = 'Torna al menu'; $('men').onclick = uscendo(() => { if (rete) lascia(); menu(); }); if (!$('firma')) return;
     $('firma').onsubmit = async e => {
       e.preventDefault(); const n = pulisci($('chi').value); if (n.length < 2) { $('esito').textContent = 'Servono almeno due lettere o numeri.'; $('chi').focus(); return; }
       v.nome = n; $('chi').blur(); $('firma').hidden = true; $('esito').textContent = 'Registro…'; const mie = trovate.length ? await reclama(n, trovate) : null, tx = mie ? `<p>${mie.tue.length ? `Da oggi ${mie.tue.length === 1 ? 'è tuo di diritto' : 'sono tuoi di diritto'}: <b>${mie.tue.map(id => RELIQUIA[id].nome).join(', ')}</b>.` : ''} ${mie.altrui.map(([id, o]) => `${RELIQUIA[id].nome} era già di ${esc(o)}.`).join(' ')}</p>` : ''; if (rete || sim.gio.length > 1) { nome(n); if ($('esito')) $('esito').innerHTML = tx; return; } const q = await salva(v); if (!$('esito')) return;
@@ -390,13 +392,17 @@ function hud(dt) {
 const ELENCHI = {
   ordini: () => ({ t: 'Ordini alle tue bande', vuoto: 'Non hai bande. Vicino a una tua bandiera: 4 Popolani, 5 Tiragliatori, 6 Curati (memoria), 7 Volontari (munizioni).', v: sim.mie().length ? [['Con me', 'Ti seguono e ti coprono', 'segui'], ['Restate qui', 'Tengono questo punto', 'resta'], ['Difendete', 'Corrono da sole alla bandiera in pericolo', 'difendi'], ['Attaccate', 'Vanno a liberare il rione più vicino', 'attacca']].map(([n, d, k]) => ({ n, d, ok: true, f: () => sim.ordine(k) })) : [] }),
   difese: () => { const p = sim.postoDifesa(); return { t: p.r ? `Difese per ${p.r.nome} (${sim.difese.filter(d => d.r === p.r.id).length}/4)` : 'Difese', nota: p.perche || 'Nasce davanti a te, dove vedi la sagoma', v: DIFESE.map((d, i) => { const c = sim.costoDifesa(i); return { n: d.nome, d: `${d.desc}. ${costo(c)}`, ok: p.ok && Object.keys(c).every(k => sim.ris[k] >= c[k]), f: () => sim.difendi(i) }; }) }; },
-  viaggi: () => { const f = sim.fermata(), m = sim.mete().sort((a, b) => (sim.t - (sim.rione(b.id)?.colpito ?? -99) < 5) - (sim.t - (sim.rione(a.id)?.colpito ?? -99) < 5) || a.T - b.T).slice(0, 8); return { t: f ? `Metro, fermata ${f.nome}` : 'Canali sotterranei', vuoto: f ? (sim.apertaM(f) ? 'Nessun\'altra fermata aperta: libera i rioni con la M.' : `Fermata chiusa: libera prima ${sim.rione(f.rione).nome}.`) : sim.rioneVicino(9)?.preso ? 'Ti serve una seconda bandiera a cui arrivare.' : 'Si parte da una tua bandiera (canali) o da una fermata con la M (metro).', nota: sim.g.cdV > 0 ? `Prossima partenza tra ${Math.ceil(sim.g.cdV)} s` : '', v: m.map(q => ({ n: q.nome, d: `${Math.round(q.T + 1)} s${sim.t - (sim.rione(q.id)?.colpito ?? -99) < 5 ? ', sotto attacco' : ''}`, ok: sim.g.cdV <= 0, f: () => sim.viaggia(q.id) })) }; },
+  viaggi: () => { const f = sim.fermata(), m = sim.mete().sort((a, b) => (sim.t - (sim.rione(b.id)?.colpito ?? -99) < 5) - (sim.t - (sim.rione(a.id)?.colpito ?? -99) < 5) || a.T - b.T); return { t: f ? `Metro, fermata ${f.nome}` : 'Canali sotterranei', vuoto: f ? (sim.apertaM(f) ? 'Nessun\'altra fermata aperta: libera i rioni con la M.' : `Fermata chiusa: libera prima ${sim.rione(f.rione).nome}.`) : sim.rioneVicino(9)?.preso ? 'Ti serve una seconda bandiera a cui arrivare.' : 'Si parte da una tua bandiera (canali) o da una fermata con la M (metro).', nota: sim.g.cdV > 0 ? `Prossima partenza tra ${Math.ceil(sim.g.cdV)} s` : '', v: m.map(q => ({ n: q.nome, d: `${Math.round(q.T + 1)} s${sim.t - (sim.rione(q.id)?.colpito ?? -99) < 5 ? ', sotto attacco' : ''}`, ok: sim.g.cdV <= 0, f: () => sim.viaggia(q.id) })) }; },
 };
-let elH = ''; function chiudi() { elenco = null; elH = ''; $('elenco').hidden = true; }
-function apri(t) { if (elenco === t || !sim || sim.g.morto || sim.g.viaggio || sim.fase !== 'gioco') return chiudi(); elenco = t; elH = ''; scrivi_(); }
-function scrivi_() { const E = ELENCHI[elenco](), h = `<b>${E.t}</b>${E.v.length ? E.v.map((v, i) => `<button data-e="${i}" class="${v.ok ? '' : 'no'}"><kbd>${i + 1}</kbd><span>${v.n}<small>${v.d}</small></span></button>`).join('') + (E.nota ? `<em>${E.nota}</em>` : '') : `<em>${E.vuoto}</em>`}`; if (h === elH) return; elH = h; const e = $('elenco'); e.innerHTML = h; e.hidden = false; }
+let elH = '', tocca = null; function chiudi() { elenco = null; elH = ''; tocca = null; $('elenco').hidden = true; }
+function apri(t) { if (elenco === t || !sim || sim.g.morto || sim.g.viaggio || sim.fase !== 'gioco') return chiudi(); elenco = t; elH = ''; scrivi_(); $('elenco').scrollTop = 0; }
+function scrivi_() { const E = ELENCHI[elenco](), h = `<b>${E.t}</b>${E.v.length ? E.v.map((v, i) => `<button data-e="${i}" class="${v.ok ? '' : 'no'}">${i < 9 ? `<kbd>${i + 1}</kbd>` : ''}<span>${v.n}<small>${v.d}</small></span></button>`).join('') + (E.nota ? `<em>${E.nota}</em>` : '') : `<em>${E.vuoto}</em>`}`; if (h === elH) return; elH = h; const e = $('elenco'); e.innerHTML = h; e.hidden = false; }
 function usa(i) { const v = elenco && ELENCHI[elenco]().v[i]; if (!v) return; v.f(); chiudi(); }
-$('elenco').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); const b = e.target.closest('[data-e]'); if (b) usa(+b.dataset.e); else if (dita) chiudi(); });
+// Si sceglie quando il dito si alza senza essersi mosso: se trascina, l'elenco scorre
+$('elenco').addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') e.preventDefault(); e.stopPropagation(); const b = e.target.closest('[data-e]'); tocca = { id: e.pointerId, x: e.clientX, y: e.clientY, e: elenco, n: b ? ELENCHI[elenco]().v[+b.dataset.e]?.n : null }; });
+addEventListener('pointermove', e => { if (tocca?.id === e.pointerId && Math.hypot(e.clientX - tocca.x, e.clientY - tocca.y) > 10) tocca = null; });
+addEventListener('pointercancel', e => { if (tocca?.id === e.pointerId) tocca = null; });
+addEventListener('pointerup', e => { const t = tocca; if (t?.id !== e.pointerId) return; tocca = null; if (elenco !== t.e) return; if (t.n) usa(ELENCHI[elenco]().v.findIndex(v => v.n === t.n)); else if (dita) chiudi(); });
 
 // ---------- insieme (src/rete.js) ----------
 function lascia() { rete?.chiudi(); rete = null; if (sim) sim.eventi.length = 0; }

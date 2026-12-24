@@ -1,10 +1,10 @@
 // Personaggi, zombie, bandiere, barricate ed effetti.
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { hash } from './mondo.js?my0ucg0w';
-import { costumi } from './modelli.js?my0ucg0w';
-import { DIFESE, PERSONAGGI } from './regole.js?my0ucg0w';
-import { RELIQUIA } from './reliquie.js?my0ucg0w';
+import { hash } from './mondo.js?my0vn2h6';
+import { costumi } from './modelli.js?my0vn2h6';
+import { DIFESE, PERSONAGGI } from './regole.js?my0vn2h6';
+import { RELIQUIA } from './reliquie.js?my0vn2h6';
 
 // Un corpo è un elenco di pezzi [parte, colore, sx, sy, sz, x, y, z, forma, fino]. parte: 0 busto, 1-2 gambe, 3-4 braccia.
 // "fino" = si vede solo col dettaglio alto. Da qui il montaggio ricava ginocchia, gomiti e ciò che sta in mano (lo anima lo shader).
@@ -61,11 +61,12 @@ const CIVILI = [
 ];
 const COST = costumi({ corpo, base, occhi, Z, S }); Object.assign(ALLEATI, COST.amici);
 function eroe(v) {
-  const L = v.grosso ? 1.28 : 1, p = base(v.giacca, v.gambe, v.pelle, L); p.push([0, v.maglia, .2 * L, .62, .36 * L, 0, 1.16, .01], [0, v.capelli, .36, .2, .37, 0, 1.8, -.03, 'sfera'], [0, v.capelli, .34, .26, .12, 0, 1.72, -.14], [0, '#1a1a1a', .05, .05, .04, -.07, 1.69, .165], [0, '#1a1a1a', .05, .05, .04, .07, 1.69, .165], [4, '#22252a', .09, .13, .75, .37 * L, .82, .32]);
+  const L = v.grosso ? 1.28 : 1, p = base(v.giacca, v.gambe, v.pelle, L); p.push([0, v.maglia, .2 * L, .62, .36 * L, 0, 1.16, .01], [0, v.capelli, .36, .2, .37, 0, 1.8, -.03, 'sfera'], [0, v.capelli, .34, .26, .12, 0, 1.72, -.14], [0, '#1a1a1a', .05, .05, .04, -.07, 1.69, .165], [0, '#1a1a1a', .05, .05, .04, .07, 1.69, .165]); if (!v.disarmato) p.push([4, '#22252a', .09, .13, .75, .37 * L, .82, .32]);
+  if (v.coppola) p.push([0, v.coppola, .43, .17, .46, 0, 1.9, -.01, 'sfera'], [0, scuro(v.coppola, .8), .27, .035, .17, 0, 1.865, .2], [0, v.capelli, .17, .05, .05, 0, 1.605, .17], [0, v.capelli, .1, .03, .04, -.075, 1.76, .165], [0, v.capelli, .1, .03, .04, .075, 1.76, .165]); // il nonno dei reel
   if (v.lunghi) p.push([0, v.capelli, .42, .42, .16, 0, 1.6, -.13], [0, v.capelli, .1, .36, .2, -.17, 1.62, -.02], [0, v.capelli, .1, .36, .2, .17, 1.62, -.02]);
   if (v.ricci) for (let i = 0; i < 9; i++) p.push([0, v.capelli, .15, .15, .15, (i % 3 - 1) * .11, 1.84 - Math.floor(i / 3) * .1, -.06 - Math.floor(i / 3) * .08, 'sfera']);
   if (v.fascia) p.push([0, '#1d8a45', .07, .8, .38, -.09, 1.15, 0], [0, '#fff', .07, .8, .385, -.02, 1.15, 0], [0, '#c1272d', .07, .8, .38, .05, 1.15, 0]);
-  p.push([0, scuro(v.giacca, .8), .05, .6, .385 * L, -.13 * L, 1.16, .012, 0, 1], [0, scuro(v.giacca, .8), .05, .6, .385 * L, .13 * L, 1.16, .012, 0, 1], [0, scuro(v.capelli, .8), .07, .02, .03, -.07, 1.755, .165, 0, 1], [0, scuro(v.capelli, .8), .07, .02, .03, .07, 1.755, .165, 0, 1], [4, '#3a3f46', .05, .06, .5, .37 * L, .9, .62], [4, '#3a2615', .07, .16, .1, .37 * L, .75, .12]);
+  p.push([0, scuro(v.giacca, .8), .05, .6, .385 * L, -.13 * L, 1.16, .012, 0, 1], [0, scuro(v.giacca, .8), .05, .6, .385 * L, .13 * L, 1.16, .012, 0, 1], [0, scuro(v.capelli, .8), .07, .02, .03, -.07, 1.755, .165, 0, 1], [0, scuro(v.capelli, .8), .07, .02, .03, .07, 1.755, .165, 0, 1]); if (!v.disarmato) p.push([4, '#3a3f46', .05, .06, .5, .37 * L, .9, .62], [4, '#3a2615', .07, .16, .1, .37 * L, .75, .12]);
   if (v.aureola) p.push([0, '#ffd85a', .7, .7, .7, 0, 2.1, -.03, 'anello']);
   return corpo(p);
 }

@@ -149,3 +149,7 @@ body.passeggio:has(#foglio>*) #tempo,body.passeggio:has(#foglio>*) #fotona{displ
 .tocco #avviso{top:calc(var(--t) + 276px)}body.tocco:has(#tg:not([hidden])) #avviso{top:calc(var(--t) + 338px)}body.tocco:has(#lezione:not([hidden])) #avviso{top:calc(var(--t) + 350px)}.tocco.mappaSu #avviso{top:12vh!important}
 }
 @media(orientation:portrait) and (max-height:720px){.tocco #bande{bottom:calc(var(--b) + 84px)}.tocco #azione{bottom:calc(var(--b) + 300px)}.tocco #avviso{font-size:13.5px}.tocco #ris{top:calc(var(--t) + 112px)}.tocco #loggia{top:calc(var(--t) + 150px)}}
+/* schermata finale: niente pulsanti incollati in basso, coprivano la firma */
+.tocco .fin .riga{position:static}
+#elenco{max-height:calc(100% - 170px);overflow-y:auto;overscroll-behavior:contain}.tocco #elenco{max-height:calc(100% - 24px);touch-action:pan-y;-webkit-overflow-scrolling:touch}.tocco #elenco *{touch-action:pan-y}
+#senza{position:fixed;inset:0;z-index:5;background:#15130fb8;display:flex;align-items:center;justify-content:center;padding:18px}#senza>div{background:var(--carta);color:var(--inchiostro);padding:20px 24px;max-width:520px;max-height:100%;overflow:auto}#senza p{margin:8px 0 14px}.tocco #senza .riga{position:static}

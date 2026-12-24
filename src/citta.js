@@ -1,10 +1,11 @@
 // Costruisce Brescia in 3D dai dati della mappa. Facciate, tetti e selciati sono disegnati dagli shader:
 // nessuna immagine presa da Google o da altri servizi.
 import * as T from 'three';
-import { hash, RIONI } from './mondo.js?my0ucg0w';
-import { Cantiere, MATERIA } from './piazze.js?my0ucg0w';
-import { ALTEZZE } from './sanfaustino.js?my0ucg0w';
-import { PORTICI, fascia, METRO_VITTORIA, RAMPA } from './piazze-dati.js?my0ucg0w';
+import { hash, RIONI } from './mondo.js?my0vn2h6';
+import { Cantiere, MATERIA } from './piazze.js?my0vn2h6';
+import { ALTEZZE } from './sanfaustino.js?my0vn2h6';
+import { MURO, TESTA, famiglia, griglia, h21, insegne, quanto, spezza, tinta } from './stili.js?my0vn2h6';
+import { PORTICI, fascia, METRO_VITTORIA, RAMPA } from './piazze-dati.js?my0vn2h6';
 
 function strisciaVuota() { const t = new T.DataArrayTexture(new Uint8Array(7 * 4).fill(148), 1, 1, 7); t.needsUpdate = true; return t; }
 // Grana fotografica dei muri (dati/materiali.webp, Poly Haven CC0): 0 intonaco, 1 mattoni, 2 sassi, 3 conci, 4 marmo e granito, 5 coppi, 6 ciottoli
@@ -13,10 +14,10 @@ export function caricaMateriali(aniso = 4) {
 }
 export const uni = { // valori condivisi da tutti i materiali della città
   uGio: { value: new T.Vector3() }, uRaggio: { value: 40 }, uMappa: { value: null }, uSuolo: { value: null },
-  uBox: { value: new T.Vector4() }, uNotte: { value: 0 }, uNeve: { value: 0 }, uT: { value: 0 }, uAlt: { value: null }, uDett: { value: 1 }, uFoto: { value: strisciaVuota() }, uRioni: { value: RIONI.map(() => new T.Vector3()) }, uEpoca: { value: 2026 }, uCampi: { value: null }, uCampagna: { value: 0 }, uPeriferia: { value: 0 }, // terreno di campagna: 0 no, 1 campi del 1954, 2 foto aerea del 1975
+  uBox: { value: new T.Vector4() }, uNotte: { value: 0 }, uNeve: { value: 0 }, uT: { value: 0 }, uAlt: { value: null }, uDett: { value: 1 }, uFoto: { value: strisciaVuota() }, uRioni: { value: RIONI.map(() => new T.Vector3()) }, uEpoca: { value: 2026 }, uCampi: { value: null }, uCampagna: { value: 0 }, uPeriferia: { value: 0 }, uInsegne: { value: insegne() }, // terreno di campagna: 0 no, 1 campi del 1954, 2 foto aerea del 1975
 };
 const COMUNE = /* glsl */`
-uniform vec3 uGio; uniform float uRaggio, uNotte, uT, uNeve, uDett, uEpoca; uniform float uCampagna, uPeriferia; uniform sampler2D uMappa, uSuolo, uAlt, uCampi; uniform vec4 uBox; uniform vec3 uRioni[${RIONI.length}]; uniform mediump sampler2DArray uFoto;
+uniform vec3 uGio; uniform float uRaggio, uNotte, uT, uNeve, uDett, uEpoca; uniform float uCampagna, uPeriferia; uniform sampler2D uMappa, uSuolo, uAlt, uCampi, uInsegne; uniform vec4 uBox; uniform vec3 uRioni[${RIONI.length}]; uniform mediump sampler2DArray uFoto;
 varying vec3 vMondo; float ril=0.;
 vec3 foto(vec2 p,float s){ return pow(texture(uFoto,vec3(p,s)).rgb,vec3(2.2))*3.33; } // 1 = colore medio
 float h21(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
@@ -47,7 +48,7 @@ float taglia(){
 // Neve su tutto ciò che guarda in alto; a terra resta più sottile dove si cammina e non entra negli edifici aperti
 const NEVE = terra => `if(uNeve>0.){ vec3 nn=normalize(cross(dFdx(vMondo),dFdy(vMondo))); float su=smoothstep(.5,.8,abs(nn.y))*uNeve, mac=rum(vMondo.xz*.35)*.6+rum(vMondo.xz*1.7)*.4; ${terra ? 'vec4 sn=texture2D(uSuolo,uvM(vMondo.xz)); su*=smoothstep(.3,.7,texture2D(uMappa,uvM(vMondo.xz)).a)*mix(1.,smoothstep(.25,.75,mac),.35+.4*sn.r);' : 'su*=.72+.28*mac;'} diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.74,.80,.90)*(.86+.2*mac),su*.93); }`;
 // Rilievo finto: la luce segue fughe, telai e sassi (spento da lontano e con i dettagli bassi)
-const RILIEVO = `if(uDett>0.){ vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx); float dt=dot(sx,r1),lo=1.-smoothstep(14.,38.,length(vViewPosition)); vec3 gr=sign(dt)*(dFdx(ril)*r1+dFdy(ril)*r2); vec3 nn=abs(dt)*normal-clamp(lo,0.,1.)*gr; if(dot(nn,nn)>0.&&lo>0.) normal=normalize(mix(normal,normalize(nn),.75)); }`;
+const RILIEVO = `if(uDett>0.){ vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx); float dt=dot(sx,r1),lo=1.-smoothstep(14.,38.,length(vViewPosition)); vec3 gr=sign(dt)*(clamp(dFdx(ril),-.45*length(sx),.45*length(sx))*r1+clamp(dFdy(ril),-.45*length(sy),.45*length(sy))*r2); vec3 nn=abs(dt)*normal-clamp(lo,0.,1.)*gr; if(dot(nn,nn)>0.&&lo>0.) normal=normalize(mix(normal,normalize(nn),.75)); }`;
 // Aggiunge a un materiale standard il nostro codice (colore e, se serve, normale)
 export function materiale(opz, { attr = '', vert = '', testa = '', colore = '', normale = '', luce = '', taglio = true, chioma = false, terra = false } = {}) {
   const m = new T.MeshLambertMaterial({ ...opz, alphaToCoverage: taglio });
@@ -69,8 +70,6 @@ export function materiale(opz, { attr = '', vert = '', testa = '', colore = '', 
   m.customProgramCacheKey = () => attr + vert + testa + colore + normale + luce + taglio + chioma + terra;
   return m;
 }
-
-const PALETTE = ['#e6d3ac', '#dcc08c', '#e9dcc0', '#d9b48a', '#cfa57c', '#e3c9a4', '#d8c7ab', '#c99a78', '#e8d9b0', '#d4b59a', '#cbbfa8', '#dfb98f'];
 
 function texture(canvas, lineare = true) { const t = new T.CanvasTexture(canvas); t.flipY = false; t.generateMipmaps = false; t.minFilter = t.magFilter = lineare ? T.LinearFilter : T.NearestFilter; t.colorSpace = T.NoColorSpace; return t; }
 function tela(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
@@ -179,77 +178,55 @@ export class Citta {
   }
   piazze() { const c = this.cantiere = new Cantiere(this.w), mat = materiale({ vertexColors: true, side: T.DoubleSide, shadowSide: T.DoubleSide }, MATERIA); this.matPiazze = mat; this.parti = {}; for (const [n, g] of Object.entries(c.costruisci())) this.parti[n] = this.add(new T.Mesh(g, mat), 3); for (const n of ['attico']) this.parti[n].visible = false; }
   edifici() {
-    const w = this.w, pos = [], nor = [], col = [], inf = [], uv = [], tp = [], tc = [], tt = [], ta = [], C = new T.Color();
+    const w = this.w, pos = [], nor = [], col = [], inf = [], uv = [], tp = [], tc = [], tt = [], ta = [], fam = [], C = new T.Color(); this.pareti = [];
     this.cime = []; const im = [], it = [];
     this.m.edifici.forEach((e, n) => {
       im[n] = pos.length; it[n] = tp.length; const STILE = this.m.zona ? {} : STILI;
       let q = 0, qm = 1e9, qx = -1e9; for (const p of e.p) { const h = w.quota(...p); q += h; qm = Math.min(qm, h); qx = Math.max(qx, h); } q /= e.p.length;
       const base = qm - 1.5, cima = q + e.h, bianco = e.m === 'duomo-nuovo' || e.m === 'loggia', tipo = STILE[n] ? STILE[n][1] : bianco ? 1 : e.m === 'haynau' ? 0 : e.m === 'duomo-vecchio' ? 2 : { chiesa: 1, pietra: 2, moderno: 3 }[e.t] || 0, s = bianco ? .9 : hash(n * 17 + 5);
-      this.cime.push(cima); C.set(STILE[n] ? STILE[n][0] : e.m === 'haynau' ? '#e3b04a' : bianco ? '#ece7da' : tipo === 2 ? '#cfc6b2' : tipo === 1 ? ['#d9c7a0', '#c9a98a', '#e2dcca'][n % 3] : tipo === 3 ? '#b9b5ab' : PALETTE[Math.floor(s * PALETTE.length)]);
-      for (const r of [e.p, ...(e.b || [])]) for (let i = 0; i < r.length; i++) {
-        const a = r[i], b = r[(i + 1) % r.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < .05 || this.cantiere.coperta(a, b)) continue; const nx = (b[1] - a[1]) / L, nz = -(b[0] - a[0]) / L;
-        for (const [k, t] of [[0, 0], [0, 1], [1, 1], [0, 0], [1, 1], [1, 0]]) { const p = k ? b : a, y = t ? cima : base; pos.push(p[0] - nx * .008, y, p[1] - nz * .008); nor.push(nx, 0, nz); /* 8 mm in dentro: due case attaccate non hanno più la parete sullo stesso piano, che sfarfallava */ col.push(C.r, C.g, C.b); uv.push(k * L, y - q); inf.push(L, e.h, s, tipo); }
+      this.cime.push(cima); C.set(STILE[n] ? STILE[n][0] : e.m === 'haynau' ? '#e3b04a' : bianco ? '#ece7da' : tipo === 2 ? '#cfc6b2' : tipo === 1 ? ['#d9c7a0', '#c9a98a', '#e2dcca'][n % 3] : '#cfc8b8');
+      const suMisura = STILE[n] || e.m, cx = e.p.reduce((t, p) => t + p[0], 0) / e.p.length, cz = e.p.reduce((t, p) => t + p[1], 0) / e.p.length, giroL = e.p.reduce((t, p, i) => { const b = e.p[(i + 1) % e.p.length]; return t + Math.hypot(b[0] - p[0], b[1] - p[1]); }, 0);
+      const F0 = famiglia(n, e.h, cx, cz, tipo, !!this.m.zona), dividi = !suMisura && !e.n && tipo === 0 && !this.m.zona && giroL > 44 && !(F0 === 1 && hash(n * 61) < .6); // i palazzi nobili restano interi
+      for (const [j, r] of [e.p, ...(e.b || [])].entries()) for (const { a, b, k: casa, dx } of spezza(r, n * 5 + j, dividi)) {
+        const L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < .05 || this.cantiere.coperta(a, b)) continue; const nx = (b[1] - a[1]) / L, nz = -(b[0] - a[0]) / L;
+        const kk = n * 131 + (dividi ? casa + j * 40 : 0), sc = dividi ? hash(kk * 17 + 5) : s, fa = dividi ? famiglia(kk, e.h, cx, cz, 0, false) : F0; if (!suMisura && (tipo === 0 || tipo === 3)) { C.set(tinta(fa, kk)); this.pareti.push({ n, a, b, nx, nz, L, H: e.h, q, s: quanto(sc), f: fa, k: kk, dx }); }
+        for (const [k, t] of [[0, 0], [0, 1], [1, 1], [0, 0], [1, 1], [1, 0]]) { const p = k ? b : a, y = t ? cima : base; pos.push(p[0] - nx * .008, y, p[1] - nz * .008); nor.push(nx, 0, nz); /* 8 mm in dentro: due case attaccate non hanno più la parete sullo stesso piano, che sfarfallava */ col.push(C.r, C.g, C.b); uv.push(k * L, y - q); inf.push(L, e.h, sc, tipo); fam.push(fa); }
       }
       const V = e.p.map(p => new T.Vector2(p[0], p[1])), B = (e.b || []).map(b => b.map(p => new T.Vector2(p[0], p[1]))), tutti = [V, ...B].flat();
       const D = e.m === 'torre-littoria' || tipo === 3 || (e.t === 'pietra' && !/^(torre|mastio|haynau)$/.test(e.m || '')) ? 1 : e.m === 'duomo-nuovo' || e.m === 'loggia' ? 2 : 0; const piatto = !e.m && hash(n * 7) < .05 && e.h > 12 ? 1 : D;
-      let ax = [1, 0], lm = 0; e.p.forEach((a, i) => { const b = e.p[(i + 1) % e.p.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l > lm) { lm = l; ax = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; } }); // asse del palazzo
+      let ax = [1, 0], lm = 0; const lungo = dividi ? 2 : 0; e.p.forEach((a, i) => { const b = e.p[(i + 1) % e.p.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l > lm) { lm = l; ax = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; } }); // asse del palazzo
       let f; try { f = T.ShapeUtils.triangulateShape(V, B); } catch { return; }
       for (const t of f) {
         const [a, b, c] = t.map(i => tutti[i]), giro = (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x) > 0 ? [a, c, b] : [a, b, c];
-        for (const v of giro) { ta.push(ax[0], ax[1]); tp.push(v.x, cima, v.y); tc.push(s); tt.push(piatto); }
+        for (const v of giro) { ta.push(ax[0], ax[1]); tp.push(v.x, cima, v.y); tc.push(s + lungo); tt.push(piatto); }
       }
     });
     const F = (a, n) => new T.Float32BufferAttribute(a, n), g = new T.BufferGeometry();
-    g.setAttribute('position', F(pos, 3)); g.setAttribute('normal', F(nor, 3)); g.setAttribute('color', F(col, 3)); g.setAttribute('aUv', F(uv, 2)); g.setAttribute('aInf', F(inf, 4));
-    const testaMuro = /* glsl */`varying vec2 vU; varying vec4 vI; varying vec3 vN; float lume=0.;
-      float rett(vec2 p,vec2 c,vec2 r){ vec2 d=abs(p-c)-r; return 1.-smoothstep(-.02,.03,max(d.x,d.y)); }`;
+    g.setAttribute('position', F(pos, 3)); g.setAttribute('normal', F(nor, 3)); g.setAttribute('color', F(col, 3)); g.setAttribute('aUv', F(uv, 2)); g.setAttribute('aInf', F(inf, 4)); g.setAttribute('aFam', F(fam, 1));
     this.add(new T.Mesh(g, materiale({ vertexColors: true, side: T.DoubleSide, shadowSide: T.DoubleSide }, {
-      attr: 'attribute vec2 aUv; attribute vec4 aInf; varying vec2 vU; varying vec4 vI; varying vec3 vN;', vert: 'vU=aUv; vI=aInf; vN=normal;', testa: testaMuro, luce: 'totalEmissiveRadiance+=vec3(1.,.62,.25)*lume;',
+      attr: 'attribute vec2 aUv; attribute vec4 aInf; attribute float aFam; varying vec2 vU; varying vec4 vI; varying vec3 vN; varying float vF;', vert: 'vU=aUv; vI=aInf; vN=normal; vF=aFam;', testa: TESTA, luce: 'totalEmissiveRadiance+=vec3(1.,.62,.25)*lume;',
       colore: /* glsl */`
       float yt=vMondo.y-alt(vMondo.xz); if(yt<3.9&&texture2D(uMappa,uvM(vMondo.xz-vN.xz*1.3)).a>.6){ float na=max(1.,floor(vI.x/3.7)),ba=vI.x/na,ra=ba*.5-.3,xa=abs(fract(vU.x/ba)-.5)*ba; ra=min(ra,1.7); if(xa<ra&&yt<2.2+sqrt(max(0.,ra*ra-xa*xa))) discard; } // androni e passaggi coperti: si vede attraverso
-      vec3 m=diffuseColor.rgb; float y=vU.y,H=vI.y,s=floor(vI.z*64.+.5)/64.; float sporco=rum(vU*vec2(.5,.22)+s*40.); m*=.86+.2*sporco; m*=mix(.62,1.,smoothstep(-.3,2.2,y+sporco));
-      if(vI.w<2.5&&vI.w>1.5||vI.w>4.5){} else m*=mix(vec3(1.),foto(vU/2.8,0.),vI.w>2.5?.4:.75);
-      if(vI.w<.5||(vI.w>2.5&&vI.w<3.5)){
-        float pt=vI.w>2.5?3.6:4.1, nb=max(1.,floor(vI.x/(vI.w>2.5?2.6:3.1))), bw=vI.x/nb, ib=floor(vU.x/bw), x=vU.x-(ib+.5)*bw;
-        float piani=max(1.,floor((H-pt-.4)/3.1)), ph=(H-pt-.5)/piani;
-        if(y>pt&&y<H-.4&&vI.x>1.8&&H>6.){
-          float ip=floor((y-pt)/ph), v=y-pt-ip*ph; vec2 id=vec2(ib+s*91.,ip+s*17.); float r=h21(id); vec2 c=vec2(0.,ph*.5+.05); vec3 pers=s<.45?vec3(.055,.13,.075):s<.75?vec3(.15,.075,.04):vec3(.18,.19,.18);
-          float chiuse=step(.72,r);
-          m=mix(m,vec3(.62,.58,.5),rett(vec2(x,v),c,vec2(.62,.98)));
-          float vet=rett(vec2(x,v),c,vec2(.48,.82)); vec3 vc=mix(vec3(.05,.07,.09),vec3(.14,.17,.2),rum(vec2(x*2.,v)+r*9.)); m=mix(m,vc,vet); m=mix(m,vec3(.75,.72,.66),vet*(1.-smoothstep(.02,.05,abs(x)))*fine(vU,.16));
-          float acc=step(.80,h21(id+4.7)); lume+=vet*acc*uNotte*(1.-chiuse)*.55;
-          float st=mix(.92,.75+.35*step(.5,fract(v*9.)),fine(vU,.13)); m=mix(m,pers*st,vI.w>2.5?0.:mix(rett(vec2(abs(x),v),c+vec2(.80,0.),vec2(.27,.86)),rett(vec2(x,v),c,vec2(.5,.86)),chiuse));
-          if(r>.44&&r<.54){ float bal=rett(vec2(x,v),vec2(0.,.62),vec2(.95,.42)); m=mix(m,vec3(.06),bal*mix(.28,step(.72,fract(x*7.)),fine(vU,.14))); m=mix(m,vec3(.5,.47,.42),rett(vec2(x,v),vec2(0.,.16),vec2(1.05,.09))); }
-          m*=1.-.25*rett(vec2(x,v),c-vec2(0.,1.12),vec2(.7,.12));
-        } else if(y<=pt&&vI.x>2.){
-          float r=h21(vec2(ib+s*53.,3.)); if(uPeriferia>.5) r=r<.3?r*.6:r<.92?.64+(r-.3)*.33:.5; // fuori dal centro: portoni e finestre, pochi negozi
-          m=mix(m,vec3(.42,.40,.36)*(.8+.3*rum(vU*3.)),1.-smoothstep(.75,.85,y));
-          float arco=max(abs(x)-.95,length(vec2(x,max(0.,y-2.1)))-.95+0.); float A=1.-smoothstep(-.02,.04,y<2.1?abs(x)-.95:arco), Ae=1.-smoothstep(.2,.26,y<2.1?abs(x)-.95:length(vec2(x,y-2.1))-.95);
-          if(r<.24){ m=mix(m,vec3(.6,.57,.5),Ae); m=mix(m,vec3(.13,.07,.04)*(.7+.5*step(.12,fract(x*2.1))*step(.1,fract(y*1.4))),A); }
-          else if(r<.62){ vec3 ins=.12+.5*vec3(h21(vec2(ib,s)),h21(vec2(ib,s+1.)),h21(vec2(ib,s+2.))); float vt=rett(vec2(x,y),vec2(0.,1.55),vec2(bw*.38,1.35)); m=mix(m,vec3(.5,.47,.43),rett(vec2(x,y),vec2(0.,1.65),vec2(bw*.43,1.6))); m=mix(m,r<.42?vec3(.3,.31,.32)*(.7+.4*step(.5,fract(y*5.))):vec3(.06,.08,.1),vt); if(r>.42) lume+=vt*uNotte*.35; m=mix(m,ins,rett(vec2(x,y),vec2(0.,3.35),vec2(bw*.42,.26))); }
-          else if(r<.85){ m=mix(m,vec3(.55,.52,.46),rett(vec2(x,y),vec2(0.,2.),vec2(.6,.78))); m=mix(m,mix(vec3(.07),vec3(.02),step(.6,fract(x*6.))),rett(vec2(x,y),vec2(0.,2.),vec2(.46,.64))); }
-        }
-        m=mix(m,vec3(.55,.52,.46),1.-smoothstep(.0,.1,abs(y-pt)-.05));
-      } else if(vI.w<1.5){
-        float nb=max(1.,floor(vI.x/5.)),bw=vI.x/nb,x=abs(fract(vU.x/bw)-.5)*bw; vec3 mat=mix(vec3(.42,.24,.16)*(.8+.3*step(.1,fract(y*7.))),m,step(.4,s)); m=mat*(.85+.25*sporco)*(s<.4?foto(vU/1.7,1.):vec3(1.));
-        m=mix(m,vec3(.66,.63,.55),smoothstep(bw*.5-.55,bw*.5-.45,x)); float yy=y-H*.62; float fin=yy<0.?abs(x)-.6:length(vec2(x,yy))-.6; fin=max(fin,H*.36-y); m=mix(m,vec3(.62,.59,.52),1.-smoothstep(.2,.26,fin)); m=mix(m,vec3(.05,.06,.09),1.-smoothstep(-.02,.03,fin)); lume+=(1.-smoothstep(-.02,.03,fin))*uNotte*.12;
-      } else {
-        vec3 t=vI.w>4.5?foto(vU/2.6,2.):foto(vU/3.2,3.); m*=t*(.85+.25*sporco); ril=t.g*.03;
-      }
-      m=mix(m,vec3(.48,.44,.38),smoothstep(H-.45,H-.4,y)*.8); diffuseColor.rgb=m;
+${MURO}
       if(dot(vN,cameraPosition-vMondo)<0.){ diffuseColor.rgb=uGio.y>9e5&&vMondo.y<alt(vMondo.xz)+3.8?vec3(.44,.37,.29)*(.7+.4*rum(vU*2.)):vec3(.02,.018,.016); lume=0.; bordo=0.; } // interno: sezione scura` })));
-    this.pezzi = [[g, im]]; this.gronde(); this.facciate();
+    this.pezzi = [[g, im]]; this.gronde(); this.ornamenti(); this.facciate();
     const gt = new T.BufferGeometry(); gt.setAttribute('position', F(tp, 3)); gt.setAttribute('normal', F(tp.map((_, i) => i % 3 === 1 ? 1 : 0), 3)); this.pezzi.push([gt, it]); gt.setAttribute('aS', F(tc, 1)); gt.setAttribute('aT', F(tt, 1)); gt.setAttribute('aA', F(ta, 2));
     this.add(new T.Mesh(gt, materiale({ side: T.DoubleSide }, {
       attr: 'attribute float aS,aT; attribute vec2 aA; varying float vS,vT; varying vec2 vA;', vert: 'vS=aS; vT=aT; vA=aA;', testa: 'varying float vS,vT; varying vec2 vA; vec3 nT;',
       colore: /* glsl */`
-      vec4 t=texture2D(uMappa,uvM(vMondo.xz)); vec2 d=t.rg*2.-1.; float dl=length(d), se=floor(vS*64.+.5)/64.; d=dl>.05?d/dl:vec2(0.); vec2 A=normalize(vA),B=vec2(-A.y,A.x); float da=dot(d,A),db=dot(d,B); d=abs(da)>abs(db)?A*sign(da):B*sign(db); float D=t.b*21.; vec3 c; nT=vec3(0.,1.,0.);
+      vec4 t=texture2D(uMappa,uvM(vMondo.xz)); vec2 d=t.rg*2.-1.; float lun=step(1.5,vS),vs=vS-2.*lun,dl=length(d), se=floor(vs*64.+.5)/64.; d=dl>.05?d/dl:vec2(0.); vec2 A=normalize(vA),B=vec2(-A.y,A.x); float da=dot(d,A),db=dot(d,B); d=abs(da)>abs(db)?A*sign(da):B*sign(db); float D=t.b*21.; vec3 c; nT=vec3(0.,1.,0.);
+      float tr=dot(vMondo.xz,A)/11.5+se*7., ca=lun*floor(tr); float to=h21(vec2(ca+3.,se*97.)), t2=h21(vec2(ca+8.,se*53.)); // un isolato lungo ha un tetto per ogni casa
       if(vT<.5){
-        vec2 lat=vec2(-d.y,d.x); float u=dot(vMondo.xz,lat), v=dot(vMondo.xz,d); float ft=fine(vMondo.xz,.3), on=sin(u*20.)*ft;
-        vec3 a=vec3(.44,.26,.18), b=vec3(.60,.41,.29), e=vec3(.33,.23,.18); float r=h21(vec2(floor(u*3.18),floor(v*2.4))+se*64.); r=mix(.5,r,ft*.6); c=mix(a,b,.35+.5*rum(vec2(u,v)*.9)); { vec3 tg=foto(vec2(u,-v)/2.5,5.); c*=mix(vec3(1.),clamp(tg,0.,2.4),.8); ril=tg.g*.035; } c*=.8+.35*rum(vMondo.xz*.25+vS*9.); c=mix(c,vec3(.33,.34,.24),.35*smoothstep(.55,.8,rum(vMondo.xz*.5+3.)));
-        c*=mix(.8,1.15,vS); float colmo=smoothstep(.62,.25,dl); c=mix(c,vec3(.55,.33,.22),colmo*.6); nT=normalize(vec3(d.x*.5,1.,d.y*.5));
+        vec2 lat=vec2(-d.y,d.x); float u=dot(vMondo.xz,lat), v=dot(vMondo.xz,d); float ft=fine(vMondo.xz,.3);
+        vec3 a=to<.22?vec3(.50,.27,.17):to<.45?vec3(.52,.36,.26):to<.62?vec3(.33,.235,.185):to<.78?vec3(.42,.36,.29):to<.9?vec3(.58,.45,.34):vec3(.44,.22,.17), b=a*1.42+vec3(.02,.03,.03);
+        float r=h21(vec2(floor(u*3.18),floor(v*2.4))+se*64.); r=mix(.5,r,ft); c=mix(a,b,.2+.35*rum(vec2(u,v)*.9)+.4*r*ft); { vec3 tg=foto(vec2(u,-v)/2.5,5.); c*=mix(vec3(1.),vec3(dot(clamp(tg,0.,2.4),vec3(.33))),.62)*mix(vec3(1.),clamp(tg,0.,2.),.25); ril=tg.g*.035; }
+        float rat=step(.90,h21(floor(vec2(u/3.4,v/2.6))+se*31.)); c=mix(c,vec3(.60,.35,.23)*(.8+.4*r),rat*.55*step(.3,t2)); // rattoppi di coppi nuovi
+        c*=.82+.3*rum(vMondo.xz*.25+vs*9.); float mu=rum(vMondo.xz*.5+3.)*.6+rum(vMondo.xz*2.1)*.4; c=mix(c,vec3(.27,.29,.19),(.25+.5*t2)*smoothstep(.5,.72,mu)); // licheni e muschio
+        float colmo=smoothstep(.62,.25,dl); c=mix(c,b*1.12,colmo*.6); nT=normalize(vec3(d.x*.5,1.,d.y*.5));
+        if(uDett>0.){ if(lun>.5){ float br=abs(fract(tr)-.5); br=smoothstep(.478,.486,br); c=mix(c,vec3(.56,.51,.43)*(.8+.3*rum(vMondo.xz*3.)),br*step(1.,D)); } // muretti tra una casa e l'altra
+          if(uEpoca>1965.){ vec2 k=vec2(u/5.2,v/4.1),l=(fract(k)-.5)*vec2(5.2,4.1); if(h21(floor(k)+se*17.)>.93&&D>1.6&&dl>.6){ float z=1.-smoothstep(-.02,.02,max(abs(l.x)-.42,abs(l.y)-.62)),zi=1.-smoothstep(-.02,.02,max(abs(l.x)-.34,abs(l.y)-.54)); c=mix(c,vec3(.24,.22,.2),z); c=mix(c,vec3(.30,.38,.45)*(.7+.6*l.y),zi); ril*=1.-z; } } } // lucernari
         c=mix(vec3(.28,.25,.22),c,smoothstep(.22,.32,D));
-      } else if(vT<1.5){ c=vec3(.36,.35,.33)*(.8+.35*rum(vMondo.xz*.7)); c=mix(vec3(.5,.48,.44),c,smoothstep(.4,.5,D)); float im=step(.93,h21(floor(vMondo.xz*.4))); c=mix(c,vec3(.5,.51,.52),im*step(1.5,D)); }
+      } else if(vT<1.5){ c=to<.4?vec3(.37,.36,.34):to<.7?vec3(.47,.45,.41):vec3(.45,.31,.25)*mix(.92,.75+.3*step(.06,fract(vMondo.x*2.5))*step(.06,fract(vMondo.z*2.5)),fine(vMondo.xz,.4)); c*=.8+.35*rum(vMondo.xz*.7); c=mix(c,c*.78,smoothstep(.55,.7,rum(vMondo.xz*.21+se*9.))); c=mix(vec3(.5,.48,.44),c,smoothstep(.4,.5,D)); float im=step(.93,h21(floor(vMondo.xz*.4))); c=mix(c,vec3(.5,.51,.52),im*step(1.5,D)); }
       else { c=vec3(.33,.38,.37)*(.82+.2*step(.12,fract(dot(vMondo.xz,vec2(-d.y,d.x))*1.2)))*(.85+.25*rum(vMondo.xz)); nT=normalize(vec3(d.x*.4,1.,d.y*.4)); }
       diffuseColor.rgb=pow(c,vec3(1.25))*1.12;`, normale: 'normal=normalize((viewMatrix*vec4(nT,0.)).xyz);' })));
   }
@@ -269,10 +246,44 @@ export class Citta {
       const fu = P.map((p, i) => { const a = nor[(i + N - 1) % N], b = nor[i], x = a[0] + b[0], z = a[1] + b[1], d = Math.max(.5, (x * x + z * z) / 2); return [p[0] + x / d * S, p[1] + z / d * S]; });
       for (let i = 0; i < N; i++) { const a = P[i], b = P[(i + 1) % N], q = nor[i], A = fu[i], B = fu[(i + 1) % N]; if (q[2] < .8 || Math.hypot(A[0] - a[0], A[1] - a[1]) > 1.6 || Math.hypot(B[0] - b[0], B[1] - b[1]) > 1.6) continue; const c = w.i((a[0] + b[0]) / 2 + q[0], (a[1] + b[1]) / 2 + q[1]); if (c < 0 || w.g[c] === 1) continue;
         quad([a[0], y + .03, a[1]], [b[0], y + .03, b[1]], [B[0], y - .16, B[1]], [A[0], y - .16, A[1]], tg); quad([A[0], y - .16, A[1]], [B[0], y - .16, B[1]], [B[0], y - .32, B[1]], [A[0], y - .32, A[1]], '#5d4a3a'); quad([A[0], y - .32, A[1]], [B[0], y - .32, B[1]], [b[0], y - .3, b[1]], [a[0], y - .3, a[1]], '#4a3a2c'); }
-      if (hash(n * 23) < .75) { const [x, z] = P[Math.floor(hash(n * 29) * N)], cx = P.reduce((t, p) => t + p[0], 0) / N, cz = P.reduce((t, p) => t + p[1], 0) / N, k = .35 + hash(n * 31) * .3, X = x + (cx - x) * k, Z = z + (cz - z) * k; if (w.g[w.i(X, Z)] === 1) di.push(n, n), com.push({ x: X, z: Z, y: y + .7, sx: .8, sy: 1.7, sz: .6, a: hash(n) * 3, c: '#a8765a' }, { x: X, z: Z, y: y + 1.62, sx: 1.05, sy: .14, sz: .85, a: hash(n) * 3, c: '#6b4636' }); }
+      const giri = Math.min(6, 1 + Math.floor(N / 9)); for (let g = 0; g < giri; g++) if (hash(n * 23 + g * 7) < .75) { const [x, z] = P[Math.floor(hash(n * 29 + g * 13) * N)], cx = P.reduce((t, p) => t + p[0], 0) / N, cz = P.reduce((t, p) => t + p[1], 0) / N, k = .16 + hash(n * 31 + g * 5) * .4, alt_ = 1.3 + hash(n * 37 + g) * .9, X = x + (cx - x) * k, Z = z + (cz - z) * k; if (w.g[w.i(X, Z)] === 1) di.push(n, n), com.push({ x: X, z: Z, y: y + alt_ / 2 - .15, sx: .5 + hash(g + n * 3) * .5, sy: alt_, sz: .55, a: hash(n) * 3, c: ['#a8765a', '#c9bda4', '#8d6a55', '#b98d6c'][(n + g) % 4] }, { x: X, z: Z, y: y + alt_ - .1, sx: 1.05, sy: .14, sz: .85, a: hash(n) * 3, c: '#6b4636' }); }
     });
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new T.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); const nn = g.attributes.normal; for (let i = 0; i < nn.count; i += 18) for (let k = 0; k < 6; k++) if (nn.getY(i + k) < 0) nn.setXYZ(i + k, 0, 1, 0);
     this.pezzi.push([g, ig]); this.fini = [this.add(new T.Mesh(g, materiale({ vertexColors: true, side: T.DoubleSide, shadowSide: T.DoubleSide })), 3), this.scatole(com, materiale({}))]; this.comignoli = { o: this.fini[1], di };
+  }
+  // Quello che sporge dalle facciate sulla strada: balconi, tende, insegne a bandiera, pluviali, condizionatori. Le misure vengono da stili.js, come le finestre
+  ornamenti() {
+    const w = this.w, V = [], N = [], R = [], RAME = ['#6b4636', '#7d8280', '#5a4a3c', '#8a6a50'], TENDE = ['#2f4a35', '#7a2a2a', '#d8cba8', '#2c3e5a', '#b98a3a', '#8c8f86'], FIORI = ['#b3262e', '#c65a86', '#4c6b2e', '#d98a2b', '#4c6b2e'];
+    for (const p of this.pareti) {
+      const { a, nx, nz, L, H, q, s, f, k, n } = p; if (L < 3.2 || H < 6) continue; const tx = -nz, tz = nx, mx = (p.a[0] + p.b[0]) / 2 + nx * 2, mz = (p.a[1] + p.b[1]) / 2 + nz * 2, c = w.i(mx, mz); if (c < 0 || w.g[c] === 1) continue; // solo dove c'è aria davanti
+      const an = Math.atan2(-tz, tx), G = griglia(f, L, H, s), at = (u, o, y, sx, sy, sz, col, x = {}) => ({ x: a[0] + tx * u + nx * o, z: a[1] + tz * u + nz * o, y: q + y, sx, sy, sz, a: an, c: col, n, ...x }), h = i => hash(k * 97 + i), via = !!w.via[c];
+      if ((p.dx || L > 7) && f !== 5) V.push(at(L - .16, .07, H / 2 - .1, .1, H - .3, .1, RAME[Math.floor(h(1) * 4)]));
+      const balcone = (b, ip, lar, spo, pietra) => { const y = G.pt + ip * G.ph, u = (b + .5) * G.bw, l = Math.min(lar, G.bw * .94), M = p.f === 5 ? N : V; M.push(at(u, spo / 2, y + .06, l, .13, spo, pietra ? '#d9d2c0' : f === 5 ? '#b9b4a8' : '#a39a88')); if (pietra) { for (const d of [-1, 1]) M.push(at(u + d * l * .36, spo * .35, y - .2, .18, .4, spo * .7, '#cfc7b4')); M.push(at(u, spo - .07, y + .95, l, .1, .16, '#ddd6c4')); }
+        const F = f === 5 && h(9) < .4; if (F) M.push(at(u, spo - .03, y + .6, l, .85, .05, ['#b8b2a2', '#8f9a94', '#c2a67e'][Math.floor(h(12) * 3)]), at(u - l / 2, spo / 2, y + .6, .05, .85, spo, '#b0aa9b'), at(u + l / 2, spo / 2, y + .6, .05, .85, spo, '#b0aa9b'));
+        else R.push(at(u, spo - .03, y + .6, l, .95, 1, '#1c1e1c', { m: f === 5, t: pietra }), at(u - l / 2, spo / 2, y + .6, spo, .95, 1, '#1c1e1c', { a: an + Math.PI / 2, m: f === 5, t: pietra }), at(u + l / 2, spo / 2, y + .6, spo, .95, 1, '#1c1e1c', { a: an + Math.PI / 2, m: f === 5, t: pietra }));
+        if (!pietra && h(b * 3 + ip * 7 + 20) < .3) for (let i = 0; i < 3; i++) M.push(at(u + (i - 1) * l * .28, spo + .06, y + .92, l * .22, .22, .2, FIORI[Math.floor(h(b + ip * 5 + i + 30) * 5)])); };
+      if (G.nb && G.fh > .4 && via) {
+        if (f === 1 && G.nb > 2 && h(2) < .55) balcone(Math.floor(G.nb / 2), 0, 2.6, .95, true);
+        else if (f === 2 && h(2) < .5) for (let b = 0; b < G.nb; b++) { if (h(b + 40) < .45) balcone(b, 0, 1.75, .7); if (G.piani > 2 && h(b + 60) < .16) balcone(b, 1, 1.75, .7); }
+        else if (f === 4 && h(2) < .75) for (let i = 0; i < G.piani - 1; i++) balcone(Math.floor(G.nb / 2), i, 2.1, .8, h(3) < .4);
+        else if (f === 0 && h(2) < .16) balcone(Math.floor(h(5) * G.nb), Math.floor(h(6) * G.piani), 1.5, .65);
+      }
+      if (f === 5 && h(2) < .8) for (let b = 0; b < G.nb; b++) if (h(b + 40) < .42) for (let i = 0; i < G.piani; i++) balcone(b, i, 3, 1.15);
+      if (via) for (let b = 0; b < G.nb; b++) { // botteghe: la stessa scelta dello shader
+        const r = h21(b + s * 53, 3), u = (b + .5) * G.bw; const bottega = !w.m.zona && (f === 0 || f === 2 || f === 4 ? r >= .2 && r < .62 : f === 3 ? r >= .3 && r < .5 : f === 5 ? r >= .12 && r < .74 : false); if (!bottega) continue;
+        const lw = Math.min(G.bw * .42, 1.9); if (h(b + 80) < .3) { const col = TENDE[Math.floor(h(b + 90) * 6)]; V.push(at(u, .62, Math.min(2.75, G.pt - .95) + .02, lw * 2 + .2, .05, 1.3, col, { rx: -.42 }), at(u, 1.2, Math.min(2.75, G.pt - .95) - .37, lw * 2 + .2, .22, .04, col)); } else if (h(b + 100) < .3) { V.push(at(u + lw * .9, .42, G.pt - .15, .05, .06, .84, '#1c1e1c'), at(u + lw * .9, .48, G.pt - .52, .09, .6, .62, TENDE[Math.floor(h(b + 110) * 6)])); }
+      }
+      if ((f === 5 || f === 0 || f === 2) && h(7) < (via ? .1 : .3)) N.push(at((Math.floor(h(8) * G.nb) + 1) * G.bw - .5, .2, G.pt + Math.floor(h(10) * G.piani) * G.ph + .45, .8, .55, .32, '#d9d8d2'));
+    }
+    this.m.edifici.forEach((e, n) => { if (e.m || e.h < 7 || hash(n * 43) > .5) return; const [x, z] = e.p[Math.floor(hash(n * 47) * e.p.length)], cx = e.p.reduce((t, p) => t + p[0], 0) / e.p.length, cz = e.p.reduce((t, p) => t + p[1], 0) / e.p.length, X = x + (cx - x) * .3, Z = z + (cz - z) * .3, y = this.cime[n], a = hash(n) * 3; if (w.g[w.i(X, Z)] !== 1) return; N.push({ x: X, z: Z, y: y + 1.3, sx: .05, sy: 2.8, sz: .05, a, c: '#8a8c8c', n }, { x: X, z: Z, y: y + 2.5, sx: 1.1, sy: .04, sz: .04, a, c: '#8a8c8c', n }, { x: X, z: Z, y: y + 2.2, sx: .7, sy: .04, sz: .04, a, c: '#8a8c8c', n }); }); // antenne
+    this.orna = [...this.aZone(V, materiale({})), ...this.aZone(N, materiale({}, { colore: 'if(uEpoca<1945.) discard;' }))];
+    const ferro = materiale({ side: T.DoubleSide }, { attr: 'varying vec2 vQ;', vert: 'vQ=vec2((uv.x-.5)*length(instanceMatrix[0].xyz),uv.y);', testa: 'varying vec2 vQ;', colore: 'if(diffuseColor.b>.13&&uEpoca<1945.) discard; { float o=max(step(.95,vQ.y),1.-step(.05,vQ.y)), b=step(.8,fract(vQ.x*8.5)), k=fine(vQ,.12); if(max(o,b)<.5&&(k>.4||h21(floor(gl_FragCoord.xy))>.36)) discard; }' });
+    for (const r of R) r.c = r.m ? '#686a6e' : r.t ? '#c8c0ae' : '#17191a'; this.orna.push(...this.aZone(R, ferro, new T.PlaneGeometry(1, 1), 0)); this.fini.push(...this.orna);
+  }
+  // Tante copie divise in riquadri di 220 m: quelli fuori dallo sguardo non si disegnano
+  aZone(lista, mat, g = new T.BoxGeometry(1, 1, 1), ombra = 2) {
+    const Q = new Map(), o = new T.Object3D(), C = new T.Color(); for (const b of lista) { const k = Math.floor(b.x / 220) + '_' + Math.floor(b.z / 220); if (!Q.has(k)) Q.set(k, []); Q.get(k).push(b); }
+    return [...Q.values()].map(l => { const M = new T.InstancedMesh(g, mat, l.length); l.forEach((b, i) => { o.position.set(b.x, b.y, b.z); o.rotation.set(b.rx || 0, b.a || 0, 0, 'YXZ'); o.scale.set(b.sx, b.sy, b.sz); o.updateMatrix(); M.setMatrixAt(i, o.matrix); M.setColorAt(i, C.set(b.c)); }); M.computeBoundingSphere(); M.userData.di = l.map(b => b.n); return this.add(M, ombra); });
   }
   // Ponti e porte del castello: dove la strada passa la cinta
   castello() {
@@ -296,7 +307,7 @@ export class Citta {
   // Fa sparire (o rimette) alcuni edifici della mappa: serve alle epoche in cui non c'erano ancora
   togli(lista) {
     for (const [g, inizi] of this.pezzi) { const p = g.attributes.position; for (const [i, v] of g.userData.via || []) p.array.set(v, i); g.userData.via = []; for (const n of lista) { const a = inizi[n], b = inizi[n + 1] ?? p.array.length; if (b > a) { g.userData.via.push([a, p.array.slice(a, b)]); p.array.fill(0, a, b); } } p.needsUpdate = true; }
-    if (this.comignoli) { const via = new Set(lista), { o, di } = this.comignoli; this.filtra(o, i => !via.has(di[i])); } // un comignolo segue la sua casa
+    if (this.comignoli) { const via = new Set(lista), { o, di } = this.comignoli; this.filtra(o, i => !via.has(di[i])); for (const M of this.orna || []) this.filtra(M, i => !via.has(M.userData.di[i])); } // comignoli e balconi seguono la loro casa
   }
   // Mostra solo le copie per cui f(i, x, z) è vera
   filtra(o, f) { const b = o.userData.base ??= o.instanceMatrix.array.slice(), a = o.instanceMatrix.array; for (let i = 0; i < o.count; i++) if (f(i, b[i * 16 + 12], b[i * 16 + 14])) a.set(b.subarray(i * 16, i * 16 + 16), i * 16); else a.fill(0, i * 16, i * 16 + 12); o.instanceMatrix.needsUpdate = true; }

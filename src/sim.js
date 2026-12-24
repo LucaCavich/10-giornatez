@@ -1,8 +1,8 @@
 // Simulazione completa della partita. Non conosce la grafica: gira uguale nel browser e nei test.
-import { Campo } from './mondo.js?my0ucg0w';
-import { CIVILI, FURIA, PRESIDIO, REGISTA, SOS, BANDE, ARMI, BARRICATE, DIFESE, PREMI, DIFFICOLTA, PERSONAGGI, PIATTI, TEMPO_SCELTA, MAX_NEMICI } from './regole.js?my0ucg0w';
-import { SCENARI } from './scenari.js?my0ucg0w';
-import { Scuola } from './scuola.js?my0ucg0w';
+import { Campo } from './mondo.js?my0vn2h6';
+import { CIVILI, FURIA, PRESIDIO, REGISTA, SOS, BANDE, ARMI, BARRICATE, DIFESE, PREMI, DIFFICOLTA, PERSONAGGI, PIATTI, TEMPO_SCELTA, MAX_NEMICI } from './regole.js?my0vn2h6';
+import { SCENARI } from './scenari.js?my0vn2h6';
+import { Scuola } from './scuola.js?my0vn2h6';
 
 export const DT = 1 / 30;
 const H2 = 3; // lato (m) delle caselle usate per cercare i vicini
