@@ -1,13 +1,14 @@
 // Giocare insieme. Un giocatore ospita: nel suo browser gira la partita vera. Gli altri mandano posizione e comandi e ricevono lo stato.
 // Ciò che arriva dalla rete è sempre dato da controllare: nomi ripuliti, numeri forzati, testi presi dalle tabelle locali.
-import { buono } from './guardaroba.js?my1lxpcd';
-import { POTERI } from './poteri.js?my1lxpcd';
-import { INCONTRI, PONTI } from './config.js?my1lxpcd';
-import { Sim, DT } from './sim.js?my1lxpcd';
-import { BANDE, DIFFICOLTA, PERSONAGGI, PREMI } from './regole.js?my1lxpcd';
-import { SCENARI } from './scenari.js?my1lxpcd';
-import { Arena, Duello } from './arena.js?my1lxpcd';
-import { pulisci } from './classifica.js?my1lxpcd';
+import { buono } from './guardaroba.js?my1vsq4z';
+import { POTERI } from './poteri.js?my1vsq4z';
+import { INCONTRI, PONTI } from './config.js?my1vsq4z';
+import { Sim, DT } from './sim.js?my1vsq4z';
+import { BANDE, DIFFICOLTA, PERSONAGGI, PREMI, TEMPO_SCELTA } from './regole.js?my1vsq4z';
+import { TEMPO_TG } from './telerutto.js?my1vsq4z';
+import { SCENARI } from './scenari.js?my1vsq4z';
+import { Arena, Duello } from './arena.js?my1vsq4z';
+import { pulisci } from './classifica.js?my1vsq4z';
 const VERS = 'bs60a', MASSIMO = 6, LOCALE = ['127.0.0.1', 'localhost'].includes(location.hostname), DOVE = LOCALE && new URLSearchParams(location.search).get('incontri') === 'prova' ? 'ws://127.0.0.1:5861/peerjs' : INCONTRI;
 const LETTERE = 'ABCDEFGHJKLMNPQRSTUVWXYZ', caso = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => LETTERE[b % 24]).join(''), N = v => Number.isFinite(+v) ? +v : 0, R1 = v => Math.round(v * 10) / 10, R2 = v => Math.round(v * 100) / 100;
 const VIETATI = /(cazz|merd|stronz|puttan|troi[ae]|vaffa|porco ?d|dio ?(can|porc|bo)|nazi|hitler|negr|froci|ricchion)/i;
@@ -126,7 +127,7 @@ export class SimLontana extends Sim {
     if (fermo) { g.vx = g.vz = 0; g.a = Math.atan2(I.ax - g.x, I.az - g.z); } else if (this.inCampo(g) && this.fase === 'gioco') this.moto(dt); g.cdS = Math.max(0, g.cdS - dt);
     this.rete.fili[0]?.veloce(JSON.stringify({ k: 'p', q: this.vistoT || 0, x: R2(g.x), z: R2(g.z), a: R2(g.a), vx: R1(g.vx), vz: R1(g.vz), f: R1(g.fiato), tp: g.tp, w: g.arma, ax: R2(I.ax), az: R2(I.az), b: (I.fuoco ? 1 : 0) | (I.sciabola ? 2 : 0) | (I.azione ? 4 : 0) | (I.smonta ? 8 : 0) }));
   }
-  accadono(l) { for (const e of l.slice(0, 400)) { if (!e || typeof e.t !== 'string') continue; if (e.t === 'barricata') { this.mura(e.b); e.b = this.barricate.at(-1); } if (e.t === 'crollo' || e.t === 'smonta') this.smura(e.id); if (e.t === 'scelta') { this.fase = 'scelta'; this.tScelta = 12; this.scelte = (e.sc || []).map(id => PREMI.find(p => p.id === id)).filter(Boolean); } if (e.t === 'fine') { this.perche = String(e.perche || '').slice(0, 160); this.fase = e.ok ? 'vittoria' : 'sconfitta'; } if (e.t === 'giorno') { this.giorno = Math.max(0, Math.min(this.sc.giornate.length - 1, e.n | 0)); e.n = this.giorno; this.fase = 'gioco'; } this.eventi.push(e); } }
+  accadono(l) { for (const e of l.slice(0, 400)) { if (!e || typeof e.t !== 'string') continue; if (e.t === 'barricata') { this.mura(e.b); e.b = this.barricate.at(-1); } if (e.t === 'crollo' || e.t === 'smonta') this.smura(e.id); if (e.t === 'scelta') { this.fase = 'scelta'; this.tScelta = TEMPO_TG + TEMPO_SCELTA; this.scelte = (e.sc || []).map(id => PREMI.find(p => p.id === id)).filter(Boolean); } if (e.t === 'fine') { this.perche = String(e.perche || '').slice(0, 160); this.fase = e.ok ? 'vittoria' : 'sconfitta'; } if (e.t === 'giorno') { this.giorno = Math.max(0, Math.min(this.sc.giornate.length - 1, e.n | 0)); e.n = this.giorno; this.fase = 'gioco'; } this.eventi.push(e); } }
   mura(b) { if (!b || !Array.isArray(b.celle) || this.barricate.some(q => q.id === b.id)) return; const o = { id: b.id | 0, x: N(b.x), z: N(b.z), dx: N(b.dx), dz: N(b.dz), len: Math.min(40, N(b.len)), liv: Math.max(1, Math.min(3, b.liv | 0)), hp: N(b.hp), max: N(b.max) || 1, costo: N(b.costo), colpita: -99, celle: b.celle.slice(0, 200).map(c => c | 0).filter(c => c >= 0 && c < this.w.barr.length) }; for (const c of o.celle) this.w.barr[c] = o.id; this.barricate.push(o); if (this.vivoGia) this.nuove = true; }
   smura(id) { const b = this.barricate.find(b => b.id === id); if (!b) return; for (const c of b.celle) if (this.w.barr[c] === id) this.w.barr[c] = 0; this.barricate = this.barricate.filter(q => q !== b); }
   giocatori(l) {

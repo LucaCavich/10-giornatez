@@ -1,6 +1,6 @@
 // Mondo di gioco: trasforma la mappa in una griglia calpestabile. Nessuna dipendenza dalla grafica.
-import { RELIQUIE } from './reliquie.js?my1lxpcd';
-import { ritocca, PORTICI, fascia, METRO_VITTORIA, RAMPA } from './piazze-dati.js?my1lxpcd';
+import { RELIQUIE } from './reliquie.js?my1vsq4z';
+import { ritocca, PORTICI, fascia, METRO_VITTORIA, RAMPA, FONTANA, CENTRO_FONTANA, ARENGARIO, allarga } from './piazze-dati.js?my1vsq4z';
 export const CELLA = 1.5;
 export const hash = n => { let h = Math.imul(n | 0, 2654435761) >>> 0; h ^= h >>> 15; h = Math.imul(h, 2246822519) >>> 0; return ((h ^ (h >>> 13)) >>> 0) / 4294967296; };
 
@@ -146,13 +146,15 @@ export class Mondo {
     for (const e of m.edifici) this.riempi([e.p, ...(e.b || [])], c => { g[c] = 1; });
     for (const w of m.muri) this.linea(w.p, w.m ? 1 : .5, c => { if (!g[c]) g[c] = 2; });
     for (const r of [this.cinta, this.mastio]) if (r.length) this.linea([...r, r[0]], 1.2, c => { if (!g[c]) g[c] = 2; });
+    for (const [k, , f] of m.recinti || []) if (!m.zona || k === 3) { const p = []; for (let i = 0; i < f.length; i += 2) p.push([f[i] / 10, f[i + 1] / 10]); this.linea(p, .4, c => { if (!g[c]) g[c] = k === 3 ? 2 : 3; }); } // inferriate e siepi fermano chi cammina, non i colpi
     for (const a of m.acqua) this.riempi([a], c => { if (!g[c]) g[c] = 4; });
     if (!m.zona) for (const q of PORTICI) this.riempi([fascia(q)], c => { g[c] = 0; }); // i portici delle piazze si attraversano davvero
     // le strade aprono varchi: larghi nei passaggi coperti e nei muri, minimi se sfiorano un edificio
     for (const s of m.strade) {
       if (s.g) this.linea(s.p, Math.max(1.5, s.l / 2), c => { g[c] = 0; });
-      else { this.linea(s.p, .8, c => { g[c] = 0; }); this.linea(s.p, s.l / 2, c => { if (g[c] === 2) g[c] = 0; }); }
+      else { this.linea(s.p, .8, c => { g[c] = 0; }); this.linea(s.p, s.l / 2, c => { if (g[c] === 2 || g[c] === 3) g[c] = 0; }); }
     }
+    for (const s of m.stadio?.solidi || []) this.riempi([s.p], c => { g[c] = 1; }); // gli spalti; i varchi agli angoli restano aperti
     const nomi = new Map();
     for (const giro of [0, 1]) for (const s of m.strade) if (s.n) {
       if (!nomi.has(s.n)) { nomi.set(s.n, this.nomi.length); this.nomi.push(s.n); }
@@ -161,6 +163,7 @@ export class Mondo {
     }
     for (const p of m.piazze) if (p.n) { if (!nomi.has(p.n)) { nomi.set(p.n, this.nomi.length); this.nomi.push(p.n); } const id = nomi.get(p.n); this.riempi([p.p], c => { this.via[c] = id; }); }
     if (!m.zona) for (const { a, b, l } of [METRO_VITTORIA, RAMPA]) this.linea([a, b], l / 2, c => { g[c] = 2; });
+    if (!m.zona) { this.riempi([allarga(FONTANA, CENTRO_FONTANA, 1.05)], c => { g[c] = 4; }); const [x, z] = ARENGARIO; this.riempi([[[x - 3, z - 3], [x + 3, z - 3], [x + 3, z + 3], [x - 3, z + 3]]], c => { g[c] = 2; }); }
     const [lx, lz] = m.zona ? [(this.x0 + this.x1) / 2, (this.z0 + this.z1) / 2] : this.xy(RIONI[0]);
     this.parcheggia();
     // tieni solo ciò che si raggiunge a piedi da piazza della Loggia

@@ -1,11 +1,12 @@
 // Costruisce Brescia in 3D dai dati della mappa. Facciate, tetti e selciati sono disegnati dagli shader:
 // nessuna immagine presa da Google o da altri servizi.
 import * as T from 'three';
-import { hash, RIONI } from './mondo.js?my1lxpcd';
-import { Cantiere, MATERIA } from './piazze.js?my1lxpcd';
-import { ALTEZZE } from './sanfaustino.js?my1lxpcd';
-import { MURO, TESTA, famiglia, griglia, h21, insegne, quanto, spezza, tinta } from './stili.js?my1lxpcd';
-import { PORTICI, fascia, METRO_VITTORIA, RAMPA } from './piazze-dati.js?my1lxpcd';
+import { Verde } from './verde.js?my1vsq4z';
+import { hash, RIONI } from './mondo.js?my1vsq4z';
+import { Cantiere, MATERIA } from './piazze.js?my1vsq4z';
+import { ALTEZZE } from './sanfaustino.js?my1vsq4z';
+import { MURO, TESTA, famiglia, griglia, h21, insegne, quanto, spezza, tinta } from './stili.js?my1vsq4z';
+import { PORTICI, fascia, METRO_VITTORIA, RAMPA } from './piazze-dati.js?my1vsq4z';
 
 function strisciaVuota() { const t = new T.DataArrayTexture(new Uint8Array(7 * 4).fill(148), 1, 1, 7); t.needsUpdate = true; return t; }
 // Grana fotografica dei muri (dati/materiali.webp, Poly Haven CC0): 0 intonaco, 1 mattoni, 2 sassi, 3 conci, 4 marmo e granito, 5 coppi, 6 ciottoli
@@ -98,13 +99,16 @@ export class Citta {
     const COL = ['#f00', '#0f0', '#000', '#208'];
     const poli = (p, f) => { c.beginPath(); this.traccia(c, p, true, S); c.fillStyle = f; c.fill(); };
     const colle = (k, S, f) => { if (!w.cinta.length) return; k.beginPath(); this.traccia(k, w.cinta, true, S); k.fillStyle = k.strokeStyle = f; k.lineWidth = 60 * S; k.stroke(); k.fill(); }; colle(c, S, '#00f'); // il Cidneo è verde
-    for (const v of m.verde) poli(v.p, '#00f');
+    for (const v of m.verde) poli(v.p, v.terra ? '#208' : '#00f');
+    // nei cortili e nei giardini chiusi l'erba sta attorno agli alberi
+    const K = m.chiome || [], tondo = (i, r) => { c.beginPath(); c.arc((K[i] / 10 - w.x0) * S, (K[i + 1] / 10 - w.z0) * S, r * S, 0, 7); c.fillStyle = '#00f'; c.fill(); }; for (let i = 0; i < K.length; i += 4) { const q = w.i(K[i] / 10, K[i + 1] / 10); if (q >= 0 && !w.via[q]) tondo(i, 3.2 + K[i + 2] * .12); }
     const ord = { footway: 0, path: 0, cycleway: 1, steps: 1, service: 2, pedestrian: 3 };
     const strade = [...vie].sort((a, b) => (ord[a.c] ?? 4) - (ord[b.c] ?? 4));
     const linea = (s, l, f) => { c.beginPath(); this.traccia(c, s.p, false, S); c.lineWidth = l * S; c.strokeStyle = f; c.stroke(); };
     for (const s of strade) if (!/footway|path|cycleway|steps/.test(s.c)) linea(s, s.l + 2.6, '#000'); // marciapiedi in pietra
     for (const p of m.piazze) poli(p.p, COL[p.s]);
     for (const s of strade) if (!s.x) linea(s, s.l, COL[s.s]);
+    for (let i = 0; i < K.length; i += 4) { const q = w.i(K[i] / 10, K[i + 1] / 10); if (q >= 0 && w.via[q]) tondo(i, .8); } // aiuola al piede degli alberi di strada
     // le "trottatoie": due strisce di lastre nel ciottolato, come nelle contrade
     for (const s of strade) if (s.s === 1 && s.l >= 3.5 && s.l < 9) for (const o of [-.75, .75]) {
       c.beginPath(); s.p.forEach((q, i) => { const a = s.p[Math.max(0, i - 1)], b = s.p[Math.min(s.p.length - 1, i + 1)], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; c[i ? 'lineTo' : 'moveTo']((q[0] - (b[1] - a[1]) / L * o - w.x0) * S, (q[1] + (b[0] - a[0]) / L * o - w.z0) * S); });
@@ -117,6 +121,7 @@ export class Citta {
     for (const s of strade) { k.beginPath(); this.traccia(k, s.p, false, 1); k.lineWidth = s.l; k.strokeStyle = '#e9dfc6'; k.stroke(); }
     for (const p of m.piazze) { k.beginPath(); this.traccia(k, p.p, true, 1); k.fillStyle = '#e9dfc6'; k.fill(); }
     for (const e of case_) { k.beginPath(); this.traccia(k, e.p, true, 1); for (const b of e.b || []) this.traccia(k, b, true, 1); k.fillStyle = e.t === 'chiesa' ? '#7a3b32' : e.m ? '#5a3a30' : '#4b443b'; k.fill('evenodd'); }
+    if (m.stadio && !m.stadio.via) for (const s of m.stadio.solidi) { k.beginPath(); this.traccia(k, s.p, true, 1); k.fillStyle = '#3f5f8f'; k.fill(); }
     for (const s of strade) if (s.g) { k.beginPath(); this.traccia(k, s.p, false, 1); k.lineWidth = 2.5; k.strokeStyle = '#b9ad92'; k.stroke(); }
     k.strokeStyle = '#3a342c'; k.lineWidth = 3; for (const r of [w.cinta, w.mastio]) if (r.length) { k.beginPath(); this.traccia(k, r, true, 1); k.stroke(); } for (const q of m.muri) { k.beginPath(); this.traccia(k, q.p, false, 1); k.lineWidth = q.m ? 2.5 : 1; k.stroke(); }
   }
@@ -303,7 +308,7 @@ ${MURO}
     }
     this.scatole(sc, this.pietra);
   }
-  dettagli(v) { uni.uDett.value = v; for (const o of this.fini || []) o.visible = v > 0; }
+  dettagli(v) { uni.uDett.value = v; if (this.verde) this.verde.liv = v; for (const o of this.fini || []) o.visible = v > 0; }
   // Fa sparire (o rimette) alcuni edifici della mappa: serve alle epoche in cui non c'erano ancora
   togli(lista) {
     for (const [g, inizi] of this.pezzi) { const p = g.attributes.position; for (const [i, v] of g.userData.via || []) p.array.set(v, i); g.userData.via = []; for (const n of lista) { const a = inizi[n], b = inizi[n + 1] ?? p.array.length; if (b > a) { g.userData.via.push([a, p.array.slice(a, b)]); p.array.fill(0, a, b); } } p.needsUpdate = true; }
@@ -357,15 +362,7 @@ ${MURO}
     this.auto = this.scatole(au, materiale({}, { taglio: false })); const pali = this.scatole(sc, materiale({}, { taglio: false }));
     const luci = this.scatole(lum, materiale({}, { taglio: false, luce: 'totalEmissiveRadiance+=diffuseColor.rgb*(.15+1.6*uNotte);' }), 0);
     this.lampioni = [pali, luci];
-    // alberi veri di OSM + boschi e giardini riempiti con criterio (mai sui vialetti)
-    const alb = m.alberi.filter(p => w.g[w.i(...p)] !== 1).map(p => [...p, 1]);
-    for (const v of m.verde) { let a = 1e9, b = -1e9, c = 1e9, d = -1e9; for (const p of v.p) { a = Math.min(a, p[0]); b = Math.max(b, p[0]); c = Math.min(c, p[1]); d = Math.max(d, p[1]); } const passo = v.bosco ? 6.5 : 11;
-      for (let z = c; z < d; z += passo) for (let x = a; x < b; x += passo) { const X = x + (hash(++k) - .5) * passo, Z = z + (hash(k * 3 + 1) - .5) * passo; if (hash(k * 7) < .35 || w.i(X, Z) < 0 || w.via[w.i(X, Z)] || w.g[w.i(X, Z)] === 1) continue; let den = false; for (let i = 0, j = v.p.length - 1; i < v.p.length; j = i++) if ((v.p[i][1] > Z) !== (v.p[j][1] > Z) && X < (v.p[j][0] - v.p[i][0]) * (Z - v.p[i][1]) / (v.p[j][1] - v.p[i][1]) + v.p[i][0]) den = !den; if (den) alb.push([X, Z, .7 + hash(k * 11) * .5]); } }
-    const matA = materiale({}, { chioma: 'foglie', colore: 'diffuseColor.rgb*=.6+.7*rum(vMondo.xz*2.3+vMondo.y);' }), o = new T.Object3D(), C = new T.Color();
-    const tr = new T.InstancedMesh(new T.CylinderGeometry(.16, .26, 3, 5), matA, alb.length), ch = new T.InstancedMesh(new T.IcosahedronGeometry(1, 1), matA, alb.length * 2);
-    this.alberi = [tr, ch]; alb.forEach(([x, z, s], i) => { const y = q(x, z), cip = hash(i * 5) < .2; o.rotation.set(0, hash(i) * 6, 0); o.position.set(x, y + 1.4, z); o.scale.set(s, 1, s); o.updateMatrix(); tr.setMatrixAt(i, o.matrix); tr.setColorAt(i, C.set('#4a3a2a'));
-      for (const j of [0, 1]) { if (cip) { o.position.set(x, y + 3.2 + j * 2, z); o.scale.set(1.1 - j * .4, 3 - j, 1.1 - j * .4); } else { o.position.set(x + (j ? .9 : -.3) * s, y + 3.8 + j * .8, z + (j ? .5 : -.2) * s); o.scale.setScalar((2.1 - j * .6) * s); } o.updateMatrix(); ch.setMatrixAt(i * 2 + j, o.matrix); ch.setColorAt(i * 2 + j, C.set(cip ? '#24402a' : ['#4f6b2c', '#5f7a33', '#40602c'][i % 3])); } });
-    for (const M of [tr, ch]) { M.frustumCulled = false; this.add(M, 3); }
+    this.verde = new Verde(this); this.gruppo.add(this.verde.gruppo);
   }
   monumenti() {
     const mat = (c, taglio = true) => materiale({ color: c, side: T.DoubleSide }, { taglio }), piombo = mat('#6f7d7b'), marmo = mat('#ddd6c6'), bronzo = mat('#3f5248'), cotto = materiale({ color: '#8d5f49', side: T.DoubleSide }, { colore: this.colPietra });

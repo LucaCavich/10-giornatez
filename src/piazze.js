@@ -1,8 +1,8 @@
 // Le piazze di Brescia costruite pezzo per pezzo: portici, cornici, colonne e finestre in vero rilievo,
 // con proporzioni prese dalle foto (dati/facciate/CREDITI.md). Tutto finisce in un'unica mesh.
 import * as T from 'three';
-import { METRO_VITTORIA, RAMPA } from './piazze-dati.js?my1lxpcd';
-import { sanFaustino } from './sanfaustino.js?my1lxpcd';
+import { METRO_VITTORIA, RAMPA, FONTANA, CENTRO_FONTANA, ARENGARIO, allarga } from './piazze-dati.js?my1vsq4z';
+import { sanFaustino } from './sanfaustino.js?my1vsq4z';
 const MAT = { marmo: 0, mattone: 1, ceppo: 2, sasso: 3, conci: 4, intonaco: 5, vetro: 6, tapparella: 7, persiana: 8, vetrina: 9, metallo: 10, buio: 11, rame: 12, piombo: 13, poste: 14, legno: 15, griglia: 16, tegole: 17, soffitto: 18, cristallo: 19 };
 const LETTERE = { A: '75755', V: '55552', U: '55557', P: '75744', O: '75557', S: '74717', T: '72222', E: '74647', L: '44447', G: '74557', R: '75765', F: '74644', I: '22222', C: '74447', M: '57755', N: '57755' };
 const BIANCO = '#e6e0d2', MARMO = '#dcd6c8', GRIGIO = '#a9a79f', CEPPO = '#a08f78', ROSSO = '#6a3029', VERDE = '#2f5a48';
@@ -139,9 +139,18 @@ export class Cantiere {
       for (const [x, z, l, p] of [[-168, 70, 7, 11], [-170.5, 92, 7, 11], [-173, 114, 7, 11], [-175.5, 136, 6, 9]]) grata(x, z, l, p, .11);
       this.scala(METRO_VITTORIA, 1); this.scala(RAMPA, 0);
       const [mx, mz] = [-202.2, 53.6], my = q(mx, mz); f = this.lato([mx, mz], [mx + 1.3, mz + .1], my, false); f.box(0, 1.3, 0, 4.4, -.14, .14, 'intonaco', '#1f4f9c', 1); f.box(0, 1.3, 3.2, 4.4, -.16, .16, 'intonaco', '#2f7fd0', 1); f.scritta(.35, 3.5, .62, 'M', '#ffffff', .12); // il totem della metro
-      this.parte('novecento'); const [ax, az] = [-148.2, 66], ay = q(ax, az); this.rotondo(ax, az, [[1.7, ay], [1.7, ay + .4], [.75, ay + .4], [.75, ay + 1.5], [2.1, ay + 1.7], [2.2, ay + 3.5], [2.3, ay + 3.7], [1.9, ay + 3.7], [1.9, ay + 1.8], [0, ay + 1.8]], 'marmo', '#c08d78', 20); // l'arengario di Maraini
-      const [sx, sz] = [-183.4, 107.6], sy = q(sx, sz); F = this.volume([sx - 1.2, sz - 1.2], [sx - 1.2, sz + 1.2], -2.4, sy); this.rotondo(sx, sz, [[2.2, sy], [2.2, sy + .7], [1.3, sy + .7], [1.3, sy + 2.2], [0, sy + 2.2]], 'marmo', '#d2cbbb', 4); this.parte('oggi').statua(sx, sy + 2.2, sz, 5.4, '#33363a', 'rame'); this.parte('novecento');
+      this.parte('novecento'); const [ax, az] = ARENGARIO, ay = q(ax, az); this.rotondo(ax, az, [[1.7, ay], [1.7, ay + .4], [.75, ay + .4], [.75, ay + 1.5], [2.1, ay + 1.7], [2.2, ay + 3.5], [2.3, ay + 3.7], [1.9, ay + 3.7], [1.9, ay + 1.8], [0, ay + 1.8]], 'marmo', '#c08d78', 20); // l'arengario di Maraini
+      const [sx, sz] = CENTRO_FONTANA, sy = q(sx, sz); this.vasca(FONTANA, CENTRO_FONTANA, sy); F = this.volume([sx - 1.2, sz - 1.2], [sx - 1.2, sz + 1.2], -2.4, sy); this.rotondo(sx, sz, [[2.2, sy], [2.2, sy + 1.25], [1.35, sy + 1.25], [1.35, sy + 2.2], [0, sy + 2.2]], 'marmo', '#d2cbbb', 4); this.parte('oggi').statua(sx, sy + 2.2, sz, 5.4, '#33363a', 'rame'); this.parte('novecento');
       for (let i = 0; i < 12; i++) for (const [x0, z0] of [[-157.4, 82], [-179.8, 78]]) { const z = z0 + i * 5.4, x = x0 - (z - z0) * .125, c = w.i(x, z); if (c < 0 || w.g[c]) continue; const y = q(x, z); this.rotondo(x, z, [[.2, y], [.17, y + .7], [.21, y + .75], [.12, y + .95], [0, y + 1]], 'marmo', '#d9d3c5', 7); }
+    }
+  }
+  // vasca bassa: zoccolo, bordo largo da sedersi, acqua dentro
+  vasca(P, C, y) {
+    const D = allarga(P, C, -.75), Z = allarga(P, C, .25), N = P.length, su = [0, 1, 0], p = (q, h) => [q[0], y + h, q[1]];
+    for (let i = 0; i < N; i++) {
+      const j = (i + 1) % N, L = Math.hypot(P[j][0] - P[i][0], P[j][1] - P[i][1]), mx = (P[i][0] + P[j][0]) / 2 - C[0], mz = (P[i][1] + P[j][1]) / 2 - C[1], M = Math.hypot(mx, mz), n = [mx / M, 0, mz / M], uv = h => [[0, 0], [L, 0], [L, h], [0, h]], Q = (A, a, B, b, nn, col, h) => this.quad([p(A[i], a), p(A[j], a), p(B[j], b), p(B[i], b)], nn, MAT.marmo, col, uv(h));
+      Q(Z, -.5, Z, .14, n, '#bdb5a4', .64); Q(Z, .14, P, .14, su, '#cfc8b8', .25); Q(P, .14, P, .58, n, '#d9d3c5', .44); Q(P, .58, D, .58, su, '#e6e0d3', .75); Q(D, .1, D, .58, n.map(v => -v), '#a9a294', .48);
+      this.tri([p(C, .4), p(D[i], .4), p(D[j], .4)], su, MAT.vetro, '#6f9aa0', [[0, 0], [L, 0], [L, L]]);
     }
   }
   scala({ a, b, l }, metro) { // apertura nel suolo con pareti, gradini o rampa e parapetto di vetro; il terreno lì è bucato dallo shader

@@ -1,10 +1,11 @@
 // Simulazione completa della partita. Non conosce la grafica: gira uguale nel browser e nei test.
-import { Campo } from './mondo.js?my1lxpcd';
-import { CIVILI, FURIA, PRESIDIO, REGISTA, SOS, BANDE, ARMI, BARRICATE, DIFESE, PREMI, DIFFICOLTA, PERSONAGGI, PIATTI, TEMPO_SCELTA, MAX_NEMICI } from './regole.js?my1lxpcd';
-import { SCENARI } from './scenari.js?my1lxpcd';
-import { doti, vesti } from './guardaroba.js?my1lxpcd';
-import { attratto, forse, passoPoteri, poteriVuoti, usaPotere } from './poteri.js?my1lxpcd';
-import { Scuola } from './scuola.js?my1lxpcd';
+import { Campo } from './mondo.js?my1vsq4z';
+import { TEMPO_TG } from './telerutto.js?my1vsq4z';
+import { CIVILI, FURIA, PRESIDIO, REGISTA, SOS, BANDE, ARMI, BARRICATE, DIFESE, PREMI, DIFFICOLTA, PERSONAGGI, PIATTI, TEMPO_SCELTA, MAX_NEMICI } from './regole.js?my1vsq4z';
+import { SCENARI } from './scenari.js?my1vsq4z';
+import { doti, vesti } from './guardaroba.js?my1vsq4z';
+import { attratto, forse, passoPoteri, poteriVuoti, usaPotere } from './poteri.js?my1vsq4z';
+import { Scuola } from './scuola.js?my1vsq4z';
 
 export const DT = 1 / 30;
 const H2 = 3; // lato (m) delle caselle usate per cercare i vicini
@@ -109,7 +110,7 @@ export class Sim {
     if (this.giorno === this.sc.giornate.length - 1) { return this.epilogo(); }
     const p = [...PREMI], s = [];
     while (s.length < 3) s.push(p.splice(Math.floor(this.rnd() * p.length), 1)[0]);
-    this.scelte = s; this.tScelta = TEMPO_SCELTA; this.fase = 'scelta'; for (const g of this.gio) g.voto = -1; this.ev('scelta', {});
+    this.scelte = s; this.tScelta = TEMPO_TG + TEMPO_SCELTA; this.fase = 'scelta'; for (const g of this.gio) g.voto = -1; this.ev('scelta', {});
   }
   // Fine dell'ultima giornata: si vince, a meno che lo scenario non chiedesse altro
   epilogo() {
@@ -352,7 +353,8 @@ export class Sim {
     return [x + sx * L, z + sz * L, !!hit];
   }
   attorno(x, z, f, griglia = this.casella) { const a = Math.floor(x / H2), b = Math.floor(z / H2); for (let j = b - 1; j <= b + 1; j++) for (let i = a - 1; i <= a + 1; i++) { const l = griglia.get(i * 4096 + j); if (l) for (const n of l) f(n); } }
-  muovi(e, dx, dz) { const w = this.w; if (w.libero(e.x + dx, e.z)) e.x += dx; if (w.libero(e.x, e.z + dz)) e.z += dz; }
+  muovi(e, dx, dz) { const w = this.w; if (e.idP && !w.libero(e.x, e.z)) { const c = w.vicino(e.x, e.z, 12); if (c >= 0) { e.x = w.cx(c); e.z = w.cz(c); } return; } // un giocatore finito dentro un ostacolo ne esce da solo
+    if (w.libero(e.x + dx, e.z)) e.x += dx; if (w.libero(e.x, e.z + dz)) e.z += dz; }
   segui(e, campo, v) { // direzione lungo il campo di flusso; ritorna la barricata che blocca, se c'è
     const c = this.w.i(e.x, e.z), n = campo.prossima(c); if (n < 0) return 0;
     const X = this.w.cx(n) - e.x, Z = this.w.cz(n) - e.z, L = Math.hypot(X, Z) || 1; e.vx = X / L * v; e.vz = Z / L * v;

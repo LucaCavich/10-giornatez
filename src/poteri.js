@@ -1,5 +1,5 @@
 // Power-up: cadono ogni tanto dagli zombie battuti (sempre dai capi) e restano a terra pochi secondi.
-import { Campo } from './mondo.js?my1lxpcd';
+import { Campo } from './mondo.js?my1vsq4z';
 export const POTERI = [
   { id: 'ruggito', nome: 'Ruggito della Leonessa', desc: 'chi ti sta attorno vola via', colore: '#ffb02e' },
   { id: 'pegol', nome: 'Rintocco del Pégol', desc: 'gli zombie rallentano per 9 secondi', colore: '#7fc4ff', durata: 9 },
