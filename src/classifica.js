@@ -1,7 +1,7 @@
 // Classifica: sempre salvata sul dispositivo; se c'è il servizio condiviso, anche lì. In più, le sfide via link.
-import { CLASSIFICA } from './config.js?my2ao2xg';
-import { SCENARI } from './scenari.js?my2ao2xg';
-import { DIFFICOLTA, PERSONAGGI } from './regole.js?my2ao2xg';
+import { CLASSIFICA } from './config.js?my2ddvut';
+import { SCENARI } from './scenari.js?my2ddvut';
+import { DIFFICOLTA, PERSONAGGI } from './regole.js?my2ddvut';
 
 const CHIAVE = 'giornatez-classifica', URL_ = new URLSearchParams(location.search).get('classifica') === 'prova' && ['127.0.0.1', 'localhost'].includes(location.hostname) ? 'http://127.0.0.1:5860' : CLASSIFICA;
 export const condivisa = !!URL_;
@@ -13,6 +13,12 @@ export const nome = v => v === undefined ? leggi('giornatez-nome') || '' : scriv
 const chiedi = async (via, opz) => { const r = await fetch(URL_ + via, { ...opz, signal: AbortSignal.timeout(6000) }), j = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(j.errore || 'servizio non raggiungibile'), { stato: r.status }); return j; };
 // La chiave di questo dispositivo: nasce qui a caso, prova che il nickname è tuo e nel servizio ne resta solo l'impronta
 const chiave = () => { let k = leggi('giornatez-chiave'); if (!/^[0-9a-f]{64}$/.test(k || '')) scrivi('giornatez-chiave', k = [...crypto.getRandomValues(new Uint8Array(32))].map(b => b.toString(16).padStart(2, '0')).join('')); return k; };
+// Contatore anonimo: dice al servizio solo "aperto", "partita iniziata" o "finita" e in che modalità. Non parte dal PC di sviluppo né con ?nonconto
+const contabile = !!URL_ && !new URLSearchParams(location.search).has('nonconto') && (!['127.0.0.1', 'localhost'].includes(location.hostname) || URL_ !== CLASSIFICA);
+export function conta(e, m) {
+  if (!contabile) return; if (e === 'apertura') try { if (sessionStorage.getItem('giornatez-aperto')) return; sessionStorage.setItem('giornatez-aperto', '1'); } catch { /* si conta lo stesso */ }
+  fetch(URL_ + '/conta', { method: 'POST', body: JSON.stringify({ e, m }), keepalive: true }).catch(() => {}); // testo semplice: una richiesta sola
+}
 const manda = (via, j) => chiedi(via, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...j, chiave: chiave() }) });
 export const mio = n => !!n && leggi('giornatez-registrato') === n;
 // Registra il nickname su questo dispositivo. Se il servizio non risponde si gioca lo stesso: { ok, dove } oppure { errore }

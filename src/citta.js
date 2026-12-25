@@ -1,12 +1,12 @@
 // Costruisce Brescia in 3D dai dati della mappa. Facciate, tetti e selciati sono disegnati dagli shader:
 // nessuna immagine presa da Google o da altri servizi.
 import * as T from 'three';
-import { Verde } from './verde.js?my2ao2xg';
-import { hash, RIONI } from './mondo.js?my2ao2xg';
-import { Cantiere, MATERIA } from './piazze.js?my2ao2xg';
-import { ALTEZZE } from './sanfaustino.js?my2ao2xg';
-import { MURO, TESTA, famiglia, griglia, h21, insegne, quanto, spezza, tinta } from './stili.js?my2ao2xg';
-import { PORTICI, fascia, METRO_VITTORIA, RAMPA } from './piazze-dati.js?my2ao2xg';
+import { Verde } from './verde.js?my2ddvut';
+import { hash, RIONI } from './mondo.js?my2ddvut';
+import { Cantiere, MATERIA } from './piazze.js?my2ddvut';
+import { ALTEZZE } from './sanfaustino.js?my2ddvut';
+import { MURO, TESTA, famiglia, griglia, h21, insegne, quanto, spezza, tinta } from './stili.js?my2ddvut';
+import { PORTICI, fascia, METRO_VITTORIA, RAMPA } from './piazze-dati.js?my2ddvut';
 
 function strisciaVuota() { const t = new T.DataArrayTexture(new Uint8Array(7 * 4).fill(148), 1, 1, 7); t.needsUpdate = true; return t; }
 // Grana fotografica dei muri (dati/materiali.webp, Poly Haven CC0): 0 intonaco, 1 mattoni, 2 sassi, 3 conci, 4 marmo e granito, 5 coppi, 6 ciottoli

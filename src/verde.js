@@ -1,6 +1,6 @@
 // Il verde vero: alberi rilevati dal satellite e da OpenStreetMap, siepi, inferriate, muretti, cancelli, panchine.
 // Gli alberi stanno in riquadri: vicino chiome a ciuffi, lontano una sagoma semplice, e quelli fuori vista non si disegnano.
-import * as T from 'three'; import { materiale, uni } from './citta.js?my2ao2xg'; import { hash } from './mondo.js?my2ao2xg';
+import * as T from 'three'; import { materiale, uni } from './citta.js?my2ddvut'; import { hash } from './mondo.js?my2ddvut';
 const LATO = 60, VICINO = 62;
 const CHIOMA = `if(vFoglia>.5){ vec3 q=vMondo; float d=length(vViewPosition), g=fine(q.xz+q.y*.5,.3), n=(rum(q.xz*4.6)+rum(q.xy*4.6+7.3)+rum(q.zy*4.6+3.1))/3., m=(rum(q.xz*1.3)+rum(q.xy*1.3+5.)+rum(q.zy*1.3+9.))/3., vic=1.-smoothstep(26.,60.,d); n=mix(.5,clamp((n-.5)*2.1+.5,0.,1.),g); m=clamp((m-.5)*1.7+.5,0.,1.);
   float orlo=abs(dot(normalize(vNormal),normalize(vViewPosition))); if(vic>0.&&orlo<.5*vic&&n>.36+orlo*.9) discard; // l'orlo della chioma è frastagliato

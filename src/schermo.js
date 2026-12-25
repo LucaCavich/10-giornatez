@@ -1,5 +1,5 @@
 // L'invito a giocare a tutto schermo: solo su telefono e tablet, e solo se lo schermo non è già intero.
-import { TOCCO } from './tocco.js?my2ao2xg';
+import { TOCCO } from './tocco.js?my2ddvut';
 const U = navigator.userAgent, APPLE = /iPhone|iPod|iPad/.test(U), DENTRO = (/Instagram/.test(U) && 'Instagram') || (/FBAN|FBAV|FB_IAB/.test(U) && 'Facebook') || (/musical_ly|TikTok|BytedanceWebview/i.test(U) && 'TikTok') || '';
 export const pieno = () => !!(document.fullscreenElement || document.webkitFullscreenElement || navigator.standalone || matchMedia('(display-mode:fullscreen),(display-mode:standalone)').matches);
 const puo = () => !!(document.fullscreenEnabled || document.webkitFullscreenEnabled), MAI = 'giornatez-schermo';

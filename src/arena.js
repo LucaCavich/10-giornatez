@@ -2,10 +2,10 @@
 //   fame     dodici concorrenti, uno solo resta in piedi; la nebbia stringe il campo
 //   ondate   zombie a ondate sempre più grosse, dentro lo stesso campo
 // Non conosce la grafica (quella sta in campo.js): gira uguale nel browser e nelle prove.
-import { passoPoteri } from './poteri.js?my2ao2xg';
-import { Sim, DT } from './sim.js?my2ao2xg';
-import { ARMI, PIATTI } from './regole.js?my2ao2xg';
-import { CELLA } from './mondo.js?my2ao2xg';
+import { passoPoteri } from './poteri.js?my2ddvut';
+import { Sim, DT } from './sim.js?my2ddvut';
+import { ARMI, PIATTI } from './regole.js?my2ddvut';
+import { CELLA } from './mondo.js?my2ddvut';
 
 // Il campo: centro, metà larghezza e metà lunghezza, allineato alla piazza
 export const CAMPO = { x: -165, z: 104, U: 23, V: 46, a: .124 };

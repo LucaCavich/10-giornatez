@@ -1,6 +1,6 @@
 // Correzioni alla mappa per le piazze, usate sia dalla simulazione sia dalla grafica (niente three qui dentro).
 // Le altezze sono stimate dalle foto elencate in dati/facciate/CREDITI.md.
-import { ritoccaForo } from './foro-dati.js?my2ao2xg';
+import { ritoccaForo } from './foro-dati.js?my2ddvut';
 const ALTEZZE = { 643: 22, 645: 20, 644: 9.6, 642: 9.6, 1042: 9.6, 1430: 9.6, 1040: 9.6, 62: 10.6, 1043: 10.6, 314: 17.4, 1047: 17.4, 1046: 17.4, 1041: 17.4, 68: 21, 270: 23, 756: 17, 758: 17.5, 282: 17, 1428: 8.4, 455: 17, 76: 21.4, 41: 16.4, 740: 16.4, 1337: 16.4, 351: 17.6, 732: 17.6, 744: 16, 737: 16, 747: 17.6, 1440: 14.4, 73: 22, 74: 8.4 };
 // Portici percorribili: dal punto A al punto B lungo la facciata (l'esterno è a sinistra andando da A a B), profondità in metri
 export const PORTICI = [

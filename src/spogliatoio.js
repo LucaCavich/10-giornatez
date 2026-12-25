@@ -1,8 +1,8 @@
 // Lo spogliatoio: si crea il proprio personaggio e si vede cosa resta da sbloccare.
-import { ABITI, aperto, CAMPI, CHIOME, CORPI, OGGETTI, PELLI, quanti, sbloccabili, sbloccati, STOFFE, TAGLI, TESTE, vesti, VISI } from './guardaroba.js?my2ao2xg';
-import { PERSONAGGI } from './regole.js?my2ao2xg';
-import { progressi, salvaProfilo } from './profilo.js?my2ao2xg';
-import { condivisa, esc, mio, nome, pulisci, registra } from './classifica.js?my2ao2xg';
+import { ABITI, aperto, CAMPI, CHIOME, CORPI, OGGETTI, PELLI, quanti, sbloccabili, sbloccati, STOFFE, TAGLI, TESTE, vesti, VISI } from './guardaroba.js?my2ddvut';
+import { PERSONAGGI } from './regole.js?my2ddvut';
+import { progressi, salvaProfilo } from './profilo.js?my2ddvut';
+import { condivisa, esc, mio, nome, pulisci, registra } from './classifica.js?my2ddvut';
 const $ = id => document.getElementById(id), I = k => CAMPI.indexOf(k);
 export const NUOVO = () => ({ base: 'juan', asp: [1, 2, 0, 1, 0, 10, 1, 15, 0, 0], ogg: 0, attivo: true });
 let scheda = 'aspetto';

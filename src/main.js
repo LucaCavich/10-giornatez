@@ -1,36 +1,36 @@
 import * as T from 'three';
-import { Mondo } from './mondo.js?my2ao2xg';
-import { Sim, DT } from './sim.js?my2ao2xg';
-import { Bot } from './bot.js?my2ao2xg';
-import { Citta, uni, caricaMateriali } from './citta.js?my2ao2xg';
-import { Attori, TINTE } from './attori.js?my2ao2xg';
-import { Tocco, TOCCO, inPiedi, schermoIntero as intero } from './tocco.js?my2ao2xg';
-import { accendi, muto, suona } from './suoni.js?my2ao2xg';
-import { TeleRutto, FACCE, UMORE, TEMPO_TG, pezzo, inizio } from './telerutto.js?my2ao2xg';
-import { CIVILI, TEMPO_SCELTA, ARMI, BANDE, BARRICATE, DIFESE, DIFFICOLTA, PERSONAGGI, RACCONTI } from './regole.js?my2ao2xg';
-import { Opzioni } from './opzioni.js?my2ao2xg';
-import { ottica, Vista } from './vista.js?my2ao2xg';
-import { Sotto } from './sotto.js?my2ao2xg';
-import { Santuario, TESTI } from './santuario.js?my2ao2xg';
-import { PORTA } from './foro-dati.js?my2ao2xg';
-import { LEZIONI } from './scuola.js?my2ao2xg';
-import { RELIQUIA, RELIQUIE } from './reliquie.js?my2ao2xg';
-import { bravo, codiceBuono, Rete } from './rete.js?my2ao2xg';
-import { GARE, ORDINE, SCENARI } from './scenari.js?my2ao2xg';
-import { condivisa, esc, linkSfida, migliori, nome, pulisci, reclama, registra, riga, salva, sfida, tesori } from './classifica.js?my2ao2xg';
-import { Clima } from './clima.js?my2ao2xg';
-import { Arena, BotArena, CAMPO, Duello, RIPARI, SFIDANTI, Sfidante, nelMondo } from './arena.js?my2ao2xg';
-import { CampoGara } from './campo.js?my2ao2xg';
-import { EPOCHE, Passeggiata } from './tempo.js?my2ao2xg';
-import { CENTRO, FOTO, FUORI, MAPPE, SUOLO, TUTTI } from './luoghi.js?my2ao2xg';
-import { fotoAerea, indice, Trasloco } from './zone.js?my2ao2xg';
-import { Epoche } from './epoche.js?my2ao2xg';
-import { vesti } from './guardaroba.js?my2ao2xg';
-import { POTERI } from './poteri.js?my2ao2xg';
-import { profilo, registraPartita, salvaProfilo, giocabili, scopri } from './profilo.js?my2ao2xg';
-import { NUOVO, novita, spogliatoio } from './spogliatoio.js?my2ao2xg';
-import { Addobbi, AUGURI, eNatale } from './natale.js?my2ao2xg';
-import { invito, pieno } from './schermo.js?my2ao2xg';
+import { Mondo } from './mondo.js?my2ddvut';
+import { Sim, DT } from './sim.js?my2ddvut';
+import { Bot } from './bot.js?my2ddvut';
+import { Citta, uni, caricaMateriali } from './citta.js?my2ddvut';
+import { Attori, TINTE } from './attori.js?my2ddvut';
+import { Tocco, TOCCO, inPiedi, schermoIntero as intero } from './tocco.js?my2ddvut';
+import { accendi, muto, suona } from './suoni.js?my2ddvut';
+import { TeleRutto, FACCE, UMORE, TEMPO_TG, pezzo, inizio } from './telerutto.js?my2ddvut';
+import { CIVILI, TEMPO_SCELTA, ARMI, BANDE, BARRICATE, DIFESE, DIFFICOLTA, PERSONAGGI, RACCONTI } from './regole.js?my2ddvut';
+import { Opzioni } from './opzioni.js?my2ddvut';
+import { ottica, Vista } from './vista.js?my2ddvut';
+import { Sotto } from './sotto.js?my2ddvut';
+import { Santuario, TESTI } from './santuario.js?my2ddvut';
+import { PORTA } from './foro-dati.js?my2ddvut';
+import { LEZIONI } from './scuola.js?my2ddvut';
+import { RELIQUIA, RELIQUIE } from './reliquie.js?my2ddvut';
+import { bravo, codiceBuono, Rete } from './rete.js?my2ddvut';
+import { GARE, ORDINE, SCENARI } from './scenari.js?my2ddvut';
+import { conta, condivisa, esc, linkSfida, migliori, nome, pulisci, reclama, registra, riga, salva, sfida, tesori } from './classifica.js?my2ddvut';
+import { Clima } from './clima.js?my2ddvut';
+import { Arena, BotArena, CAMPO, Duello, RIPARI, SFIDANTI, Sfidante, nelMondo } from './arena.js?my2ddvut';
+import { CampoGara } from './campo.js?my2ddvut';
+import { EPOCHE, Passeggiata } from './tempo.js?my2ddvut';
+import { CENTRO, FOTO, FUORI, MAPPE, SUOLO, TUTTI } from './luoghi.js?my2ddvut';
+import { fotoAerea, indice, Trasloco } from './zone.js?my2ddvut';
+import { Epoche } from './epoche.js?my2ddvut';
+import { vesti } from './guardaroba.js?my2ddvut';
+import { POTERI } from './poteri.js?my2ddvut';
+import { profilo, registraPartita, salvaProfilo, giocabili, scopri } from './profilo.js?my2ddvut';
+import { NUOVO, novita, spogliatoio } from './spogliatoio.js?my2ddvut';
+import { Addobbi, AUGURI, eNatale } from './natale.js?my2ddvut';
+import { invito, pieno } from './schermo.js?my2ddvut';
 
 const $ = id => document.getElementById(id), Q = new URLSearchParams(location.search), foglio = $('foglio');
 const CREDITI = 'Facciate da foto su Wikimedia Commons: Torre dell\'Orologio di Gianluca Cogoli (CC BY 3.0), Santa Maria dei Miracoli di Allan Parsons (CC BY 2.0), Torre della Pallata di Photo2023 (CC BY 4.0), raddrizzate e ritagliate.';
@@ -106,7 +106,7 @@ const PAGINE = {
   <div class="riga"><div class="seg">${Object.entries(DIFFICOLTA).map(([k, d]) => `<button data-d="${k}" class="${k === diff ? 'on' : ''}">${d.nome}</button>`).join('')}</div><span>${rec ? `Il tuo record: ${rec.punti.toLocaleString('it')} punti` : ''}</span><button class="via" id="gioca">${X.modo === 'asino' ? 'In cammino' : inGara() ? 'In campo' : 'Alle barricate'}</button></div>`; },
   passeggio: () => `${testata(SCENARI.passeggiata.nome)}<p>${SCENARI.passeggiata.intro}</p><h2>Da che anno parti</h2><div class="anni">${EPOCHE.map(e => `<button data-y="${e.anno}" class="${e.anno === annoP ? 'on' : ''}"><strong>${e.anno}</strong><small>${e.titolo}</small></button>`).join('')}</div><div class="riga"><span></span><button class="via" id="gioca">A passeggio</button></div>`,
   altro: () => `${testata('Guida, opzioni e crediti')}<div class="porte lista"><button id="mGuida"><b>Come si gioca</b><small>Obiettivi, risorse e comandi.</small></button><button id="mScuola"><b>Addestramento</b><small>12 lezioni brevi, cinque minuti, nessuna fretta.</small></button><button id="mIo"><b>Il tuo personaggio</b><small>Volto, vestiti e abiti da sbloccare.</small></button><button id="mTes"><b>Oggetti nascosti e foto d'epoca</b><small>Dodici oggetti unici da trovare in città.</small></button><button id="mOpz"><b>Grafica e visuale</b><small>Qualità, prima persona, verso del telefono.</small></button>${TOCCO && !pieno() ? '<button id="mPieno"><b>Schermo intero</b><small>Come togliere le barre del browser.</small></button>' : ''}</div><h2>Crediti</h2>
-  <p class="fonte">TELE RUTTO è una parodia, senza legami con emittenti vere. Mappa © OpenStreetMap contributors (ODbL). Quote: Terrain Tiles, AWS Open Data. Alberi: Canopy Height Maps v2, Meta e World Resources Institute (CC BY 4.0, immagini © 2016 Vantor), rielaborati. Foto aerea 1975 e uso del suolo 1954: Regione Lombardia, CC BY 4.0, rielaborati; quali case c'erano è una stima nostra. ${CREDITI} Personaggi e notiziario sono inventati.</p>`,
+  <p class="fonte">TELE RUTTO è una parodia, senza legami con emittenti vere. Mappa © OpenStreetMap contributors (ODbL). Quote: Terrain Tiles, AWS Open Data. Alberi: Canopy Height Maps v2, Meta e World Resources Institute (CC BY 4.0, immagini © 2016 Vantor), rielaborati. Foto aerea 1975 e uso del suolo 1954: Regione Lombardia, CC BY 4.0, rielaborati; quali case c'erano è una stima nostra. ${CREDITI} Personaggi e notiziario sono inventati. Contiamo quante volte si apre il gioco e quante partite si giocano: solo totali per giorno, senza cookie e senza sapere chi sei.</p>`,
 };
 const testata = t => `<div class="testa"><h1>${t}</h1><button class="link" id="chiudi">Indietro</button></div>`;
 function menu(p) {
@@ -154,14 +154,16 @@ function inizia() {
   schermoIntero(); prepara(new (sc === 'passeggiata' ? Passeggiata : inGara() ? Arena : Sim)(mondo, { anno: annoP, posto: CENTRO[Q.get('posto')] ? Q.get('posto') : undefined, difficolta: diff, personaggio: pg, aspetto: mioAsp(), oggetto: oggettoOra(), scenario: sc, seme: seme = gara?.seme || +Q.get('seme') || (Date.now() & 0xffffff) || 1 }));
   if (sc === 'passeggiata' && FUORI[Q.get('posto')] && !linkUsato) { linkUsato = true; parti(FUORI[Q.get('posto')], Q.get('posto')); } // link diretto a un quartiere
 }
+const contaPartita = e => { if (!Q.has('bot') && !regia && !(rete && !rete.ospite)) conta(e, sc); }; // in compagnia conta solo chi ospita
 function prepara(nuova) {
+  contaPartita('inizio');
   tele = new TeleRutto(); tgSalta = 0; rivale = null; $('dita').hidden = !dita; dita?.lascia(); accendi(); ambiente(); attori.pulisci(); if (santuario.dentro) risali(); sim = nuova; attori.segna(null); chiudi(); visti.clear(); bot = Q.has('bot') && !sim.passeggio && !(sim.duello && rete && !rete.ospite) ? new (sim.arena ? BotArena : Bot)(sim, sim.duello ? { bravura: +Q.get('bravura') || .8 } : undefined) : null; campo.mostra(!!sim.arena); attori.segnali(!sim.arena && !sim.passeggio); document.body.classList.toggle('passeggio', !!sim.passeggio); if (!sim.passeggio) epoche.imposta(null); document.body.classList.toggle('arena', !!sim.arena);
   fuoco.set(sim.g.x, mondo.quota(sim.g.x, sim.g.z), sim.g.z); citta.zone(sim.rioni); foglio.innerHTML = ''; $('hud').hidden = false; stato = 'gioco'; mappa(false); bandaSel = null; superato = false; acc = 0; tasti.clear(); mouse.sx = mouse.dx = false;
   $('eNome').textContent = sim.g.asp && nome() || PERSONAGGI[sim.idP].nome; $('lezione').hidden = true; for (const g of sim.gio) { g.rx = g.x; g.rz = g.z; } vista.arma = -1; guarda((opz.o.vista === 'prima' || !!sim.passeggio) && !regia); if (sim.passeggio) { vista.a = sim.g.a; $('tempo').hidden = false; } window.gioco = { volto, modella, vesti, sim, mondo, attori, bot, uni, R, cam, scena, vista, opz, rete, guarda, apri, citta, parti, viaggi, dallAlto, trasloco };
 }
 function pausa(si) { if (si && stato === 'gioco') { stato = 'pausa'; chiudi(); if (document.pointerLockElement) document.exitPointerLock(); dita?.lascia(); foglio.innerHTML = `<div class="proclama" style="max-width:520px"><h2>Pausa</h2><p>${sim.passeggio ? 'Il tempo aspetta. Per una volta.' : `${S().nemico[0].toUpperCase() + S().nemico.slice(1)} in attesa. Con puntualità.`}</p><div class="riga"><button class="via" id="rip">Riprendi</button><div class="seg"><button id="pOpz">Grafica e visuale</button><button id="esci">${rete ? 'Lascia la partita' : 'Torna al menu'}</button></div></div>${rete ? '<p>Gli altri continuano a giocare: fai in fretta.</p>' : ''}</div>`; $('rip').onclick = () => { accendi(); schermoIntero(); pausa(false); }; $('esci').onclick = () => { if (rete) lascia(); menu(); }; $('pOpz').onclick = () => pannello(() => { stato = 'gioco'; pausa(true); }); } else if (!si && stato === 'pausa') { stato = 'gioco'; foglio.innerHTML = ''; if (sim.fase === 'scelta') scelta(); if (!sim.passeggio && vista.on !== (opz.o.vista === 'prima')) guarda(opz.o.vista === 'prima'); else blocca(); } }
 function fine(ok) {
-  stato = 'fine'; chiudi(); if (document.pointerLockElement) document.exitPointerLock();
+  contaPartita('fine'); stato = 'fine'; chiudi(); if (document.pointerLockElement) document.exitPointerLock();
   if (sc === 'scuola') { try { localStorage.setItem('giornatez-scuola', '1'); } catch { /* niente memoria nel browser */ } const nuovi = registraPartita({ scenario: 'scuola', vinta: ok }); setTimeout(() => { if (stato !== 'fine') return; foglietto('Sei pronto', `<p>${sim.sc.vinta}</p>${novita(nuovi)}<div class="riga"><button class="via" id="pronto">Scegli la tua storia</button></div>`); $('chiudi').onclick = $('pronto').onclick = menu; }, 1200); return; }
   const s = sim.stat, rec = record(), k = chiave(), punti = Math.round(s.punti), N = sim.sc.giornate.length, U = sim.sc.unita; if (!bot && !rete && (!rec[k] || punti > rec[k].punti)) { rec[k] = { punti, giorno: sim.giorno + 1, vinta: ok }; try { localStorage.setItem('giornatez', JSON.stringify(rec)); } catch { /* niente memoria nel browser */ } }
   const v = { scenario: sc, livello: diff, punti, eroe: pg, vinta: ok, giorno: sim.giorno + 1, salvi: s.salvi, uccisi: s.uccisi, durata: Math.round(sim.t), seme }, trovate = [...sim.g.reliquie], voci = [[punti.toLocaleString('it'), 'punti'], ...(sim.asino ? [[s.doni, 'doni consegnati']] : []), ...(sc === 'federico' ? [[s.macchine, 'mangani smontati']] : []), [s.salvi, 'bresciani in salvo'], [s.persi, 'persi'], [s.uccisi, sim.sc.nemico + ' rimandati sotto'], [s.serie, 'serie più lunga'], [s.barricate, 'barricate'], [s.difese, 'difese montate'], [s.piatti, 'piatti mangiati']], g = gara; if (sim.arena) voci.splice(1, 99, ...(sim.posto ? [[`${sim.posto}°`, 'posto su 12']] : [[sim.onda, 'ondate']]), [s.uccisi && sim.arena === 'fame' ? sim.g.uccisi : s.uccisi, sim.arena === 'fame' ? 'eliminati da te' : 'zombie battuti'], [s.serie, 'serie più lunga'], [`${Math.floor(sim.t / 60)}:${String(Math.floor(sim.t % 60)).padStart(2, '0')}`, 'durata']);
@@ -556,4 +558,4 @@ if (regia) { let ora = prima; regia.passo = ms => giro(ora += ms); regia.salta =
 // chi tiene il menu aperto a cavallo della mezzanotte lo vede cambiare da solo
 setInterval(() => { if (stato === 'menu' && foglio.querySelector('.menu') && eNatale() !== festa) { const y = foglio.scrollTop; menu(pag); foglio.scrollTop = y; } }, 5000);
 document.addEventListener('fullscreenchange', () => { if (stato === 'menu' && $('mPieno')) $('mPieno').hidden = pieno(); });
-menu(sc === 'passeggiata' ? 'passeggio' : Q.has('scenario') && !gara ? 'prepara' : 'home'); if (Q.has('lobby')) insieme(Q.get('lobby')); if (Q.has('subito')) inizia(); else if (!bot && !regia) invito(schermoIntero); requestAnimationFrame(giro);
+menu(sc === 'passeggiata' ? 'passeggio' : Q.has('scenario') && !gara ? 'prepara' : 'home'); if (Q.has('lobby')) insieme(Q.get('lobby')); if (Q.has('subito')) inizia(); else if (!bot && !regia) invito(schermoIntero); requestAnimationFrame(giro); if (!Q.has('bot') && !regia) conta('apertura');
