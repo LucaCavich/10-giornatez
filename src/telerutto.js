@@ -1,7 +1,7 @@
 // TELE RUTTO: il telegiornale tra una giornata e l'altra. Parodia, con testi, persone e marchio inventati.
 // Qui ci sono solo testi e scelte, niente grafica: gira uguale nel gioco e nelle prove (strumenti e _tmp).
-import { ABITI } from './guardaroba.js?my27c8kc';
-import { eNatale } from './natale.js?my27c8kc';
+import { ABITI } from './guardaroba.js?my2ao2xg';
+import { eNatale } from './natale.js?my2ao2xg';
 
 export const TEMPI = [1.1, 3.1, 3.3]; // secondi di sigla, studio e intervista; poi arriva la scelta con l'annuncio di domani
 export const TEMPO_TG = TEMPI.reduce((a, b) => a + b, 0);

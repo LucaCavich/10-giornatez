@@ -1,7 +1,7 @@
 // La stanza sotto il Capitolium: un'aula del santuario repubblicano (I secolo a.C.), con gli affreschi ancora sulle pareti.
 // Disegnata a mano guardando le foto (dati/facciate/CREDITI.md): i motivi sono quelli veri, le misure della stanza sono indicative.
 import * as T from 'three';
-import { hash } from './mondo.js?my27c8kc';
+import { hash } from './mondo.js?my2ao2xg';
 const L = 9.6, P = 7.6, H = 3.2, K = 190, LUCE = '#ffe9c8';
 export const TESTI = { titolo: 'Il primo tempio', t: 'Sei sotto il Capitolium, in un\'aula del santuario del I secolo a.C. Il tempio di Vespasiano, del 73 d.C., gli fu costruito sopra. Finti marmi, colonne dipinte e un tendaggio che sembra appeso: è pittura di oltre duemila anni fa. È aperta al pubblico dal 2015.' };
 function affresco(lar, seme) {

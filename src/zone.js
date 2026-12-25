@@ -1,10 +1,10 @@
 // Il resto di Brescia, fuori dal centro storico: si carica a riquadri attorno al punto scelto (dati/citta, fatti da strumenti/importa-citta.mjs).
 // Nel 1975 il terreno è la foto aerea vera; nel 1954 i campi, i boschi e i filari rilevati dal volo GAI. Quali case c'erano è una stima nostra.
 import * as T from 'three';
-import { Bosco } from './verde.js?my27c8kc';
-import { ANNO, CAMPO, dentroStadio, solidi, Stadio } from './stadio.js?my27c8kc';
-import { hash, Mondo } from './mondo.js?my27c8kc';
-import { Citta, materiale, uni } from './citta.js?my27c8kc';
+import { Bosco } from './verde.js?my2ao2xg';
+import { ANNO, CAMPO, dentroStadio, solidi, Stadio } from './stadio.js?my2ao2xg';
+import { hash, Mondo } from './mondo.js?my2ao2xg';
+import { Citta, materiale, uni } from './citta.js?my2ao2xg';
 
 export const RAGGIO = 330, LATO = 500;
 export const EPOCHE_ZONA = [
@@ -25,13 +25,13 @@ export async function mappaZona(x, z, nome, k) {
   const m = { zona: true, nome, k, box: B, edifici: [], strade: [], muri: [], verde: [], acqua: [], alberi: [], piazze: [], fontane: [], binari: [], usi: [], filari: [], chiome: [], recinti: [], cancelli: [], orig: { lat: 45.5392, lon: 10.2215, mlat: 111132, mlon: 111320 * Math.cos(45.5392 * Math.PI / 180) } }, gia = { s: new Set(), v: new Set(), w: new Set(), f: new Set(), b: new Set() };
   const vic = p => p.some(q => q[0] > B[0] - 20 && q[0] < B[2] + 20 && q[1] > B[1] - 20 && q[1] < B[3] + 20), una = (s, id) => !s.has(id) && s.add(id);
   for (const t of L) {
-    for (const [h, tp, c, p, b, n] of t.e) { const P = pti(p); if (!P.every(q => q[0] > B[0] + 2 && q[0] < B[2] - 2 && q[1] > B[1] + 2 && q[1] < B[3] - 2)) continue; const e = { p: P, h: /^Torre (Cimabue|Raffaello)$/.test(n || '') ? 57 : h / 10, c54: c & 1, c75: c >> 1 & 1 }; if (b?.length) e.b = b.map(pti); if (n) e.n = n; if (TIPO[tp]) e.t = TIPO[tp]; else if (!(c & 1) && h > 135) e.t = 'moderno'; m.edifici.push(e); }
+    for (const [h, tp, c, p, b, n] of t.e) { const P = pti(p); if (!P.every(q => q[0] > B[0] + 2 && q[0] < B[2] - 2 && q[1] > B[1] + 2 && q[1] < B[3] - 2)) continue; const e = { p: P, h: /^Torre (Cimabue|Raffaello|Michelangelo|Tiziano)$/.test(n || '') ? 57 : h / 10, c54: c & 1, c75: c >> 1 & 1 }; if (b?.length) e.b = b.map(pti); if (n) e.n = n; if (TIPO[tp]) e.t = TIPO[tp]; else if (!(c & 1) && h > 135) e.t = 'moderno'; m.edifici.push(e); }
     for (const [id, c, l, s, n, g, p] of t.s) { if (!una(gia.s, id)) continue; const P = pti(p); if (!vic(P)) continue; const o = { p: P, l, s, c }; if (n) o.n = t.n[n - 1]; if (g) o.g = 1; m.strade.push(o); }
     for (const [id, b, p] of t.v) if (una(gia.v, id)) { const P = pti(p); m.verde.push({ p: P, bosco: b }); } for (const [id, p] of t.w) if (una(gia.w, id)) m.acqua.push(pti(p)); for (const [id, p] of t.b) if (una(gia.b, id)) m.binari.push(pti(p));
     for (const [id, p] of t.f) if (una(gia.f, id)) { const P = pti(p); if (vic(P)) m.filari.push(P); } for (const q of pti(t.a)) if (vic([q])) m.alberi.push(q); { const K = t.k || []; for (let i = 0; i < K.length; i += 4) if (vic([[K[i] / 10, K[i + 1] / 10]])) m.chiome.push(K[i], K[i + 1], K[i + 2], K[i + 3]); } for (const q of t.r || []) if (vic(pti(q[2]))) m.recinti.push(q); for (const q of t.c || []) if (vic([[q[0] / 10, q[1] / 10]])) m.cancelli.push(q);
     for (const [n, c, ...r] of t.u) m.usi.push({ n, c, r: r.map(pti) });
   }
-  const passo = 25, nx = Math.ceil(2 * RAGGIO / passo) + 1, v = [], per = new Map(L.map(t => [t.i + '_' + t.j, t])); let ult = L[0].q[0] / 10;
+  cascine(m); const passo = 25, nx = Math.ceil(2 * RAGGIO / passo) + 1, v = [], per = new Map(L.map(t => [t.i + '_' + t.j, t])); let ult = L[0].q[0] / 10;
   for (let j = 0; j < nx; j++) for (let i = 0; i < nx; i++) { const X = B[0] + i * passo, Z = B[1] + j * passo, a = Math.floor(X / LATO), b = Math.floor(Z / LATO), t = per.get(a + '_' + b); if (t) { const u = Math.min(19.999, (X / LATO - a) * 20), w = Math.min(19.999, (Z / LATO - b) * 20), p = u | 0, q = w | 0, f = u - p, g = w - q, k = q * 21 + p, Q = t.q; ult = ((Q[k] * (1 - f) + Q[k + 1] * f) * (1 - g) + (Q[k + 21] * (1 - f) + Q[k + 22] * f) * g) / 10; } v.push(ult); }
   if (CAMPO.every(q => q[0] > B[0] + 45 && q[0] < B[2] - 45 && q[1] > B[1] + 45 && q[1] < B[3] - 45)) { // il Rigamonti: terreno in piano, niente alberi o strade sugli spalti
     const qui = v.map((_, n) => dentroStadio(B[0] + n % nx * passo, B[1] + Math.floor(n / nx) * passo, 1.3)), mq = v.filter((_, n) => qui[n]).reduce((a, b) => a + b, 0) / qui.filter(Boolean).length; qui.forEach((d, n) => { if (d) v[n] = mq; });
@@ -41,6 +41,14 @@ export async function mappaZona(x, z, nome, k) {
   const min = Math.min(...v); m.quote = { nx, nz: nx, passo, min, v: v.map(q => q - min) }; return m;
 }
 
+// La carta del 1954 segna le aree delle cascine, ma molte sono state demolite: dove non resta nessuna casa di allora ne mettiamo una tipica
+// (casa padronale, stalla e portico attorno all'aia). La posizione è quella della carta, la forma è una nostra ricostruzione.
+function cascine(m) {
+  const D = (P, x, z) => { let d = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > z) !== (P[j][1] > z) && x < (P[j][0] - P[i][0]) * (z - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) d = !d; return d; }, cen = p => [p.reduce((t, q) => t + q[0], 0) / p.length, p.reduce((t, q) => t + q[1], 0) / p.length], vecchie = m.edifici.filter(e => e.c54).map(e => cen(e.p));
+  for (const u of m.usi) { if (String(u.c) !== '11231') continue; const P = u.r[0]; if (vecchie.some(c => D(P, ...c))) continue; let lm = 0, A = 0; P.forEach((p, i) => { const q = P[(i + 1) % P.length], l = Math.hypot(q[0] - p[0], q[1] - p[1]); if (l > lm) { lm = l; A = Math.atan2(q[1] - p[1], q[0] - p[0]); } });
+    const [cx, cz] = cen(P), C = Math.cos(A), S = Math.sin(A), q = (x, z) => [cx + x * C - z * S, cz + x * S + z * C]; for (const k of [1.15, .9, .7, .5]) { const corpi = [[-19, -17, 19, -8, 7.6], [-19, -8, -10, 17, 6.4], [10, -8, 19, 17, 4.6]].map(([a, b, c, d, h]) => ({ p: [q(a * k, b * k), q(c * k, b * k), q(c * k, d * k), q(a * k, d * k)], h })); if (!corpi.every(e => e.p.filter(v => D(P, ...v)).length >= 3 && e.p.every(v => v[0] > m.box[0] + 3 && v[0] < m.box[2] - 3 && v[1] > m.box[1] + 3 && v[1] < m.box[3] - 3))) continue; for (const e of corpi) m.edifici.push({ ...e, c54: 1, c75: 0, persa: 1 }); break; }
+  }
+}
 const PRINCIPALE = /^(primary|secondary|tertiary)/;
 const COLTURA = c => /^11|^12/.test(c) ? '#9a9079' : /^13/.test(c) ? '#b3a78c' : /^14/.test(c) ? '#7c8a55' : /^221/.test(c) ? '#8f8a4e' : /^22/.test(c) ? '#7f8c4a' : /^23/.test(c) ? '#75894a' : /^2/.test(c) ? null : /^31/.test(c) ? '#4f6238' : /^3/.test(c) ? '#85855a' : /^5/.test(c) ? '#5b6f73' : '#8a8a5a';
 const SOLCHI = ['#8f8350', '#a89760', '#7c8748', '#6f7f42', '#b5a46c', '#8a7a52', '#97904f'];
@@ -58,7 +66,7 @@ export class CittaZona extends Citta {
     this.stadio?.epoca(a); if (this.m.stadio) this.m.stadio.via = a < ANNO; this.giro = (this.giro || 0) + 1; const g = this.giro, w = this.w, tolti = new Set(via), vivi = this.m.edifici.filter((_, i) => !tolti.has(i)); this.togli(via); this.mappaTetti(vivi); uni.uPeriferia.value = 1;
     for (const o of this.lampioni) this.filtra(o, (_, x, z) => a > 2000 || (a > 1960 && vivi.some(e => Math.abs(e.p[0][0] - x) < 40 && Math.abs(e.p[0][1] - z) < 40)));
     const S = 2, W = Math.round((w.x1 - w.x0) * S), c = document.createElement('canvas'); c.width = c.height = W; const k = c.getContext('2d'), poli = (l, f) => { k.beginPath(); for (const p of l) this.traccia(k, p, true, S); k.fillStyle = f; k.fill('evenodd'); };
-    const strade = this.m.strade.filter(s => a > 2000 || this.stradaViva(s, vivi)); this.suolo(strade, a < 2000 ? '#00f' : '#000', vivi);
+    const strade = this.m.strade.filter(s => a > 2000 || this.stradaViva(s, vivi)); this.suolo(strade, '#00f', vivi, a > 2000);
     if (a > 2000) uni.uCampagna.value = 0;
     else if (a > 1960) { k.fillStyle = '#6c6c55'; k.fillRect(0, 0, W, W); await Promise.all(this.riquadri().map(([i, j]) => new Promise(ok => { const u = fotoAerea(i + '_' + j); if (!u) return ok(); const im = new Image(); im.onload = () => { k.drawImage(im, (i * LATO - w.x0) * S, (j * LATO - w.z0) * S, LATO * S, LATO * S); ok(); }; im.onerror = ok; im.src = u; }))); if (g !== this.giro) return;
       // la foto è in bianco e nero: tinta di campagna, ma grigia dove era già città e attorno alle case

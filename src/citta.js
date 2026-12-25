@@ -1,12 +1,12 @@
 // Costruisce Brescia in 3D dai dati della mappa. Facciate, tetti e selciati sono disegnati dagli shader:
 // nessuna immagine presa da Google o da altri servizi.
 import * as T from 'three';
-import { Verde } from './verde.js?my27c8kc';
-import { hash, RIONI } from './mondo.js?my27c8kc';
-import { Cantiere, MATERIA } from './piazze.js?my27c8kc';
-import { ALTEZZE } from './sanfaustino.js?my27c8kc';
-import { MURO, TESTA, famiglia, griglia, h21, insegne, quanto, spezza, tinta } from './stili.js?my27c8kc';
-import { PORTICI, fascia, METRO_VITTORIA, RAMPA } from './piazze-dati.js?my27c8kc';
+import { Verde } from './verde.js?my2ao2xg';
+import { hash, RIONI } from './mondo.js?my2ao2xg';
+import { Cantiere, MATERIA } from './piazze.js?my2ao2xg';
+import { ALTEZZE } from './sanfaustino.js?my2ao2xg';
+import { MURO, TESTA, famiglia, griglia, h21, insegne, quanto, spezza, tinta } from './stili.js?my2ao2xg';
+import { PORTICI, fascia, METRO_VITTORIA, RAMPA } from './piazze-dati.js?my2ao2xg';
 
 function strisciaVuota() { const t = new T.DataArrayTexture(new Uint8Array(7 * 4).fill(148), 1, 1, 7); t.needsUpdate = true; return t; }
 // Grana fotografica dei muri (dati/materiali.webp, Poly Haven CC0): 0 intonaco, 1 mattoni, 2 sassi, 3 conci, 4 marmo e granito, 5 coppi, 6 ciottoli
@@ -93,13 +93,14 @@ export class Citta {
   traccia(c, p, chiudi, S) { const { x0, z0 } = this.w; p.forEach((q, i) => c[i ? 'lineTo' : 'moveTo']((q[0] - x0) * S, (q[1] - z0) * S)); if (chiudi) c.closePath(); }
 
   // Tessitura del suolo, 2 pixel al metro. R asfalto, G ciottoli e porfido, B verde; nero = lastre
-  suolo(vie = this.m.strade, fondo = '#000', case_ = this.m.edifici) {
+  suolo(vie = this.m.strade, fondo = '#000', case_ = this.m.edifici, cortili) {
     const S = 2, m = this.m, w = this.w, cv = tela(Math.round((w.x1 - w.x0) * S), Math.round((w.z1 - w.z0) * S)), c = cv.getContext('2d');
     c.fillStyle = fondo; c.fillRect(0, 0, cv.width, cv.height); c.lineCap = c.lineJoin = 'round';
     const COL = ['#f00', '#0f0', '#000', '#208'];
     const poli = (p, f) => { c.beginPath(); this.traccia(c, p, true, S); c.fillStyle = f; c.fill(); };
     const colle = (k, S, f) => { if (!w.cinta.length) return; k.beginPath(); this.traccia(k, w.cinta, true, S); k.fillStyle = k.strokeStyle = f; k.lineWidth = 60 * S; k.stroke(); k.fill(); }; colle(c, S, '#00f'); // il Cidneo è verde
     for (const v of m.verde) poli(v.p, v.terra ? '#208' : '#00f');
+    if (cortili) for (const e of case_) { let a = 0; e.p.forEach((p, i) => { const q = e.p[(i + 1) % e.p.length]; a += p[0] * q[1] - q[0] * p[1]; }); const g = Math.abs(a) / 2 > 1100; c.beginPath(); this.traccia(c, e.p, true, S); c.lineWidth = (g ? 22 : 4.4) * S; c.strokeStyle = g ? '#f00' : '#000'; c.stroke(); }
     // nei cortili e nei giardini chiusi l'erba sta attorno agli alberi
     const K = m.chiome || [], tondo = (i, r) => { c.beginPath(); c.arc((K[i] / 10 - w.x0) * S, (K[i + 1] / 10 - w.z0) * S, r * S, 0, 7); c.fillStyle = '#00f'; c.fill(); }; for (let i = 0; i < K.length; i += 4) { const q = w.i(K[i] / 10, K[i + 1] / 10); if (q >= 0 && !w.via[q]) tondo(i, 3.2 + K[i + 2] * .12); }
     const ord = { footway: 0, path: 0, cycleway: 1, steps: 1, service: 2, pedestrian: 3 };
@@ -191,7 +192,7 @@ export class Citta {
       const base = qm - 1.5, cima = q + e.h, bianco = e.m === 'duomo-nuovo' || e.m === 'loggia', tipo = STILE[n] ? STILE[n][1] : bianco ? 1 : e.m === 'haynau' ? 0 : e.m === 'duomo-vecchio' ? 2 : { chiesa: 1, pietra: 2, moderno: 3 }[e.t] || 0, s = bianco ? .9 : hash(n * 17 + 5);
       this.cime.push(cima); if (e.m === 'capitolium') return; /* lo costruisce capitolium.js */ C.set(STILE[n] ? STILE[n][0] : e.m === 'haynau' ? '#e3b04a' : bianco ? '#ece7da' : tipo === 2 ? '#cfc6b2' : tipo === 1 ? ['#d9c7a0', '#c9a98a', '#e2dcca'][n % 3] : '#cfc8b8');
       const suMisura = STILE[n] || e.m, cx = e.p.reduce((t, p) => t + p[0], 0) / e.p.length, cz = e.p.reduce((t, p) => t + p[1], 0) / e.p.length, giroL = e.p.reduce((t, p, i) => { const b = e.p[(i + 1) % e.p.length]; return t + Math.hypot(b[0] - p[0], b[1] - p[1]); }, 0);
-      const F0 = famiglia(n, e.h, cx, cz, tipo, !!this.m.zona), dividi = !suMisura && !e.n && tipo === 0 && !this.m.zona && giroL > 44 && !(F0 === 1 && hash(n * 61) < .6); // i palazzi nobili restano interi
+      const F0 = famiglia(n, e.h, cx, cz, tipo, !!this.m.zona, e.c54 ? 2 : e.c75 ? 1 : 0), dividi = !suMisura && !e.n && tipo === 0 && !this.m.zona && giroL > 44 && !(F0 === 1 && hash(n * 61) < .6); // i palazzi nobili restano interi
       for (const [j, r] of [e.p, ...(e.b || [])].entries()) for (const { a, b, k: casa, dx } of spezza(r, n * 5 + j, dividi)) {
         const L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < .05 || this.cantiere.coperta(a, b)) continue; const nx = (b[1] - a[1]) / L, nz = -(b[0] - a[0]) / L;
         const kk = n * 131 + (dividi ? casa + j * 40 : 0), sc = dividi ? hash(kk * 17 + 5) : s, fa = dividi ? famiglia(kk, e.h, cx, cz, 0, false) : F0; if (!suMisura && (tipo === 0 || tipo === 3)) { C.set(tinta(fa, kk)); this.pareti.push({ n, a, b, nx, nz, L, H: e.h, q, s: quanto(sc), f: fa, k: kk, dx }); }
@@ -349,7 +350,8 @@ ${MURO}
   arredo() {
     const w = this.w, m = this.m, q = (x, z) => w.quota(x, z), sc = [], AUTO = ['#b8bcc0', '#2b2f36', '#8c1d1d', '#1f3f6e', '#d8d8d4', '#4b5a4a', '#5c5f66', '#c9b68a'];
     const au = []; for (const a of w.auto) {
-      const y = q(a.x, a.z), s = Math.sin(a.a), c = Math.cos(a.a), col = AUTO[Math.floor(a.c * 8)], pan = a.c > .3 && a.c < .36; if (pan) au.push({ x: a.x, z: a.z, y: y + .75, sx: 1.4, sy: 1.1, sz: 3, a: a.a, c: '#a9322a' });
+      const y = q(a.x, a.z), s = Math.sin(a.a), c = Math.cos(a.a), col = AUTO[Math.floor(a.c * 8)], pan = a.c > .3 && a.c < .36; if (pan) for (const [j, colC] of [[-1, '#3f5f45'], [1, a.c < .33 ? '#5b6166' : '#c9a227']]) { // due cassonetti con coperchio e ruote
+        const cx = a.x + s * .82 * j, cz = a.z + c * .82 * j; au.push({ x: cx, z: cz, y: y + .72, sx: 1.05, sy: .95, sz: 1.42, a: a.a, c: colC }, { x: cx, z: cz, y: y + 1.24, sx: 1.16, sy: .1, sz: 1.5, a: a.a, c: '#2c3230' }); for (const [i, k] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) au.push({ x: cx + c * .4 * i + s * .55 * k, z: cz - s * .4 * i + c * .55 * k, y: y + .12, sx: .12, sy: .24, sz: .24, a: a.a, c: '#101010' }); }
       else { au.push({ x: a.x, z: a.z, y: y + .62, sx: 1.72, sy: .62, sz: 4.1, a: a.a, c: col }, { x: a.x - s * .25, z: a.z - c * .25, y: y + 1.12, sx: 1.5, sy: .5, sz: 2.1, a: a.a, c: '#1a1e22' }, { x: a.x - s * .25, z: a.z - c * .25, y: y + 1.39, sx: 1.4, sy: .06, sz: 1.8, a: a.a, c: col }); for (const [i, j] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) au.push({ x: a.x + c * .78 * i + s * 1.3 * j, z: a.z - s * .78 * i + c * 1.3 * j, y: y + .3, sx: .24, sy: .6, sz: .6, a: a.a, c: '#101010' }); }
     }
     // lampioni nelle vie pedonali e tavolini nelle piazze

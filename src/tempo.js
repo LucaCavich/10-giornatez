@@ -1,10 +1,10 @@
 // Passeggiata nel tempo: la stessa Brescia in cinque anni diversi, senza nemici. Qui i dati e la vita della gente, in src/epoche.js l'aspetto.
-import { Sim, DT } from './sim.js?my27c8kc';
-import { hash } from './mondo.js?my27c8kc';
-import { METRO_VITTORIA, RAMPA } from './piazze-dati.js?my27c8kc';
+import { Sim, DT } from './sim.js?my2ao2xg';
+import { hash } from './mondo.js?my2ao2xg';
+import { METRO_VITTORIA, RAMPA } from './piazze-dati.js?my2ao2xg';
 
-import { CENTRO, FOTO, SUOLO } from './luoghi.js?my27c8kc';
-import { EPOCHE_ZONA } from './zone.js?my27c8kc';
+import { CENTRO, FOTO, SUOLO } from './luoghi.js?my2ao2xg';
+import { EPOCHE_ZONA } from './zone.js?my2ao2xg';
 // n = com'era il posto in quell'anno. "libera" = ricostruzione nostra, senza una foto a cui appoggiarsi
 export const EPOCHE = [
   { anno: 1849, titolo: 'Vigilia delle Dieci Giornate', filtro: 'sepia(.25) saturate(.9) brightness(.94)', luce: .3, n: {
@@ -78,14 +78,14 @@ export class Passeggiata extends Sim {
   }
   // Fuori dal centro: via le case che allora non c'erano, e le auto di oggi
   epocaZona(a) {
-    const w = this.w; this.tolte = []; for (const s of w.m.stadio?.solidi || []) if (a < w.m.stadio.anno || (s.nuovo && a < 2000)) celle(w, s.p, c => { if (w.g[c] === 1) w.cambia(c, 0); }); if (a < 2000) { w.m.edifici.forEach((e, n) => { if (!(a < 1960 ? e.c54 : e.c75)) { this.tolte.push(n); celle(w, e.p, c => { if (w.g[c] === 1) w.cambia(c, 0); }); } });
-      for (const q of w.auto) for (let z = -2.7; z <= 2.7; z += .9) for (let x = -2.7; x <= 2.7; x += .9) { const c = w.i(q.x + x, q.z + z); if (c >= 0 && w.g[c] === 3) w.cambia(c, 0); } }
+    const w = this.w; this.tolte = []; for (const s of w.m.stadio?.solidi || []) if (a < w.m.stadio.anno || (s.nuovo && a < 2000)) celle(w, s.p, c => { if (w.g[c] === 1) w.cambia(c, 0); }); { w.m.edifici.forEach((e, n) => { if (a < 1960 ? !e.c54 : e.persa || (a < 2000 && !e.c75)) { this.tolte.push(n); celle(w, e.p, c => { if (w.g[c] === 1) w.cambia(c, 0); }); } });
+      if (a < 2000) for (const q of w.auto) for (let z = -2.7; z <= 2.7; z += .9) for (let x = -2.7; x <= 2.7; x += .9) { const c = w.i(q.x + x, q.z + z); if (c >= 0 && w.g[c] === 3) w.cambia(c, 0); } }
     const R = ['#9fc4b8', '#e9e2cc', '#7d99b5', '#c9b68a', '#a3392f', '#d8d4c8', '#5f7f5a']; this.arredi = []; if (a < 2000) w.auto.forEach((q, n) => { if (hash(n * 17) < (a < 1960 ? .05 : .4) && this.arredi.length < 34 && w.libero(q.x, q.z)) this.arredi.push({ tipo: 'auto50', x: q.x, z: q.z, a: q.a - Math.PI / 2, r: 1, l: 1.8, col: R[n % 7] }); });
     for (const q of this.arredi) for (let z = -1; z <= 1; z += .7) for (let x = -1.8; x <= 1.8; x += .7) { const C = Math.cos(q.a), S = Math.sin(q.a), c = w.i(q.x + x * C - z * S, q.z + x * S + z * C); if (c >= 0 && !w.g[c]) w.cambia(c, 3); }
     const g = this.g, c = w.vicino(g.x, g.z, 80); if (!w.libero(g.x, g.z) && c >= 0) { g.x = w.cx(c); g.z = w.cz(c); } this.popola(); this.ev('epoca', { i: this.ie });
   }
   uso(x, z) { const u = this.w.m.usi?.find(u => { let s = false; for (const P of u.r) if (dentro(P, x, z)) s = !s; return s; }); return u ? u.c : null; }
-  conta() { if (this.conto) return this.conto; const E = this.w.m.edifici.filter(e => e.h > 4); return this.conto = { n: E.length, c54: E.filter(e => e.c54).length, c75: E.filter(e => e.c75).length }; }
+  conta() { if (this.conto) return this.conto; const E = this.w.m.edifici.filter(e => e.h > 4 && !e.persa); return this.conto = { n: E.length, cascine: Math.round(this.w.m.edifici.filter(e => e.persa).length / 3), c54: E.filter(e => e.c54).length, c75: E.filter(e => e.c75).length }; }
   // Il punto di strada più vicino, con lo sguardo lungo la via: si arriva sempre in un posto da cui si vede qualcosa
   strada(p) {
     if (p.qui) return [p.x, p.z, p.a];

@@ -1,7 +1,7 @@
 // Le facciate di Brescia per famiglie: ogni casa ha la sua età, il suo passo di finestre, i suoi colori.
 // Le stesse misure servono allo shader (finestre, portali, botteghe) e alla geometria (balconi, tende, pluviali): stanno qui una volta sola.
 import * as T from 'three';
-import { hash } from './mondo.js?my27c8kc';
+import { hash } from './mondo.js?my2ao2xg';
 
 // pt = altezza del piano terra, passo = larghezza di una campata, ph = altezza di un piano, fw e fh = mezza finestra (metri)
 export const FAMIGLIE = [
@@ -20,7 +20,8 @@ export const h21 = (x, y) => { let a = fr(x * 123.34), b = fr(y * 456.21); const
 export function griglia(f, L, H, s) { const A = FAMIGLIE[f], pt = A.pt + (s - .5) * .5, nb = Math.max(1, Math.floor(L / A.passo)), piani = Math.max(1, Math.floor((H - pt - .4) / A.ph)), ph = (H - pt - .5) / piani; return { pt, nb, bw: L / nb, piani, ph, fh: Math.min(A.fh, ph * .5 - .34), fw: A.fw }; }
 
 // Che famiglia tocca a una casa: a nord (Carmine, San Faustino) più popolare e medievale, a sud più ottocento e palazzi
-export function famiglia(k, h, x, z, tipo, periferia) {
+export function famiglia(k, h, x, z, tipo, periferia, eta) { // eta (solo fuori dal centro): 2 = c'era già nel 1954, 1 = nel 1975, 0 = dopo
+  if (periferia && eta === 0) return 5; if (periferia && eta === 1) return hash(k * 41 + 3) < .85 ? 5 : 2;
   const r = hash(k * 41 + 3), W = periferia ? (tipo === 3 || h > 13 ? [.02, 0, .1, 0, .03, .85] : h > 8 ? [.18, 0, .28, 0, .12, .42] : [.42, 0, .32, .02, .08, .16])
     : tipo === 3 ? [0, 0, 0, 0, 0, 1] : z < -90 ? (h > 13 ? [.38, .1, .3, .12, .04, .06] : [.55, .03, .17, .2, .02, .03]) : (h > 13 ? [.14, .22, .38, .05, .13, .08] : [.36, .1, .32, .11, .06, .05]);
   let t = 0; const S = W.reduce((a, b) => a + b); for (let i = 0; i < F; i++) if ((t += W[i] / S) > r) return i; return 2;
