@@ -1,9 +1,9 @@
 // Prima persona: sguardo, mani con l'arma, cielo. La simulazione non cambia, cambia solo da dove si guarda.
 import * as T from 'three';
-import { PORTICI } from './piazze-dati.js?my5pgkux';
-import { corpo, monta } from './attori.js?my5pgkux';
-import { uni } from './citta.js?my5pgkux';
-import { inPiedi } from './tocco.js?my5pgkux';
+import { PORTICI } from './piazze-dati.js?my6en0tx';
+import { corpo, monta } from './attori.js?my6en0tx';
+import { uni } from './citta.js?my6en0tx';
+import { inPiedi } from './tocco.js?my6en0tx';
 const LIM = 1.25;
 // Ampiezza dell'inquadratura. Col telefono in piedi si allarga, e dall'alto il personaggio sale un po': sotto ci sono i pollici
 export function ottica(cam) {
@@ -14,6 +14,7 @@ export class Vista {
   constructor(scena, cam, mondo) {
     this.cam = cam; this.w = mondo; this.a = 0; this.p = 0; this.on = false; this.rin = 0; this.passo = 0; this.arma = -1; this.occhio = new T.Vector3(); this.lati = null;
     const M = new T.MeshLambertMaterial({ vertexColors: true }), g = this.mani = new T.Group(); g.visible = false; cam.add(g); this.M = M; this.lama = new T.Mesh(monta(corpo([[0, '#d5dade', .03, .035, .75, 0, 0, -.45], [0, '#b9c0c6', .008, .06, .72, 0, 0, -.45], [0, '#c9a23a', .16, .03, .04, 0, 0, -.06], [0, '#3a2615', .035, .04, .16, 0, 0, .04, 'arto']]), 1), M); this.lama.visible = false; g.add(this.lama);
+    this.stella = new T.Mesh(monta(corpo([[0, '#d9c8a8', .014, .014, .5, 0, 0, -.2], [0, '#8f8a86', .024, .024, .38, 0, 0, -.6]]), 1), M); this.punta = new T.Mesh(new T.SphereGeometry(.035, 8, 6), new T.MeshBasicMaterial({ color: '#fff6d8' })); this.punta.position.z = -.62; this.raggi = new T.LineSegments(new T.BufferGeometry().setAttribute('position', new T.BufferAttribute(new Float32Array(26 * 6), 3)), new T.LineBasicMaterial({ color: '#ffd98a', transparent: true, blending: T.AdditiveBlending, depthWrite: false })); this.raggi.frustumCulled = false; this.raggi.position.z = -.62; this.stella.add(this.punta, this.raggi); this.stella.visible = false; g.add(this.stella);
     this.cielo = new T.Mesh(new T.SphereGeometry(520, 24, 16), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false, uniforms: { uSu: { value: new T.Color() }, uGiu: { value: new T.Color() }, uSole: { value: new T.Vector3(0, 1, 0) }, uT: uni.uT, uNotte: uni.uNotte },
       vertexShader: 'varying vec3 d; void main(){ d=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
       fragmentShader: `uniform vec3 uSu,uGiu,uSole; uniform float uT,uNotte; varying vec3 d; float h(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); } float r(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
@@ -47,7 +48,7 @@ export class Vista {
   aggiorna(g, dt, scossa, luce) {
     const v = g.morto || g.viaggio ? 0 : Math.hypot(g.vx, g.vz); this.passo += dt * v * 1.25; this.rin = Math.max(0, this.rin - dt * 6); const [x, z] = this.fuori(g.rx, g.rz), k = 1 - Math.exp(-dt * 22), y = this.w.quota(x, z) + (g.morto ? .35 : 1.62) + Math.abs(Math.sin(this.passo)) * .035 * Math.min(1, v / 5);
     const o = this.occhio; if (Math.hypot(o.x - x, o.z - z) > 6) o.set(x, y, z); o.x += (x - o.x) * k; o.z += (z - o.z) * k; o.y += (y - o.y) * k; const c = this.cam, s = scossa * .05; c.position.copy(o); c.rotation.set(this.p + this.rin * .02 + (Math.random() - .5) * s, this.a + Math.PI + (Math.random() - .5) * s, g.morto ? .5 : 0, 'YXZ'); c.updateMatrixWorld();
-    const m = this.mani, att = g.cdS > 0 ? Math.min(1, g.cdS * 2.4) : 0; m.visible = !g.morto && !g.viaggio && !g.turista; m.scale.setScalar(.8); m.position.set(.2 + Math.cos(this.passo) * .008, -.2 - Math.abs(Math.sin(this.passo)) * .01, -.42 + this.rin * .05); m.rotation.set(this.rin * .09, 0, 0); this.lama.visible = att > .05; this.fucile && (this.fucile.visible = !this.lama.visible); if (this.lama.visible) { this.lama.position.set(.05 - att * .1, .1, -.1); this.lama.rotation.set(-.3 + att * .9, 1.2 - att * 2.3 + .5, -.7); }
+    const m = this.mani, att = g.cdS > 0 ? Math.min(1, g.cdS * 2.4) : 0; m.visible = !g.morto && !g.viaggio && !g.turista; m.scale.setScalar(.8); m.position.set(.2 + Math.cos(this.passo) * .008, -.2 - Math.abs(Math.sin(this.passo)) * .01, -.42 + this.rin * .05); m.rotation.set(this.rin * .09, 0, 0); const L = g.p.stelline ? this.stella : this.lama; this.lama.visible = this.stella.visible = false; L.visible = att > .05; this.fucile && (this.fucile.visible = !L.visible); if (L === this.stella && L.visible) { const P = this.raggi.geometry.attributes.position; for (let i = 0; i < 26; i++) { const a = Math.random() * 6.283, b = Math.random() * 2 - 1, r = Math.sqrt(1 - b * b), l = .06 + Math.random() * .2, q = l * .3; P.setXYZ(i * 2, Math.cos(a) * r * q, Math.sin(a) * r * q, b * q); P.setXYZ(i * 2 + 1, Math.cos(a) * r * l, Math.sin(a) * r * l, b * l); } P.needsUpdate = true; } if (L.visible) { L.position.set(.05 - att * .1, .1, -.1); L.rotation.set(-.3 + att * .9, 1.2 - att * 2.3 + .5, -.7); }
     this.cielo.position.copy(o); const u = this.cielo.material.uniforms; u.uSu.value.copy(luce.su); u.uGiu.value.copy(luce.giu); u.uSole.value.copy(luce.sole);
   }
 }

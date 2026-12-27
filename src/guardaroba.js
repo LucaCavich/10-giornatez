@@ -43,6 +43,7 @@ export const OGGETTI = [
   { nome: 'Mirino della Valtrompia', d: '+6% di danno', u: T('serie', 60, 'Fai una serie da 60 di fila'), f: p => { p.danno *= 1.06; } },
   { nome: 'Lettera di Tito Speri', d: '+15% di memoria', u: T('v_giornate', 1, 'Vinci le 10 Giornate'), f: p => { p.memoria = (p.memoria || 1) * 1.15; } },
   { nome: 'Batacchio del Pégol', d: 'I power-up durano il 30% in più', u: T('poteri', 20, 'Raccogli 20 power-up'), f: p => { p.poteri = 1.3; } },
+  { nome: 'Bastoncino di stelline', d: 'Al posto della sciabola: chi colpisci prende fuoco e perde vita ogni mezzo secondo, per tre secondi', u: T('capodanno', 1, 'Resta collegato a mezzanotte di Capodanno e firma un risultato in classifica tra le 22 e le 3'), f: p => { p.stelline = 1; } },
 ];
 
 // L'aspetto viaggia come dieci numeri: chi lo riceve accetta solo indici che esistono

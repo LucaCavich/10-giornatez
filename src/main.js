@@ -1,36 +1,37 @@
 import * as T from 'three';
-import { Mondo } from './mondo.js?my5pgkux';
-import { Sim, DT } from './sim.js?my5pgkux';
-import { Bot } from './bot.js?my5pgkux';
-import { Citta, uni, caricaMateriali } from './citta.js?my5pgkux';
-import { Attori, TINTE } from './attori.js?my5pgkux';
-import { Tocco, TOCCO, inPiedi, schermoIntero as intero } from './tocco.js?my5pgkux';
-import { accendi, muto, suona } from './suoni.js?my5pgkux';
-import { TeleRutto, FACCE, UMORE, TEMPO_TG, pezzo, inizio } from './telerutto.js?my5pgkux';
-import { CIVILI, TEMPO_SCELTA, ARMI, BANDE, BARRICATE, DIFESE, DIFFICOLTA, PERSONAGGI, RACCONTI } from './regole.js?my5pgkux';
-import { Opzioni } from './opzioni.js?my5pgkux';
-import { ottica, Vista } from './vista.js?my5pgkux';
-import { Sotto } from './sotto.js?my5pgkux';
-import { Santuario, TESTI } from './santuario.js?my5pgkux';
-import { PORTA } from './foro-dati.js?my5pgkux';
-import { LEZIONI } from './scuola.js?my5pgkux';
-import { RELIQUIA, RELIQUIE } from './reliquie.js?my5pgkux';
-import { bravo, codiceBuono, Rete } from './rete.js?my5pgkux';
-import { GARE, ORDINE, SCENARI } from './scenari.js?my5pgkux';
-import { conta, condivisa, esc, linkSfida, migliori, nome, pulisci, reclama, registra, riga, salva, sfida, tesori } from './classifica.js?my5pgkux';
-import { Clima } from './clima.js?my5pgkux';
-import { Arena, BotArena, CAMPO, Duello, RIPARI, SFIDANTI, Sfidante, nelMondo } from './arena.js?my5pgkux';
-import { CampoGara } from './campo.js?my5pgkux';
-import { EPOCHE, Passeggiata } from './tempo.js?my5pgkux';
-import { CENTRO, FOTO, FUORI, MAPPE, SUOLO, TUTTI } from './luoghi.js?my5pgkux';
-import { fotoAerea, indice, Trasloco } from './zone.js?my5pgkux';
-import { Epoche } from './epoche.js?my5pgkux';
-import { vesti } from './guardaroba.js?my5pgkux';
-import { POTERI } from './poteri.js?my5pgkux';
-import { profilo, registraPartita, salvaProfilo, giocabili, scopri } from './profilo.js?my5pgkux';
-import { NUOVO, novita, spogliatoio } from './spogliatoio.js?my5pgkux';
-import { Addobbi, AUGURI, eNatale } from './natale.js?my5pgkux';
-import { invito, pieno } from './schermo.js?my5pgkux';
+import { Mondo } from './mondo.js?my6en0tx';
+import { Sim, DT } from './sim.js?my6en0tx';
+import { Bot } from './bot.js?my6en0tx';
+import { Citta, uni, caricaMateriali } from './citta.js?my6en0tx';
+import { Attori, TINTE } from './attori.js?my6en0tx';
+import { Tocco, TOCCO, inPiedi, schermoIntero as intero } from './tocco.js?my6en0tx';
+import { accendi, muto, suona } from './suoni.js?my6en0tx';
+import { TeleRutto, FACCE, UMORE, TEMPO_TG, pezzo, inizio } from './telerutto.js?my6en0tx';
+import { CIVILI, TEMPO_SCELTA, ARMI, BANDE, BARRICATE, DIFESE, DIFFICOLTA, PERSONAGGI, RACCONTI } from './regole.js?my6en0tx';
+import { Opzioni } from './opzioni.js?my6en0tx';
+import { ottica, Vista } from './vista.js?my6en0tx';
+import { Sotto } from './sotto.js?my6en0tx';
+import { Santuario, TESTI } from './santuario.js?my6en0tx';
+import { PORTA } from './foro-dati.js?my6en0tx';
+import { LEZIONI } from './scuola.js?my6en0tx';
+import { RELIQUIA, RELIQUIE } from './reliquie.js?my6en0tx';
+import { bravo, codiceBuono, Rete } from './rete.js?my6en0tx';
+import { GARE, ORDINE, SCENARI } from './scenari.js?my6en0tx';
+import { conta, condivisa, esc, linkSfida, migliori, nome, pulisci, reclama, registra, riga, salva, sfida, tesori } from './classifica.js?my6en0tx';
+import { Clima } from './clima.js?my6en0tx';
+import { Arena, BotArena, CAMPO, Duello, RIPARI, SFIDANTI, Sfidante, nelMondo } from './arena.js?my6en0tx';
+import { CampoGara } from './campo.js?my6en0tx';
+import { EPOCHE, Passeggiata } from './tempo.js?my6en0tx';
+import { CENTRO, FOTO, FUORI, MAPPE, SUOLO, TUTTI } from './luoghi.js?my6en0tx';
+import { fotoAerea, indice, Trasloco } from './zone.js?my6en0tx';
+import { Epoche } from './epoche.js?my6en0tx';
+import { vesti } from './guardaroba.js?my6en0tx';
+import { POTERI } from './poteri.js?my6en0tx';
+import { profilo, registraPartita, salvaProfilo, giocabili, scopri } from './profilo.js?my6en0tx';
+import { NUOVO, novita, spogliatoio } from './spogliatoio.js?my6en0tx';
+import { Addobbi, AUGURI, eNatale } from './natale.js?my6en0tx';
+import { Capodanno, firma as firmaCapodanno, riquadro } from './capodanno.js?my6en0tx';
+import { invito, pieno } from './schermo.js?my6en0tx';
 
 const $ = id => document.getElementById(id), Q = new URLSearchParams(location.search), foglio = $('foglio');
 const CREDITI = 'Facciate da foto su Wikimedia Commons: Torre dell\'Orologio di Gianluca Cogoli (CC BY 3.0), Santa Maria dei Miracoli di Allan Parsons (CC BY 2.0), Torre della Pallata di Photo2023 (CC BY 4.0), raddrizzate e ritagliate.';
@@ -92,7 +93,7 @@ const chiave = () => (sc === 'giornate' ? '' : sc + '-') + diff;
 // home: gioca subito. prepara: personaggio e difficoltà. storie: gli altri scenari. passeggio: scegli l'anno. altro: guida, grafica, oggetti, crediti
 let pag = 'home', storia = [...ORDINE, ...GARE].includes(sc) ? sc : 'giornate';
 const PAGINE = {
-  home: () => `<div class="testa"><h1>10 GiornateZ</h1></div>${festa ? AUGURI : ''}
+  home: () => `<div class="testa"><h1>10 GiornateZ</h1></div>${festa ? AUGURI : ''}<div id="capo">${riquadro()}</div>
   <p class="lancio">Gli zombie austriaci del 1849 rivogliono Brescia. Difendi la Loggia.</p>
   ${gara ? `<p class="gara"><b>${esc(gara.nome)}</b> ti sfida: ${gara.punti.toLocaleString('it')} punti in «${SCENARI[gara.scenario].nome}», ${DIFFICOLTA[gara.livello].nome}. Stessa partita, stesse ondate. <button class="link" id="noGara">Lascia perdere</button></p>` : ''}
   <button id="gioca" class="grande"><canvas id="rit-${conMio() ? 'mio' : pg}" width="320" height="256"></canvas><span><b>${gara ? 'Accetta la sfida' : 'Gioca'}</b><small>${S().nome}, con ${conMio() ? esc(nome() || 'il tuo personaggio') : PERSONAGGI[pg].nome}. ${DIFFICOLTA[diff].nome}, ${S().durataTxt}.</small></span></button>
@@ -179,8 +180,8 @@ function fine(ok) {
     $('anc').onclick = uscendo(() => rete && !rete.ospite ? ($('anc').textContent = 'Decide chi ospita') : inizia()); if (sim.arena) $('men').textContent = 'Torna al menu'; $('men').onclick = uscendo(() => { if (rete) lascia(); menu(); }); if (!$('firma')) return;
     $('firma').onsubmit = async e => {
       e.preventDefault(); const n = pulisci($('chi').value); if (n.length < 2) { $('esito').textContent = 'Servono almeno due lettere o numeri.'; $('chi').focus(); return; }
-      v.nome = n; $('chi').blur(); $('esito').textContent = 'Registro…'; const mia = await registra(n); if (!$('esito')) return; if (mia.errore) { $('esito').textContent = mia.errore; $('chi').focus(); return; } $('firma').hidden = true; const mie = trovate.length ? await reclama(n, trovate) : null, tx = mie ? `<p>${mie.tue.length ? `Da oggi ${mie.tue.length === 1 ? 'è tuo di diritto' : 'sono tuoi di diritto'}: <b>${mie.tue.map(id => RELIQUIA[id].nome).join(', ')}</b>.` : ''} ${mie.altrui.map(([id, o]) => `${RELIQUIA[id].nome} era già di ${esc(o)}.`).join(' ')}</p>` : ''; if (rete || sim.gio.length > 1) { nome(n); if ($('esito')) $('esito').innerHTML = tx; return; } const q = await salva(v); if (!$('esito')) return;
-      $('esito').innerHTML = `${tx}<p>${esc(n)}, sei al posto <b>${q.posto}</b> ${q.dove === 'tutti' ? 'della classifica di tutti' : 'su questo dispositivo'}.${q.errore ? ` La classifica condivisa non ha accettato il punteggio: ${esc(q.errore)}.` : ''}</p><div class="riga"><button class="link" id="vedi">Vedi la classifica</button><button class="link" id="manda">Sfida un amico</button></div>`;
+      v.nome = n; $('chi').blur(); $('esito').textContent = 'Registro…'; const mia = await registra(n); if (!$('esito')) return; if (mia.errore) { $('esito').textContent = mia.errore; $('chi').focus(); return; } $('firma').hidden = true; const mie = trovate.length ? await reclama(n, trovate) : null, tx = mie ? `<p>${mie.tue.length ? `Da oggi ${mie.tue.length === 1 ? 'è tuo di diritto' : 'sono tuoi di diritto'}: <b>${mie.tue.map(id => RELIQUIA[id].nome).join(', ')}</b>.` : ''} ${mie.altrui.map(([id, o]) => `${RELIQUIA[id].nome} era già di ${esc(o)}.`).join(' ')}</p>` : ''; if (rete || sim.gio.length > 1) { nome(n); if ($('esito')) $('esito').innerHTML = tx; return; } const q = await salva(v), capo = firmaCapodanno(); if (!$('esito')) return;
+      $('esito').innerHTML = `${tx}${capo}<p>${esc(n)}, sei al posto <b>${q.posto}</b> ${q.dove === 'tutti' ? 'della classifica di tutti' : 'su questo dispositivo'}.${q.errore ? ` La classifica condivisa non ha accettato il punteggio: ${esc(q.errore)}.` : ''}</p><div class="riga"><button class="link" id="vedi">Vedi la classifica</button><button class="link" id="manda">Sfida un amico</button></div>`;
       $('vedi').onclick = () => tabellone(v); $('manda').onclick = async () => { const url = linkSfida(v), testo = `${punti.toLocaleString('it')} punti a 10 GiornateZ, «${sim.sc.nome}». Fai di meglio.`; try { if (navigator.share) await navigator.share({ title: '10 GiornateZ', text: testo, url }); else { await navigator.clipboard.writeText(`${testo} ${url}`); $('manda').textContent = 'Link copiato'; } } catch (e) { if (e.name !== 'AbortError') $('manda').outerHTML = `<input readonly value="${esc(url)}">`; } };
     };
   }, 1300);
@@ -325,7 +326,7 @@ function eventi() {
     case 'mira': attori.traccia(e.x, y(e.x, e.z) + 1.1, e.z, e.X, y(e.X, e.Z) + 1, e.Z, '#ff2010'); attori.lt[attori.li] = .7; break;
     case 'botto': { const v = vol(e.x, e.z), Y = y(e.x, e.z) + .4; suona('botto', v); scossa = Math.max(scossa, v * .9); if (v > 0) { attori.spruzza(e.x, Y, e.z, 26, '#ff9a3a', { v: e.r * 2.2, su: 5, s: 1.1, t: .35, g: 2 }); attori.spruzza(e.x, Y, e.z, 22, '#5a5248', { v: e.r * 1.4, su: 4, s: 1.6, t: 1.1, g: 1, a: .7 }); attori.spruzza(e.x, Y, e.z, 18, '#2a241c', { v: 7, su: 9, s: .25, t: .9, g: 16 }); } break; }
     case 'morte': attori.morte(e); suona('morte', vol(e.x, e.z)); tele.nota(e, sim); if (sim.sc.nemici[e.tipo].boss) notizia(sim.sc.flash[e.tipo]()); break;
-    case 'fendente': attori.taglio(e.x, e.z, e.a); suona('fendente'); break;
+    case 'fendente': attori.taglio(e.x, e.z, e.a); suona('fendente'); if (sim.g.p.stelline) for (let i = -3; i < 4; i++) attori.spruzza(e.x + Math.sin(e.a + i * .32) * 2, y(e.x, e.z) + 1.2, e.z + Math.cos(e.a + i * .32) * 2, 5, i % 2 ? '#ffb040' : '#fff0c0', { v: 4, su: 2.4, s: .17, t: .45 }); break;
     case 'ferito': if (!io) break; suona('ferito'); $('sangue').style.opacity = .85; scossa = Math.max(scossa, .3); break;
     case 'caduto': if (!io) { avviso(sim.duello ? `${e.nome} è fuori` : `${e.nome || 'Un compagno'} è a terra`, 2.4); break; } chiudi(); if (sim.duello) { avviso('Colpito', 2); suona('perso'); break; } avviso(e.fuori ? 'Vite finite: rientri alla prossima alba' : 'Sei a terra', 3); notizia(sim.sc.flash.caduto()); suona('perso'); break;
     case 'barricata': attori.barricata(e.b); suona('barricata'); attori.spruzza(e.b.x, y(e.b.x, e.b.z) + .4, e.b.z, 22, '#b9ab90', { v: 5, su: 2, s: .9, t: .7, g: 1, a: .6 }); break;
@@ -555,6 +556,7 @@ function giro(ora, nascosto) {
 }
 // Con ?regia il tempo avanza solo a comando: serve a riprendere il gioco fotogramma per fotogramma (strumenti/reel.mjs)
 if (regia) { let ora = prima; regia.passo = ms => giro(ora += ms); regia.salta = n => { while (n-- > 0) { if (bot) bot.passo(); sim.passo(); eventi(); } }; regia.zoom = z => { zoom = z; }; regia.ritratti = () => ritratti(); window.regia = regia; }
+if (!regia) { const capodanno = new Capodanno(suona); setInterval(() => capodanno.passo(stato), 200); }
 // chi tiene il menu aperto a cavallo della mezzanotte lo vede cambiare da solo
 setInterval(() => { if (stato === 'menu' && foglio.querySelector('.menu') && eNatale() !== festa) { const y = foglio.scrollTop; menu(pag); foglio.scrollTop = y; } }, 5000);
 document.addEventListener('fullscreenchange', () => { if (stato === 'menu' && $('mPieno')) $('mPieno').hidden = pieno(); });

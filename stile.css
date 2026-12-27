@@ -209,3 +209,12 @@ body.santuario #hud>*:not(#tPausa){visibility:hidden}
 @media(orientation:portrait) and (max-width:700px){.menu .porte{grid-template-columns:1fr}.grande canvas{width:38%;aspect-ratio:auto;object-fit:cover}}
 @media(orientation:landscape) and (max-height:520px){.p-home .testa h1{font-size:38px}.tocco .p-home .lancio{margin:4px 0 8px}.grande canvas{width:112px}.grande b{font-size:32px}.tocco .p-home .porte button{padding:8px 12px}.tocco .p-home .porte{margin:6px 0}}
 .menu .eroi .mio:not(:has(canvas)){order:9}@media(orientation:portrait){.tocco .menu .eroi .mio .vuoto{aspect-ratio:7;font-size:36px}}
+/* ---------- Capodanno ---------- */
+#fuochi{position:fixed;inset:0;width:100%;height:100%;z-index:8;pointer-events:none}
+#conto{position:fixed;left:50%;transform:translateX(-50%);z-index:9;pointer-events:none;color:#fff;text-align:center;font:400 16px/1.35 var(--sans);text-shadow:0 1px 5px #000c}#conto b{font-family:var(--serif);font-weight:400;font-variant-numeric:tabular-nums}
+#conto.piccolo{bottom:max(12px,env(safe-area-inset-bottom));background:#15130fd0;padding:4px 14px;white-space:nowrap}#conto.piccolo b{font-size:20px;color:#ffd27a}
+#conto.ultimi{top:15vh}#conto.ultimi b{font-size:min(30vh,48vw);line-height:.9;color:#ffd27a}
+#conto.auguroni{top:14vh;width:min(560px,90vw);background:#15130fe0;padding:18px 22px}#conto.auguroni b{display:block;font-size:clamp(44px,10vw,84px);line-height:1;color:#ffd27a}#conto.auguroni span{display:block;margin-top:10px;font-size:18px;text-wrap:pretty}
+.capo{background:var(--inchiostro);display:flex;gap:6px 18px;align-items:baseline;flex-wrap:wrap}.capo strong{font:400 38px/1 var(--serif);color:#ffd27a;font-variant-numeric:tabular-nums}.capo span{flex:1 1 260px}.capo b{font:inherit;color:#ffd27a;margin:0}.tocco .capo b{font-size:inherit}
+@media(min-width:900px){#conto.piccolo{left:32%}}
+@media(orientation:landscape){.tocco #conto.piccolo{left:calc(var(--l) + 86px);top:41px;bottom:auto;transform:none;padding:0 8px;font-size:13px;line-height:20px}.tocco #conto.piccolo b{font-size:15px}}

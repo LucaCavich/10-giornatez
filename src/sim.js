@@ -1,11 +1,11 @@
 // Simulazione completa della partita. Non conosce la grafica: gira uguale nel browser e nei test.
-import { Campo } from './mondo.js?my5pgkux';
-import { TEMPO_TG } from './telerutto.js?my5pgkux';
-import { CIVILI, FURIA, PRESIDIO, REGISTA, SOS, BANDE, ARMI, BARRICATE, DIFESE, PREMI, DIFFICOLTA, PERSONAGGI, PIATTI, TEMPO_SCELTA, MAX_NEMICI } from './regole.js?my5pgkux';
-import { SCENARI } from './scenari.js?my5pgkux';
-import { doti, vesti } from './guardaroba.js?my5pgkux';
-import { attratto, forse, passoPoteri, poteriVuoti, usaPotere } from './poteri.js?my5pgkux';
-import { Scuola } from './scuola.js?my5pgkux';
+import { Campo } from './mondo.js?my6en0tx';
+import { TEMPO_TG } from './telerutto.js?my6en0tx';
+import { CIVILI, FURIA, PRESIDIO, REGISTA, SOS, BANDE, ARMI, BARRICATE, DIFESE, PREMI, DIFFICOLTA, PERSONAGGI, PIATTI, TEMPO_SCELTA, MAX_NEMICI } from './regole.js?my6en0tx';
+import { SCENARI } from './scenari.js?my6en0tx';
+import { doti, vesti } from './guardaroba.js?my6en0tx';
+import { attratto, forse, passoPoteri, poteriVuoti, usaPotere } from './poteri.js?my6en0tx';
+import { Scuola } from './scuola.js?my6en0tx';
 
 export const DT = 1 / 30;
 const H2 = 3; // lato (m) delle caselle usate per cercare i vicini
@@ -437,7 +437,7 @@ export class Sim {
     }
     if (I.sciabola && g.cdS <= 0) {
       g.cdS = .42; const R = 2.7 * (this.mod.sciabola > 1 ? 1.25 : 1); this.ev('fendente', { x: g.x, z: g.z, a: g.a });
-      this.attorno(g.x, g.z, n => { const d = Math.hypot(n.x - g.x, n.z - g.z), q = Math.atan2(n.x - g.x, n.z - g.z) - g.a; if (d < R + n.r && (Math.cos(q) > .4 || d < .9)) this.ferisci(n, 42 * this.mod.sciabola * dan, g.x, g.z, 1.3); });
+      this.attorno(g.x, g.z, n => { const d = Math.hypot(n.x - g.x, n.z - g.z), q = Math.atan2(n.x - g.x, n.z - g.z) - g.a; if (d < R + n.r && (Math.cos(q) > .4 || d < .9)) { this.ferisci(n, 42 * this.mod.sciabola * dan, g.x, g.z, 1.3); if (g.p.stelline && n.hp > 0) { if (!(n.brucia > this.t)) n.tBr = this.t + .5; n.brucia = this.t + 3.05; } } });
     }
     const dif = this.difese.find(d => d.hp < d.max - 2 && Math.hypot(d.x - g.x, d.z - g.z) < 3.4), rv = this.rioneVicino(), bar = this.barrVicina(g.x, g.z, 3.2);
     if (rv && !rv.preso) g.azione = { tipo: this.inFronte(rv) ? 'libera' : 'lontano', r: rv, k: rv.alzata / 2 };
@@ -476,7 +476,7 @@ export class Sim {
     const w = this.w, capi = this.nemici.filter(n => n.tipo === 'ufficiale' || n.tipo === 'haynau');
     const As = this.asino?.stato !== 'fuga' ? this.asino : null;
     for (const n of [...this.nemici]) {
-      if (n.hp <= 0) continue; if (n.tipo === 'mangano') { n.v = 0; n.att = Math.max(0, n.att - dt * .8); this.tiraMangano(n, dt); continue; }
+      if (n.hp <= 0) continue; if (n.brucia && n.tBr <= this.t && n.tBr <= n.brucia) { n.tBr += .5; this.ferisci(n, 8, n.x, n.z, 0); if (n.hp <= 0) continue; } if (n.tipo === 'mangano') { n.v = 0; n.att = Math.max(0, n.att - dt * .8); this.tiraMangano(n, dt); continue; }
       const T = this.sc.nemici[n.tipo]; n.cd -= dt; n.att = Math.max(0, n.att - dt * 3); n.ira -= dt; n.vx = n.vz = 0; if (n.sonno > this.t) { n.v = n.mira = 0; continue; } // il nonno racconta
       const { g, d: dg } = this.presso(n.x, n.z), c = w.i(n.x, n.z), dBand = this.cNem.dist(c);
       const mult = capi.some(u => u !== n && (u.x - n.x) ** 2 + (u.z - n.z) ** 2 < 150) ? 1.35 : 1;
