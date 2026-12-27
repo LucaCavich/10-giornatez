@@ -1,11 +1,11 @@
 // Simulazione completa della partita. Non conosce la grafica: gira uguale nel browser e nei test.
-import { Campo } from './mondo.js?my2ddvut';
-import { TEMPO_TG } from './telerutto.js?my2ddvut';
-import { CIVILI, FURIA, PRESIDIO, REGISTA, SOS, BANDE, ARMI, BARRICATE, DIFESE, PREMI, DIFFICOLTA, PERSONAGGI, PIATTI, TEMPO_SCELTA, MAX_NEMICI } from './regole.js?my2ddvut';
-import { SCENARI } from './scenari.js?my2ddvut';
-import { doti, vesti } from './guardaroba.js?my2ddvut';
-import { attratto, forse, passoPoteri, poteriVuoti, usaPotere } from './poteri.js?my2ddvut';
-import { Scuola } from './scuola.js?my2ddvut';
+import { Campo } from './mondo.js?my5pgkux';
+import { TEMPO_TG } from './telerutto.js?my5pgkux';
+import { CIVILI, FURIA, PRESIDIO, REGISTA, SOS, BANDE, ARMI, BARRICATE, DIFESE, PREMI, DIFFICOLTA, PERSONAGGI, PIATTI, TEMPO_SCELTA, MAX_NEMICI } from './regole.js?my5pgkux';
+import { SCENARI } from './scenari.js?my5pgkux';
+import { doti, vesti } from './guardaroba.js?my5pgkux';
+import { attratto, forse, passoPoteri, poteriVuoti, usaPotere } from './poteri.js?my5pgkux';
+import { Scuola } from './scuola.js?my5pgkux';
 
 export const DT = 1 / 30;
 const H2 = 3; // lato (m) delle caselle usate per cercare i vicini

@@ -1,7 +1,8 @@
 // Mondo di gioco: trasforma la mappa in una griglia calpestabile. Nessuna dipendenza dalla grafica.
-import { RELIQUIE } from './reliquie.js?my2ddvut';
-import { grigliaForo, quotaForo } from './foro-dati.js?my2ddvut';
-import { ritocca, PORTICI, fascia, METRO_VITTORIA, RAMPA, FONTANA, CENTRO_FONTANA, ARENGARIO, allarga } from './piazze-dati.js?my2ddvut';
+import { RELIQUIE } from './reliquie.js?my5pgkux';
+import { grigliaForo, quotaForo } from './foro-dati.js?my5pgkux';
+import { solidiChiese } from './chiese-dati.js?my5pgkux';
+import { ritocca, PORTICI, fascia, METRO_VITTORIA, RAMPA, FONTANA, CENTRO_FONTANA, ARENGARIO, allarga } from './piazze-dati.js?my5pgkux';
 export const CELLA = 1.5;
 export const hash = n => { let h = Math.imul(n | 0, 2654435761) >>> 0; h ^= h >>> 15; h = Math.imul(h, 2246822519) >>> 0; return ((h ^ (h >>> 13)) >>> 0) / 4294967296; };
 
@@ -168,6 +169,7 @@ export class Mondo {
     if (!m.zona) { this.riempi([allarga(FONTANA, CENTRO_FONTANA, 1.05)], c => { g[c] = 4; }); const [x, z] = ARENGARIO; this.riempi([[[x - 3, z - 3], [x + 3, z - 3], [x + 3, z + 3], [x - 3, z + 3]]], c => { g[c] = 2; }); }
     const [lx, lz] = m.zona ? [(this.x0 + this.x1) / 2, (this.z0 + this.z1) / 2] : this.xy(RIONI[0]);
     if (!m.zona) grigliaForo(this);
+    if (!m.zona) for (const r of solidiChiese(m)) this.riempi([r], c => { g[c] = 2; });
     this.parcheggia();
     // tieni solo ciò che si raggiunge a piedi da piazza della Loggia
     const visto = new Uint8Array(g.length), q = [this.vicino(lx, lz)]; visto[q[0]] = 1;
