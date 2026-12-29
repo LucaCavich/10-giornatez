@@ -32,8 +32,8 @@ Tutte da Wikimedia Commons, ridotte e convertite in webp. Associazione file/pagi
 | miracoli-xilografia | ignoto | Public domain | https://commons.wikimedia.org/wiki/File:Brescia_chiesa_di_Santa_Maria_dei_Miracoli_xilografia.jpg |
 | stazione-1902 | Mario Gabinio | CC BY 3.0 it | https://commons.wikimedia.org/wiki/File:Gabinio.Brescia_Dalla_Stazione._Brescia,_Veduta_Dal_Piazzale_Della_Stazione_11A63.jpg |
 | venezia-1932 | Unknown photographer (maybe the source: C. Savoldi) | Public domain | https://commons.wikimedia.org/wiki/File:1932-04-09_Mille_Miglia_Viale_Venezia_Brescia_start.jpg |
-| miracoli-1902 | Mario Gabinio | CC BY 3.0 it | https://commons.wikimedia.org/wiki/File:Gabinio.Brescia_-Il_Duomo-._Brescia,_Il_Duomo,_Prospetto,_Vista_Di_Scorcio_Da_Sud_11A69.jpg |
-| duomo-1902 | Mario Gabinio | CC BY 3.0 it | https://commons.wikimedia.org/wiki/File:Gabinio.Brescia_-Chiesa_Dei_Miracoli._Brescia,_Chiesa_Di_Santa_Maria_Dei_Miracoli,_Protiro_Corinzio_11A68.jpg |
+| miracoli-1902 | Mario Gabinio | CC BY 3.0 it | https://commons.wikimedia.org/wiki/File:Gabinio.Brescia_-Chiesa_Dei_Miracoli._Brescia,_Chiesa_Di_Santa_Maria_Dei_Miracoli,_Protiro_Corinzio_11A68.jpg |
+| duomo-1902 | Mario Gabinio | CC BY 3.0 it | https://commons.wikimedia.org/wiki/File:Gabinio.Brescia_-Il_Duomo-._Brescia,_Il_Duomo,_Prospetto,_Vista_Di_Scorcio_Da_Sud_11A69.jpg |
 | orologio-1902 | Mario Gabinio | CC BY 3.0 it | https://commons.wikimedia.org/wiki/File:Gabinio.Brescia_-Antico_Orologio_-Piazza_Vecchia._Brescia,_Piazza_Della_Loggia,_Particolare_Dei_Portici_Con_La_Torre_Dell%27orologio_11A66.jpg |
 | pianta-1599 | ignoto | Public domain | https://commons.wikimedia.org/wiki/File:La_magnifica_citt%C3%A0_di_Brescia_-_btv1b531703051_(2_of_3).jpg |
 | pianta-1640 | Valesio, Francesco (1560?-164.?). Graveur | Public domain | https://commons.wikimedia.org/wiki/File:Vues_et_plans_de_villes_-_estampe_-_Fr._Valesio_f._-_btv1b8452405h_(021_of_232).jpg |
@@ -42,6 +42,21 @@ Tutte da Wikimedia Commons, ridotte e convertite in webp. Associazione file/pagi
 | pianta-1867 | Internet Archive Book Images | No restrictions | https://commons.wikimedia.org/wiki/File:Italy-_handbook_for_travellers._First_Part,_Northern_Italy_(1867)_(14591973830).jpg |
 | quartieri-1972 | LanzaCricchio | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Brescia_quartieri_mappa_1972.jpg |
 | sanpolo-1972 | LanzaCricchio | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:19_San_Polo_1972.jpg |
+| loggia-rossetti-1870 | Giacomo Rossetti, collezione Rijksmuseum | CC0 | https://commons.wikimedia.org/wiki/File:Palazzo_Communale_te_Brescia,_RP-F-00-92.jpg |
+| monte-rossetti-1870 | Giacomo Rossetti, collezione Rijksmuseum | CC0 | https://commons.wikimedia.org/wiki/File:Palazzo_Communale_in_Brescia,_RP-F-00-93.jpg |
+| pallata-1910 | Autore ignoto | Public domain | https://commons.wikimedia.org/wiki/File:Bergamo_e_sue_valli,_Brescia_e_sue_valli,_Lago_d%27Iseo,_Valcamonica_p108.jpg |
+| arnaldo-1910 | Autore ignoto | Public domain | https://commons.wikimedia.org/wiki/File:Bergamo_e_sue_valli,_Brescia_e_sue_valli,_Lago_d%27Iseo,_Valcamonica_p116.jpg |
+| sanfaustino-700 | Autore non indicato | Public domain | https://commons.wikimedia.org/wiki/File:San_Faustino_maggiore_(Brescia)_(incisione).jpg |
+| sanfaustino-anni20 | Autore non indicato | Public domain | https://commons.wikimedia.org/wiki/File:San_Faustino_maggiore_(Brescia)_(cartolina_anni_%2720).jpg |
+| sanfaustino-mobili | Autore ignoto | Public domain | https://commons.wikimedia.org/wiki/File:Brescia,_via_San_Faustino_-_1.jpg |
+| sanfaustino-piazza | Autore ignoto | Public domain | https://commons.wikimedia.org/wiki/File:Brescia,_via_San_Faustino_-_2.JPG |
+| miracoli-rossetti-1 | Giacomo Rossetti, collezione Rijksmuseum | CC0 | https://commons.wikimedia.org/wiki/File:Santa_Maria_dei_Miracoli_in_Brescia,_RP-F-00-88.jpg |
+| miracoli-rossetti-2 | Giacomo Rossetti, collezione Rijksmuseum | CC0 | https://commons.wikimedia.org/wiki/File:Santa_Maria_dei_Miracoli_in_Brescia,_RP-F-00-89.jpg |
+| miracoli-rossetti-3 | Giacomo Rossetti, collezione Rijksmuseum | CC0 | https://commons.wikimedia.org/wiki/File:Santa_Maria_dei_Miracoli,_Brescia,_RP-F-00-91.jpg |
+| vittoria-fortepan-1935 | Fortepan, dono di Gyula Simon | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Piazza_della_Vittoria,_az_Era_fascista_(-_Fortepan_58078.jpg |
+| vittoria-portici-1936 | Autore non indicato | Public domain | https://commons.wikimedia.org/wiki/File:Bigio_da_via_X_giornate.jpg |
+| zanardelli-tram | Autore ignoto | Public domain | https://commons.wikimedia.org/wiki/File:Brescia,_corso_Zanardelli.jpg |
+| duomi-1961 | Autore non indicato | Public domain | https://commons.wikimedia.org/wiki/File:BS-Brescia-1961-Duomo-vecchio-e-nuovo.jpg |
 
 L'[Archivio fotografico Negri](https://www.negri.it/archivi-fotografici/archivio-fotografico-negri/) è di sola consultazione: le lastre sulle Pescherie (001873, 084199, 084230, 086935, 087102) sono state guardate come riferimento, nessuna immagine è copiata qui. Per usarle nel gioco serve il permesso della Fondazione Negri.
 

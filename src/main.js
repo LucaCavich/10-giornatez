@@ -1,37 +1,37 @@
 import * as T from 'three';
-import { Mondo } from './mondo.js?my6en0tx';
-import { Sim, DT } from './sim.js?my6en0tx';
-import { Bot } from './bot.js?my6en0tx';
-import { Citta, uni, caricaMateriali } from './citta.js?my6en0tx';
-import { Attori, TINTE } from './attori.js?my6en0tx';
-import { Tocco, TOCCO, inPiedi, schermoIntero as intero } from './tocco.js?my6en0tx';
-import { accendi, muto, suona } from './suoni.js?my6en0tx';
-import { TeleRutto, FACCE, UMORE, TEMPO_TG, pezzo, inizio } from './telerutto.js?my6en0tx';
-import { CIVILI, TEMPO_SCELTA, ARMI, BANDE, BARRICATE, DIFESE, DIFFICOLTA, PERSONAGGI, RACCONTI } from './regole.js?my6en0tx';
-import { Opzioni } from './opzioni.js?my6en0tx';
-import { ottica, Vista } from './vista.js?my6en0tx';
-import { Sotto } from './sotto.js?my6en0tx';
-import { Santuario, TESTI } from './santuario.js?my6en0tx';
-import { PORTA } from './foro-dati.js?my6en0tx';
-import { LEZIONI } from './scuola.js?my6en0tx';
-import { RELIQUIA, RELIQUIE } from './reliquie.js?my6en0tx';
-import { bravo, codiceBuono, Rete } from './rete.js?my6en0tx';
-import { GARE, ORDINE, SCENARI } from './scenari.js?my6en0tx';
-import { conta, condivisa, esc, linkSfida, migliori, nome, pulisci, reclama, registra, riga, salva, sfida, tesori } from './classifica.js?my6en0tx';
-import { Clima } from './clima.js?my6en0tx';
-import { Arena, BotArena, CAMPO, Duello, RIPARI, SFIDANTI, Sfidante, nelMondo } from './arena.js?my6en0tx';
-import { CampoGara } from './campo.js?my6en0tx';
-import { EPOCHE, Passeggiata } from './tempo.js?my6en0tx';
-import { CENTRO, FOTO, FUORI, MAPPE, SUOLO, TUTTI } from './luoghi.js?my6en0tx';
-import { fotoAerea, indice, Trasloco } from './zone.js?my6en0tx';
-import { Epoche } from './epoche.js?my6en0tx';
-import { vesti } from './guardaroba.js?my6en0tx';
-import { POTERI } from './poteri.js?my6en0tx';
-import { profilo, registraPartita, salvaProfilo, giocabili, scopri } from './profilo.js?my6en0tx';
-import { NUOVO, novita, spogliatoio } from './spogliatoio.js?my6en0tx';
-import { Addobbi, AUGURI, eNatale } from './natale.js?my6en0tx';
-import { Capodanno, firma as firmaCapodanno, riquadro } from './capodanno.js?my6en0tx';
-import { invito, pieno } from './schermo.js?my6en0tx';
+import { Mondo } from './mondo.js?my8nvceo';
+import { Sim, DT } from './sim.js?my8nvceo';
+import { Bot } from './bot.js?my8nvceo';
+import { Citta, uni, caricaMateriali } from './citta.js?my8nvceo';
+import { Attori, TINTE } from './attori.js?my8nvceo';
+import { Tocco, TOCCO, inPiedi, schermoIntero as intero } from './tocco.js?my8nvceo';
+import { accendi, muto, suona } from './suoni.js?my8nvceo';
+import { TeleRutto, FACCE, UMORE, TEMPO_TG, pezzo, inizio } from './telerutto.js?my8nvceo';
+import { CIVILI, TEMPO_SCELTA, ARMI, BANDE, BARRICATE, DIFESE, DIFFICOLTA, PERSONAGGI, RACCONTI } from './regole.js?my8nvceo';
+import { Opzioni } from './opzioni.js?my8nvceo';
+import { ottica, Vista } from './vista.js?my8nvceo';
+import { Sotto } from './sotto.js?my8nvceo';
+import { Santuario, TESTI } from './santuario.js?my8nvceo';
+import { PORTA } from './foro-dati.js?my8nvceo';
+import { LEZIONI } from './scuola.js?my8nvceo';
+import { RELIQUIA, RELIQUIE } from './reliquie.js?my8nvceo';
+import { bravo, codiceBuono, Rete } from './rete.js?my8nvceo';
+import { GARE, ORDINE, SCENARI } from './scenari.js?my8nvceo';
+import { conta, condivisa, esc, linkSfida, migliori, nome, pulisci, reclama, registra, riga, salva, sfida, tesori } from './classifica.js?my8nvceo';
+import { Clima } from './clima.js?my8nvceo';
+import { Arena, BotArena, CAMPO, Duello, RIPARI, SFIDANTI, Sfidante, nelMondo } from './arena.js?my8nvceo';
+import { CampoGara } from './campo.js?my8nvceo';
+import { EPOCHE, Passeggiata } from './tempo.js?my8nvceo';
+import { CENTRO, FOTO, FUORI, MAPPE, SUOLO, TUTTI } from './luoghi.js?my8nvceo';
+import { fotoAerea, indice, Trasloco } from './zone.js?my8nvceo';
+import { Epoche } from './epoche.js?my8nvceo';
+import { vesti } from './guardaroba.js?my8nvceo';
+import { POTERI } from './poteri.js?my8nvceo';
+import { profilo, registraPartita, salvaProfilo, giocabili, scopri } from './profilo.js?my8nvceo';
+import { NUOVO, novita, spogliatoio } from './spogliatoio.js?my8nvceo';
+import { Addobbi, AUGURI, eNatale } from './natale.js?my8nvceo';
+import { Capodanno, firma as firmaCapodanno, riquadro } from './capodanno.js?my8nvceo';
+import { invito, pieno } from './schermo.js?my8nvceo';
 
 const $ = id => document.getElementById(id), Q = new URLSearchParams(location.search), foglio = $('foglio');
 const CREDITI = 'Facciate da foto su Wikimedia Commons: Torre dell\'Orologio di Gianluca Cogoli (CC BY 3.0), Santa Maria dei Miracoli di Allan Parsons (CC BY 2.0), Torre della Pallata di Photo2023 (CC BY 4.0), raddrizzate e ritagliate.';
@@ -63,10 +63,11 @@ const opz = new Opzioni(R, applica), schermoIntero = () => intero(opz.o.verso); 
 // Dall'alto o in prima persona. Col mouse serve il blocco del puntatore, che il browser concede solo dopo un clic
 const blocca = () => { if (vista.on && !dita && !document.pointerLockElement) $('scena').requestPointerLock?.()?.catch?.(() => {}); };
 function guarda(si) { vista.accendi(si, sim ? sim.g.a : 0); attori.prima(si); document.body.classList.toggle('prima', si); if (si) blocca(); else if (document.pointerLockElement) document.exitPointerLock(); }
-let annoP = +Q.get('anno') || 1910; const S = () => SCENARI[sc]; if (gara) { sc = gara.scenario; diff = gara.livello; }
+let annoP = +Q.get('anno') || 1910; const VISITA = Q.has('visita'); if (VISITA) { sc = 'passeggiata'; document.title = 'Brescia nel tempo'; document.body.classList.add('visita'); } // solo la città storica, senza il gioco attorno: la apre il sito del catalogo
+ const S = () => SCENARI[sc]; if (gara) { sc = gara.scenario; diff = gara.livello; }
 const tempoFa = () => festa ? 'neve' : S().clima; function ambiente() { attori.vesti(S().veste); attori.stendardo(S().bandiera); clima.scegli(tempoFa()); uni.uNeve.value = tempoFa() === 'neve' ? 1 : 0; } ambiente();
 // Il tema di Natale si accende e si spegne solo dal menu, mai a metà partita
-function calendario() { const si = eNatale(); if (si === festa) return false; festa = si; document.body.classList.toggle('natale', si); attori.festa(si); addobbi.accendi(si); ambiente(); return true; } calendario();
+function calendario() { const si = eNatale() && !VISITA; if (si === festa) return false; festa = si; document.body.classList.toggle('natale', si); attori.festa(si); addobbi.accendi(si); ambiente(); return true; } calendario();
 applica(opz.o); pronto = true; const L0 = mondo.rioni[0]; fuoco.set(L0.x, mondo.quota(L0.x, L0.z), L0.z);
 
 // ---------- il personaggio creato dal giocatore ----------
@@ -105,13 +106,14 @@ const PAGINE = {
   prepara: () => { const X = S(), rec = record()[chiave()]; return `${testata(daStorie || Q.has('scenario') ? X.nome : 'La tua partita')}<p>${X.intro} <b class="dur">${X.durataTxt[0].toUpperCase() + X.durataTxt.slice(1)}.</b></p><h2>Chi sei</h2>
   <div class="eroi"><button data-p="mio" class="mio${conMio() ? ' on' : ''}">${prof ? '<canvas id="rit-mio" width="320" height="256"></canvas>' : '<i class="vuoto">+</i>'}<b>${prof ? esc(nome() || 'Il tuo personaggio') : 'Crea il tuo'}</b><small>${prof ? `Doti di ${PERSONAGGI[prof.base].nome}. Tocca di nuovo per cambiarlo.` : 'Volto, vestiti e abiti da sbloccare giocando.'}</small></button>${Object.entries(PERSONAGGI).map(([k, p]) => p.u && !giocabili().includes(k) ? `<button class="segreto" id="ignoto"><canvas id="rit-${k}" width="320" height="256"></canvas><b>?</b><small>${p.u.t}</small></button>` : `<button data-p="${k}" class="${p.u ? 'segreto ' : ''}${k === pg && !conMio() ? 'on' : ''}"><canvas id="rit-${k}" width="320" height="256"></canvas><b>${p.nome}</b><small>${p.chi}</small><small class="d">${p.dote.nome}: ${p.dote.desc}</small></button>`).join('')}</div>
   <div class="riga"><div class="seg">${Object.entries(DIFFICOLTA).map(([k, d]) => `<button data-d="${k}" class="${k === diff ? 'on' : ''}">${d.nome}</button>`).join('')}</div><span>${rec ? `Il tuo record: ${rec.punti.toLocaleString('it')} punti` : ''}</span><button class="via" id="gioca">${X.modo === 'asino' ? 'In cammino' : inGara() ? 'In campo' : 'Alle barricate'}</button></div>`; },
-  passeggio: () => `${testata(SCENARI.passeggiata.nome)}<p>${SCENARI.passeggiata.intro}</p><h2>Da che anno parti</h2><div class="anni">${EPOCHE.map(e => `<button data-y="${e.anno}" class="${e.anno === annoP ? 'on' : ''}"><strong>${e.anno}</strong><small>${e.titolo}</small></button>`).join('')}</div><div class="riga"><span></span><button class="via" id="gioca">A passeggio</button></div>`,
+  passeggio: () => `${VISITA ? `<div class="testa"><h1>Brescia nel tempo</h1>${document.referrer ? '<button class="link" id="alSito">Torna al sito</button>' : ''}</div>` : testata(SCENARI.passeggiata.nome)}<p>${SCENARI.passeggiata.intro}</p><h2>Da che anno parti</h2><div class="anni">${EPOCHE.map(e => `<button data-y="${e.anno}" class="${e.anno === annoP ? 'on' : ''}"><strong>${e.anno}</strong><small>${e.titolo}</small></button>`).join('')}</div><div class="riga"><span></span><button class="via" id="gioca">A passeggio</button></div>${VISITA ? FONTI_VISITA : ''}`,
   altro: () => `${testata('Guida, opzioni e crediti')}<div class="porte lista"><button id="mGuida"><b>Come si gioca</b><small>Obiettivi, risorse e comandi.</small></button><button id="mScuola"><b>Addestramento</b><small>12 lezioni brevi, cinque minuti, nessuna fretta.</small></button><button id="mIo"><b>Il tuo personaggio</b><small>Volto, vestiti e abiti da sbloccare.</small></button><button id="mTes"><b>Oggetti nascosti e foto d'epoca</b><small>Dodici oggetti unici da trovare in città.</small></button><button id="mOpz"><b>Grafica e visuale</b><small>Qualità, prima persona, verso del telefono.</small></button>${TOCCO && !pieno() ? '<button id="mPieno"><b>Schermo intero</b><small>Come togliere le barre del browser.</small></button>' : ''}</div><h2>Crediti</h2>
   <p class="fonte">TELE RUTTO è una parodia, senza legami con emittenti vere. Mappa © OpenStreetMap contributors (ODbL). Quote: Terrain Tiles, AWS Open Data. Alberi: Canopy Height Maps v2, Meta e World Resources Institute (CC BY 4.0, immagini © 2016 Vantor), rielaborati. Foto aerea 1975 e uso del suolo 1954: Regione Lombardia, CC BY 4.0, rielaborati; quali case c'erano è una stima nostra. ${CREDITI} Personaggi e notiziario sono inventati. Contiamo quante volte si apre il gioco e quante partite si giocano: solo totali per giorno, senza cookie e senza sapere chi sei.</p>`,
 };
+const FONTI_VISITA = `<h2>Quanto è precisa</h2><p class="fonte">Strade ed edifici vengono dalla mappa di oggi: per gli anni passati li correggiamo dove foto, stampe e carte lo permettono. Forma dei vicoli scomparsi, colori e interni sono spesso immaginati, e quando è così lo scriviamo sul posto.</p><p class="fonte">Mappa © OpenStreetMap contributors (ODbL). Quote: Terrain Tiles, AWS Open Data. Alberi: Canopy Height Maps v2, Meta e World Resources Institute (CC BY 4.0, immagini © 2016 Vantor), rielaborati. Foto aerea 1975 e uso del suolo 1954: Regione Lombardia, CC BY 4.0, rielaborati. ${CREDITI}</p>`;
 const testata = t => `<div class="testa"><h1>${t}</h1><button class="link" id="chiudi">Indietro</button></div>`;
 function menu(p) {
-  pag = PAGINE[p] ? p : 'home'; const era = sc; sc = pag === 'passeggio' ? 'passeggiata' : storia;
+  pag = VISITA ? 'passeggio' : PAGINE[p] ? p : 'home'; const era = sc; sc = pag === 'passeggio' ? 'passeggiata' : storia;
   trasloco.torna(); stato = 'menu'; guarda(false); chiudi(); mondo.ripristina(); campo.mostra(false); epoche.imposta(null); delete mondo.tolti; mondo.case = []; vista.lati = null; $('tempo').hidden = $('fumetto').hidden = $('fotona').hidden = true; attori.segnali(true); document.body.classList.remove('arena', 'passeggio'); if (sc !== era) ambiente(); $('hud').hidden = true; $('dita').hidden = true;
   calendario(); foglio.innerHTML = `<div class="proclama menu p-${pag}">${PAGINE[pag]()}</div>`; foglio.scrollTop = 0; ritratti();
   const tutti = (q, f) => foglio.querySelectorAll(q).forEach(b => { b.onclick = () => f(b); }), su = (id, f) => { if ($(id)) $(id).onclick = f; }, acceso = (q, b) => foglio.querySelectorAll(q).forEach(o => o.classList.toggle('on', o === b));
@@ -120,7 +122,7 @@ function menu(p) {
   tutti('[data-p]', b => { if (b.dataset.p === 'mio' && (!prof || conMio())) return camerino('prepara'); scegliEroe(b.dataset.p); acceso('[data-p]', b); });
   su('ignoto', () => { $('ignoto').querySelector('small').textContent = PERSONAGGI.nonno.u.t2; }); su('noGara', () => resta(() => {})); su('chiudi', () => menu(pag === 'prepara' && daStorie ? 'storie' : 'home')); su('mPrepara', () => { daStorie = false; menu('prepara'); });
   su('gioca', () => { rete = null; inizia(); }); su('mScuola', () => { gara = null; sc = 'scuola'; inizia(); }); su('mInsieme', () => insieme()); su('mDuello', () => insieme('', true)); su('cla', () => tabellone());
-  su('mGuida', guida); su('mIo', () => camerino('altro')); su('mTes', museo); su('mOpz', () => pannello(() => menu('altro'))); su('mPieno', () => invito(schermoIntero, true));
+  su('alSito', () => { location.href = document.referrer; }); su('mGuida', guida); su('mIo', () => camerino('altro')); su('mTes', museo); su('mOpz', () => pannello(() => menu('altro'))); su('mPieno', () => invito(schermoIntero, true));
 }
 let daStorie = false;
 const fattaScuola = () => { try { return !!localStorage.getItem('giornatez-scuola'); } catch { return false; } }, foglietto = (t, h, chi = '') => { foglio.innerHTML = `<div class="proclama ${chi}"><div class="testa"><h1>${t}</h1><button class="link" id="chiudi">Indietro</button></div>${h}</div>`; foglio.scrollTop = 0; };
@@ -153,7 +155,10 @@ function inizia() {
     const altri = giocabili().filter(k => k !== pg), s = new Duello(mondo, { difficolta: diff, personaggio: pg, aspetto: mioAsp(), nome: nome(), scenario: sc, seme: seme = +Q.get('seme') || (Date.now() & 0xffffff) || 1 }), k = altri[Math.floor(Math.random() * altri.length)]; s.eventi.length = 0; const g = s.entra(k, PERSONAGGI[k].nome); s.turno(); schermoIntero(); prepara(s); s.contro = g; rivale = new Sfidante(s, g, diff); return;
   }
   schermoIntero(); prepara(new (sc === 'passeggiata' ? Passeggiata : inGara() ? Arena : Sim)(mondo, { anno: annoP, posto: CENTRO[Q.get('posto')] ? Q.get('posto') : undefined, difficolta: diff, personaggio: pg, aspetto: mioAsp(), oggetto: oggettoOra(), scenario: sc, seme: seme = gara?.seme || +Q.get('seme') || (Date.now() & 0xffffff) || 1 }));
-  if (sc === 'passeggiata' && FUORI[Q.get('posto')] && !linkUsato) { linkUsato = true; parti(FUORI[Q.get('posto')], Q.get('posto')); } // link diretto a un quartiere
+  if (sc === 'passeggiata' && !linkUsato) { // link diretto a un quartiere o a una foto
+    linkUsato = true; const k = Q.get('posto'), i = FOTO.findIndex(f => f.f === Q.get('foto')), apriFoto = () => { if (i < 0 || !sim?.passeggio) return; if (FOTO[i].p) comeFotografo(i); else mostraFoto(i); };
+    if (FUORI[k]) parti(FUORI[k], k).then(apriFoto); else apriFoto();
+  }
 }
 const contaPartita = e => { if (!Q.has('bot') && !regia && !(rete && !rete.ospite)) conta(e, sc); }; // in compagnia conta solo chi ospita
 function prepara(nuova) {
@@ -162,7 +167,7 @@ function prepara(nuova) {
   fuoco.set(sim.g.x, mondo.quota(sim.g.x, sim.g.z), sim.g.z); citta.zone(sim.rioni); foglio.innerHTML = ''; $('hud').hidden = false; stato = 'gioco'; mappa(false); bandaSel = null; superato = false; acc = 0; tasti.clear(); mouse.sx = mouse.dx = false;
   $('eNome').textContent = sim.g.asp && nome() || PERSONAGGI[sim.idP].nome; $('lezione').hidden = true; for (const g of sim.gio) { g.rx = g.x; g.rz = g.z; } vista.arma = -1; guarda((opz.o.vista === 'prima' || !!sim.passeggio) && !regia); if (sim.passeggio) { vista.a = sim.g.a; $('tempo').hidden = false; } window.gioco = { volto, modella, vesti, sim, mondo, attori, bot, uni, R, cam, scena, vista, opz, rete, guarda, apri, citta, parti, viaggi, dallAlto, trasloco };
 }
-function pausa(si) { if (si && stato === 'gioco') { stato = 'pausa'; chiudi(); if (document.pointerLockElement) document.exitPointerLock(); dita?.lascia(); foglio.innerHTML = `<div class="proclama" style="max-width:520px"><h2>Pausa</h2><p>${sim.passeggio ? 'Il tempo aspetta. Per una volta.' : `${S().nemico[0].toUpperCase() + S().nemico.slice(1)} in attesa. Con puntualità.`}</p><div class="riga"><button class="via" id="rip">Riprendi</button><div class="seg"><button id="pOpz">Grafica e visuale</button><button id="esci">${rete ? 'Lascia la partita' : 'Torna al menu'}</button></div></div>${rete ? '<p>Gli altri continuano a giocare: fai in fretta.</p>' : ''}</div>`; $('rip').onclick = () => { accendi(); schermoIntero(); pausa(false); }; $('esci').onclick = () => { if (rete) lascia(); menu(); }; $('pOpz').onclick = () => pannello(() => { stato = 'gioco'; pausa(true); }); } else if (!si && stato === 'pausa') { stato = 'gioco'; foglio.innerHTML = ''; if (sim.fase === 'scelta') scelta(); if (!sim.passeggio && vista.on !== (opz.o.vista === 'prima')) guarda(opz.o.vista === 'prima'); else blocca(); } }
+function pausa(si) { if (si && stato === 'gioco') { stato = 'pausa'; chiudi(); if (document.pointerLockElement) document.exitPointerLock(); dita?.lascia(); foglio.innerHTML = `<div class="proclama" style="max-width:520px"><h2>Pausa</h2><p>${sim.passeggio ? 'Il tempo aspetta. Per una volta.' : `${S().nemico[0].toUpperCase() + S().nemico.slice(1)} in attesa. Con puntualità.`}</p><div class="riga"><button class="via" id="rip">Riprendi</button><div class="seg"><button id="pOpz">Grafica e visuale</button><button id="esci">${rete ? 'Lascia la partita' : VISITA ? 'Finisci la visita' : 'Torna al menu'}</button></div></div>${rete ? '<p>Gli altri continuano a giocare: fai in fretta.</p>' : ''}</div>`; $('rip').onclick = () => { accendi(); schermoIntero(); pausa(false); }; $('esci').onclick = () => { if (rete) lascia(); menu(); }; $('pOpz').onclick = () => pannello(() => { stato = 'gioco'; pausa(true); }); } else if (!si && stato === 'pausa') { stato = 'gioco'; foglio.innerHTML = ''; if (sim.fase === 'scelta') scelta(); if (!sim.passeggio && vista.on !== (opz.o.vista === 'prima')) guarda(opz.o.vista === 'prima'); else blocca(); } }
 function fine(ok) {
   contaPartita('fine'); stato = 'fine'; chiudi(); if (document.pointerLockElement) document.exitPointerLock();
   if (sc === 'scuola') { try { localStorage.setItem('giornatez-scuola', '1'); } catch { /* niente memoria nel browser */ } const nuovi = registraPartita({ scenario: 'scuola', vinta: ok }); setTimeout(() => { if (stato !== 'fine') return; foglietto('Sei pronto', `<p>${sim.sc.vinta}</p>${novita(nuovi)}<div class="riga"><button class="via" id="pronto">Scegli la tua storia</button></div>`); $('chiudi').onclick = $('pronto').onclick = menu; }, 1200); return; }
@@ -298,7 +303,7 @@ async function dallAlto() {
   b.fillStyle = '#b9b48f'; b.fillRect(0, 0, 1000, 560); const poli = (P, f) => { b.beginPath(); for (const p of P) { p.forEach((q, i) => b[i ? 'lineTo' : 'moveTo'](X(q[0]), Z(q[1]))); b.closePath(); } b.fillStyle = f; b.fill('evenodd'); }; for (const v of mondo.m.verde) poli([v.p], '#93a868'); b.lineCap = b.lineJoin = 'round'; for (const s of mondo.m.strade) { b.beginPath(); s.p.forEach((q, i) => b[i ? 'lineTo' : 'moveTo'](X(q[0]), Z(q[1]))); b.lineWidth = s.l * K; b.strokeStyle = '#efe7d2'; b.stroke(); } for (const e of mondo.m.edifici) poli([e.p, ...(e.b || [])], sim.zona && !e.c75 ? '#b3402c' : '#4b443b'); io(b);
   if (sim.zona) foglio.querySelector('p small').insertAdjacentText('afterbegin', 'In rosso le case che nel 1975 non c\'erano (stima). '); a.fillStyle = '#3a3a36'; a.fillRect(0, 0, 1000, 560); try { await indice(); } catch {} const L = 500, V = [210, 118]; await Promise.all([...Array(4)].map((_, q) => [Math.floor((g.x - V[0]) / L) + (q & 1), Math.floor((g.z - V[1]) / L) + (q >> 1)]).map(([i, j]) => new Promise(ok => { const u = fotoAerea(i + '_' + j); if (!u) return ok(); const im = new Image(); im.onload = () => { a.drawImage(im, X(i * L), Z(j * L), L * K + 1, L * K + 1); ok(); }; im.onerror = ok; im.src = u; }))); io(a);
 }
-function comeFotografo() { sim.foto(fotoI); mostraFoto(fotoI); }
+function comeFotografo(i = fotoI) { sim.foto(i); mostraFoto(i); }
 function tastiPasseggio(k) {
   const n = /^Digit([1-9])$/.exec(k)?.[1]; if (n && n <= sim.epoche.length) cambiaAnno(n - 1); else if (k === 'KeyT') viaggi(); else if (k === 'KeyG') dallAlto(); else if (k === 'KeyZ') cambiaAnno(sim.ie - 1); else if (k === 'KeyX') cambiaAnno(sim.ie + 1); else if (k === 'KeyF') altraFoto(); else if (k === 'KeyC') mostraFoto(-1); else if (k === 'KeyE' && fotoI >= 0 && FOTO[fotoI].p) { tasti.delete('KeyE'); comeFotografo(); } else if (k === 'KeyV') guarda(!vista.on);
 }
@@ -556,8 +561,8 @@ function giro(ora, nascosto) {
 }
 // Con ?regia il tempo avanza solo a comando: serve a riprendere il gioco fotogramma per fotogramma (strumenti/reel.mjs)
 if (regia) { let ora = prima; regia.passo = ms => giro(ora += ms); regia.salta = n => { while (n-- > 0) { if (bot) bot.passo(); sim.passo(); eventi(); } }; regia.zoom = z => { zoom = z; }; regia.ritratti = () => ritratti(); window.regia = regia; }
-if (!regia) { const capodanno = new Capodanno(suona); setInterval(() => capodanno.passo(stato), 200); }
+if (!regia && !VISITA) { const capodanno = new Capodanno(suona); setInterval(() => capodanno.passo(stato), 200); }
 // chi tiene il menu aperto a cavallo della mezzanotte lo vede cambiare da solo
-setInterval(() => { if (stato === 'menu' && foglio.querySelector('.menu') && eNatale() !== festa) { const y = foglio.scrollTop; menu(pag); foglio.scrollTop = y; } }, 5000);
+setInterval(() => { if (stato === 'menu' && foglio.querySelector('.menu') && (eNatale() && !VISITA) !== festa) { const y = foglio.scrollTop; menu(pag); foglio.scrollTop = y; } }, 5000);
 document.addEventListener('fullscreenchange', () => { if (stato === 'menu' && $('mPieno')) $('mPieno').hidden = pieno(); });
 menu(sc === 'passeggiata' ? 'passeggio' : Q.has('scenario') && !gara ? 'prepara' : 'home'); if (Q.has('lobby')) insieme(Q.get('lobby')); if (Q.has('subito')) inizia(); else if (!bot && !regia) invito(schermoIntero); requestAnimationFrame(giro); if (!Q.has('bot') && !regia) conta('apertura');

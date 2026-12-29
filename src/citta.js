@@ -1,13 +1,13 @@
 // Costruisce Brescia in 3D dai dati della mappa. Facciate, tetti e selciati sono disegnati dagli shader:
 // nessuna immagine presa da Google o da altri servizi.
 import * as T from 'three';
-import { Verde } from './verde.js?my6en0tx';
-import { hash, RIONI } from './mondo.js?my6en0tx';
-import { Cantiere, MATERIA } from './piazze.js?my6en0tx';
-import { ALTEZZE } from './sanfaustino.js?my6en0tx';
-import { MURI_CHIESE } from './chiese-dati.js?my6en0tx';
-import { MURO, TESTA, famiglia, griglia, h21, insegne, quanto, spezza, tinta } from './stili.js?my6en0tx';
-import { PORTICI, fascia, METRO_VITTORIA, RAMPA } from './piazze-dati.js?my6en0tx';
+import { Verde } from './verde.js?my8nvceo';
+import { hash, RIONI } from './mondo.js?my8nvceo';
+import { Cantiere, MATERIA } from './piazze.js?my8nvceo';
+import { ALTEZZE } from './sanfaustino.js?my8nvceo';
+import { MURI_CHIESE } from './chiese-dati.js?my8nvceo';
+import { MURO, TESTA, famiglia, griglia, h21, insegne, quanto, spezza, tinta } from './stili.js?my8nvceo';
+import { PORTICI, fascia, METRO_VITTORIA, RAMPA } from './piazze-dati.js?my8nvceo';
 
 function strisciaVuota() { const t = new T.DataArrayTexture(new Uint8Array(7 * 4).fill(148), 1, 1, 7); t.needsUpdate = true; return t; }
 // Grana fotografica dei muri (dati/materiali.webp, Poly Haven CC0): 0 intonaco, 1 mattoni, 2 sassi, 3 conci, 4 marmo e granito, 5 coppi, 6 ciottoli

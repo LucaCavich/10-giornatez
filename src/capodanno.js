@@ -1,6 +1,6 @@
 // La notte di Capodanno: conto alla rovescia, fuochi e il bastoncino di stelline.
 // Qui vale l'orologio di chi gioca, non l'ora di Brescia: ognuno festeggia la sua mezzanotte. Vale ogni anno.
-import { progressi, scopri } from './profilo.js?my6en0tx';
+import { progressi, scopri } from './profilo.js?my8nvceo';
 const BR = typeof location === 'undefined', Q = new URLSearchParams(BR ? '' : location.search), QUI = !BR && ['127.0.0.1', 'localhost'].includes(location.hostname);
 const SPOSTA = QUI && Q.get('ora') ? Date.parse(Q.get('ora')) - Date.now() : 0; // ?ora=2026-12-31T23:59:40 sposta l'orologio, solo sul PC di sviluppo
 export const adesso = () => new Date(Date.now() + SPOSTA);

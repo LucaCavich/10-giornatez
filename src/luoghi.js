@@ -5,7 +5,7 @@ export const CENTRO = {
   loggia: { nome: 'Piazza della Loggia', x: -112, z: -68, sx: -98, sz: -64, a: -Math.PI / 2 - .15 },
   vittoria: { nome: 'Piazza della Vittoria', x: -168, z: 108, sx: -165, sz: 128, a: Math.PI },
   duomo: { nome: 'Piazza del Duomo', x: -16, z: 48, sx: -29, sz: 72, a: 2.1 },
-  foro: c('Piazza del Foro', 320, 0, Math.PI), capitolium: c('Capitolium', 330, -45, Math.PI), castello: c('Castello', 260, -422, 0), speri: c('Piazzetta Tito Speri', 16, -100, .8), pallata: c('Torre della Pallata', -406, -140, 0), sanfaustino: c('San Faustino', -141, -482, 2.55), carmine: c('Carmine', -335, -422, Math.PI), zanardelli: c('Corso Zanardelli', -31, 278, 1.6), miracoli: c('Santa Maria dei Miracoli', -452, 249, 2.6), brusato: c('Piazza Tebaldo Brusato', 616, 167, Math.PI), torrelunga: c('Porta Torrelunga', 720, 325, 1.6),
+  foro: c('Piazza del Foro', 320, 0, Math.PI), capitolium: c('Capitolium', 330, -45, Math.PI), castello: c('Castello', 260, -422, 0), speri: c('Piazzetta Tito Speri', 16, -100, .8), pallata: c('Torre della Pallata', -450, -151, 1.95), sanfaustino: c('San Faustino', -141, -482, 2.55), carmine: c('Carmine', -335, -422, Math.PI), zanardelli: c('Corso Zanardelli', -31, 278, 1.6), miracoli: c('Santa Maria dei Miracoli', -490, 233, -2.16), brusato: c('Piazza Tebaldo Brusato', 616, 167, Math.PI), torrelunga: c('Porta Torrelunga', 720, 325, 1.6),
 };
 export const FUORI = {
   stazione: c('Stazione', -673, 700, .01), brescia2: c('Brescia Due e Crystal Palace', -430, 1590, -1.2), sanpolo: { ...c('San Polo, le torri', 2920, 2567, 3.12), qui: true }, sanpolovecchio: c('San Polo Vecchio', 3147, 2822, 0), cimabue: c('San Polo Cimabue', 2587, 2296, 0), sanpolino: c('Sanpolino', 3458, 2419, 0), mompiano: { ...c('Mompiano, lo stadio', 1196, -3436, 3.0), qui: true }, prealpino: c('Villaggio Prealpino', 957, -4927, 0), casazza: c('Casazza', 425, -3841, 0), sanbartolomeo: c('San Bartolomeo', -131, -3373, 0),
@@ -17,7 +17,7 @@ export const TUTTI = { ...CENTRO, ...FUORI };
 export const FOTO = [
   { f: 'loggia-1849', posto: 'loggia', anno: 1849, t: 'La folla in piazza Vecchia nel 1849', c: 'Dipinto attribuito a Faustino Joli, pubblico dominio', p: [-72, -56, -1.72] },
   { f: 'giornate-joli', posto: 'loggia', anno: 1849, t: 'Una scena delle Dieci Giornate', c: 'Dipinto di Faustino Joli, pubblico dominio' },
-  { f: 'loggia-1870', posto: 'loggia', anno: 1910, t: 'La facciata della Loggia, seconda metà dell\'Ottocento', c: 'Rijksmuseum, CC0', p: [-112, -67, -1.72] },
+  { f: 'loggia-1870', posto: 'loggia', anno: 1910, t: 'La facciata della Loggia, intorno al 1870', c: 'Giacomo Rossetti, Rijksmuseum, CC0', p: [-112, -67, -1.72] },
   { f: 'loggia-poppi', posto: 'loggia', anno: 1910, t: 'La Loggia con l\'attico, prima del 1914', c: 'Pietro Poppi, Fotografia dell\'Emilia, pubblico dominio', p: [-104, -65, -1.72] },
   { f: 'loggia-1902b', posto: 'loggia', anno: 1910, t: 'La Loggia con l\'attico, 22 giugno 1902', c: 'Mario Gabinio, CC BY 3.0 IT', p: [-104, -64, -1.72] },
   { f: 'loggia-1902', posto: 'loggia', anno: 1910, t: 'Dalla Loggia verso l\'Orologio, 22 giugno 1902', c: 'Mario Gabinio, CC BY 3.0 IT', p: [-146, -71, 1.45] },
@@ -43,6 +43,21 @@ export const FOTO = [
   { f: 'miracoli-acquaforte', posto: 'miracoli', anno: 1910, t: 'Santa Maria dei Miracoli in un\'acquaforte', c: 'C. Cattaneo e Aubert, CC0' }, { f: 'miracoli-xilografia', posto: 'miracoli', anno: 1910, t: 'La stessa facciata in una xilografia', c: 'Autore ignoto, pubblico dominio' },
   { f: 'zanardelli-1949', posto: 'zanardelli', anno: 1955, t: 'Corso Zanardelli nel 1949, con i filobus', c: 'Collezione Federico Ferraboschi, pubblico dominio' },
   { f: 'stazione-1854a', posto: 'stazione', anno: 1954, t: 'La stazione appena nata, lato Milano, tra il 1854 e il 1859', c: 'Litografia, pubblico dominio' }, { f: 'stazione-1854b', posto: 'stazione', anno: 1954, t: 'La stazione, lato Verona, tra il 1854 e il 1859', c: 'Litografia, pubblico dominio' }, { f: 'stazione-1880', posto: 'stazione', anno: 1954, t: 'La seconda tettoia in metallo, tra il 1878 e il 1894', c: 'Autore ignoto, pubblico dominio' },
+  { f: 'loggia-rossetti-1870', posto: 'loggia', anno: 1910, t: 'La Loggia e il lato nord della piazza, intorno al 1870', c: 'Giacomo Rossetti, collezione Rijksmuseum, CC0' },
+  { f: 'monte-rossetti-1870', posto: 'loggia', anno: 1910, t: 'La loggetta del Monte di Pietà, intorno al 1870', c: 'Giacomo Rossetti, collezione Rijksmuseum, CC0' },
+  { f: 'pallata-1910', posto: 'pallata', anno: 1910, t: 'La torre della Pallata, intorno al 1910', c: 'Autore ignoto, pubblico dominio' },
+  { f: 'arnaldo-1910', posto: 'torrelunga', anno: 1910, t: 'Il monumento ad Arnaldo da Brescia, intorno al 1910', c: 'Autore ignoto, pubblico dominio' },
+  { f: 'sanfaustino-700', posto: 'sanfaustino', anno: 1849, t: 'San Faustino in un\'incisione, Settecento', c: 'Autore non indicato, pubblico dominio' },
+  { f: 'sanfaustino-anni20', posto: 'sanfaustino', anno: 1932, t: 'La fontana di San Faustino, anni Venti', c: 'Autore non indicato, pubblico dominio' },
+  { f: 'sanfaustino-mobili', posto: 'sanfaustino', anno: 1932, t: 'Il negozio di mobili e il tram, anni Venti', c: 'Autore ignoto, pubblico dominio' },
+  { f: 'sanfaustino-piazza', posto: 'sanfaustino', anno: 1932, t: 'Via San Faustino con il tram, anni Venti', c: 'Autore ignoto, pubblico dominio' },
+  { f: 'miracoli-rossetti-1', posto: 'miracoli', anno: 1910, t: 'Santa Maria dei Miracoli, il protiro di scorcio, tra il 1870 e il 1885', c: 'Giacomo Rossetti, collezione Rijksmuseum, CC0' },
+  { f: 'miracoli-rossetti-2', posto: 'miracoli', anno: 1910, t: 'Santa Maria dei Miracoli, il protiro di fronte, tra il 1870 e il 1885', c: 'Giacomo Rossetti, collezione Rijksmuseum, CC0' },
+  { f: 'miracoli-rossetti-3', posto: 'miracoli', anno: 1910, t: 'Santa Maria dei Miracoli, la parte alta del portale, intorno al 1873', c: 'Giacomo Rossetti, collezione Rijksmuseum, CC0' },
+  { f: 'vittoria-fortepan-1935', posto: 'vittoria', anno: 1932, t: 'Piazza della Vittoria con il palazzo delle Poste e la torre, 1935', c: 'Fortepan, dono di Gyula Simon, CC BY-SA 3.0' },
+  { f: 'vittoria-portici-1936', posto: 'vittoria', anno: 1932, t: 'Piazza della Vittoria dai portici di via Dieci Giornate, intorno al 1936', c: 'Autore non indicato, pubblico dominio' },
+  { f: 'zanardelli-tram', posto: 'zanardelli', anno: 1932, t: 'Due tram in corso Zanardelli, anni Trenta', c: 'Autore ignoto, pubblico dominio' },
+  { f: 'duomi-1961', posto: 'duomo', anno: 1955, t: 'I due Duomi, 1961', c: 'Autore non indicato, pubblico dominio' },
 ];
 export const MAPPE = [
   { f: 'pianta-1599', anno: '1599', t: 'La magnifica città di Brescia', c: 'Biblioteca nazionale di Francia, pubblico dominio' }, { f: 'pianta-1640', anno: '1600 circa', t: 'Brescia, incisione di Francesco Valesio', c: 'Biblioteca nazionale di Francia, pubblico dominio' }, { f: 'pianta-1700', anno: '1700 circa', t: 'Brescia, incisione di Pierre Mortier', c: 'Foto di Giovanni Dall\'Orto, CC BY-SA 2.5' },
