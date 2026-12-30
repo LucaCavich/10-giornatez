@@ -1,7 +1,7 @@
 // Le chiese del centro, una per una: pianta e lato della facciata da OpenStreetMap, disegno e proporzioni dalle foto (elenco in dati/facciate/CREDITI.md).
 // Le altezze sono stime. Nessuna foto è usata come texture.
-import { MAT, MARMO, BIANCO } from './piazze.js?my8nvceo';
-import { piastra, trave } from './sanfaustino.js?my8nvceo';
+import { MAT, MARMO, BIANCO } from './piazze.js?my9yvn57';
+import { piastra, trave } from './sanfaustino.js?my9yvn57';
 const COTTO = '#a8654a', TEGOLE = '#a3664a', LEGNO = '#4a2f20', VERDE = '#3f5f55', FERRO = '#2b2d2b';
 
 // --- pezzi comuni (f = lato della facciata, x da sinistra, y dal suolo, w in fuori)
@@ -203,3 +203,4 @@ function campanile(c, n, S) {
   c.rotondo(o[0], o[2], [[.16, cima + h - .1], [.2, cima + h + .3], [.04, cima + h + .5], [.04, cima + h + 1.7]], 'metallo', FERRO, 6); return true;
 }
 export function chiese(c) { for (const n in CHIESE) CHIESE[n](c, +n); for (const n in CAMPANILI) campanile(c, +n, CAMPANILI[n]); }
+export { lato, corpo, tondo, anello, arco, rosone, lesena, trab, frontone, croce, statua, vaso, obelisco, pinnacolo, fin, nicchia, porta, tondoMezzo, quinta, voluta, navata, tamburo, centro, zoccolo, colonna };

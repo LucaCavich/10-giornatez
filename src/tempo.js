@@ -1,10 +1,10 @@
 // Passeggiata nel tempo: la stessa Brescia in cinque anni diversi, senza nemici. Qui i dati e la vita della gente, in src/epoche.js l'aspetto.
-import { Sim, DT } from './sim.js?my8nvceo';
-import { hash } from './mondo.js?my8nvceo';
-import { METRO_VITTORIA, RAMPA } from './piazze-dati.js?my8nvceo';
+import { Sim, DT } from './sim.js?my9yvn57';
+import { hash } from './mondo.js?my9yvn57';
+import { METRO_VITTORIA, RAMPA } from './piazze-dati.js?my9yvn57';
 
-import { CENTRO, FOTO, SUOLO } from './luoghi.js?my8nvceo';
-import { EPOCHE_ZONA } from './zone.js?my8nvceo';
+import { CENTRO, FOTO, SUOLO } from './luoghi.js?my9yvn57';
+import { EPOCHE_ZONA } from './zone.js?my9yvn57';
 // n = com'era il posto in quell'anno. "libera" = ricostruzione nostra, senza una foto a cui appoggiarsi
 export const EPOCHE = [
   { anno: 1849, titolo: 'Vigilia delle Dieci Giornate', filtro: 'sepia(.25) saturate(.9) brightness(.94)', luce: .3, n: {
@@ -78,7 +78,7 @@ export class Passeggiata extends Sim {
   }
   // Fuori dal centro: via le case che allora non c'erano, e le auto di oggi
   epocaZona(a) {
-    const w = this.w; this.tolte = []; for (const s of w.m.stadio?.solidi || []) if (a < w.m.stadio.anno || (s.nuovo && a < 2000)) celle(w, s.p, c => { if (w.g[c] === 1) w.cambia(c, 0); }); { w.m.edifici.forEach((e, n) => { if (a < 1960 ? !e.c54 : e.persa || (a < 2000 && !e.c75)) { this.tolte.push(n); celle(w, e.p, c => { if (w.g[c] === 1) w.cambia(c, 0); }); } });
+    const w = this.w; this.tolte = []; for (const s of w.m.fissi || []) if (a < s.dal) celle(w, s.p, c => { if (w.g[c] === 1) w.cambia(c, 0); }); for (const s of w.m.stadio?.solidi || []) if (a < w.m.stadio.anno || (s.nuovo && a < 2000)) celle(w, s.p, c => { if (w.g[c] === 1) w.cambia(c, 0); }); { w.m.edifici.forEach((e, n) => { if (a < 1960 ? !e.c54 : e.persa || (a < 2000 && !e.c75)) { this.tolte.push(n); celle(w, e.p, c => { if (w.g[c] === 1) w.cambia(c, 0); }); } });
       if (a < 2000) for (const q of w.auto) for (let z = -2.7; z <= 2.7; z += .9) for (let x = -2.7; x <= 2.7; x += .9) { const c = w.i(q.x + x, q.z + z); if (c >= 0 && w.g[c] === 3) w.cambia(c, 0); } }
     const R = ['#9fc4b8', '#e9e2cc', '#7d99b5', '#c9b68a', '#a3392f', '#d8d4c8', '#5f7f5a']; this.arredi = []; if (a < 2000) w.auto.forEach((q, n) => { if (hash(n * 17) < (a < 1960 ? .05 : .4) && this.arredi.length < 34 && w.libero(q.x, q.z)) this.arredi.push({ tipo: 'auto50', x: q.x, z: q.z, a: q.a - Math.PI / 2, r: 1, l: 1.8, col: R[n % 7] }); });
     for (const q of this.arredi) for (let z = -1; z <= 1; z += .7) for (let x = -1.8; x <= 1.8; x += .7) { const C = Math.cos(q.a), S = Math.sin(q.a), c = w.i(q.x + x * C - z * S, q.z + x * S + z * C); if (c >= 0 && !w.g[c]) w.cambia(c, 3); }

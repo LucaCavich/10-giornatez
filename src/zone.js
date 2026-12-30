@@ -1,10 +1,11 @@
 // Il resto di Brescia, fuori dal centro storico: si carica a riquadri attorno al punto scelto (dati/citta, fatti da strumenti/importa-citta.mjs).
 // Nel 1975 il terreno è la foto aerea vera; nel 1954 i campi, i boschi e i filari rilevati dal volo GAI. Quali case c'erano è una stima nostra.
 import * as T from 'three';
-import { Bosco } from './verde.js?my8nvceo';
-import { ANNO, CAMPO, dentroStadio, solidi, Stadio } from './stadio.js?my8nvceo';
-import { hash, Mondo } from './mondo.js?my8nvceo';
-import { Citta, materiale, uni } from './citta.js?my8nvceo';
+import { Bosco } from './verde.js?my9yvn57';
+import { ANNO, CAMPO, dentroStadio, solidi, Stadio } from './stadio.js?my9yvn57';
+import { hash, Mondo } from './mondo.js?my9yvn57';
+import { Citta, materiale, uni } from './citta.js?my9yvn57';
+import { Cantiere } from './piazze.js?my9yvn57'; import { segna, spiana } from './notevoli-dati.js?my9yvn57'; import { vede } from './notevoli.js?my9yvn57';
 
 export const RAGGIO = 330, LATO = 500;
 export const EPOCHE_ZONA = [
@@ -38,7 +39,7 @@ export async function mappaZona(x, z, nome, k) {
     const K = m.chiome; m.chiome = []; for (let i = 0; i < K.length; i += 4) if (!dentroStadio(K[i] / 10, K[i + 1] / 10, 1.03)) m.chiome.push(K[i], K[i + 1], K[i + 2], K[i + 3]); m.strade = m.strade.filter(s => !s.p.every(q => dentroStadio(...q))); m.edifici = m.edifici.filter(e => e.p.filter(q => dentroStadio(...q, 1.12)).length < e.p.length * .6); // compreso l'anello dello stadio, che altrimenti diventa una fila di case
     m.verde.push({ p: CAMPO }); m.stadio = { anno: ANNO, solidi: solidi() };
   }
-  const min = Math.min(...v); m.quote = { nx, nz: nx, passo, min, v: v.map(q => q - min) }; return m;
+  spiana(m, v, nx, passo); segna(m); const min = Math.min(...v); m.quote = { nx, nz: nx, passo, min, v: v.map(q => q - min) }; return m;
 }
 
 // La carta del 1954 segna le aree delle cascine, ma molte sono state demolite: dove non resta nessuna casa di allora ne mettiamo una tipica
@@ -57,13 +58,13 @@ const SOLCHI = ['#8f8350', '#a89760', '#7c8748', '#6f7f42', '#b5a46c', '#8a7a52'
 export class CittaZona extends Citta {
   constructor(mondo, centro) { Citta.madre = centro; super(mondo); Citta.madre = null; }
   muri() { this.pietra = Citta.madre.pietra; } castello() {} monumenti() { this.binari(); } facciate() {}
-  piazze() { this.matPiazze = Citta.madre.matPiazze; this.cantiere = { coperta: () => false }; this.parti = {}; if (this.m.stadio) { this.stadio = new Stadio(this.w); this.gruppo.add(this.stadio.gruppo); } }
+  piazze() { this.matPiazze = Citta.madre.matPiazze; this.parti = {}; const c = this.cantiere = new Cantiere(this.w); if (this.m.note.length) for (const [n, g] of Object.entries(c.fuori())) this.parti[n] = this.add(new T.Mesh(g, this.matPiazze), 3); if (this.m.stadio) { this.stadio = new Stadio(this.w); this.gruppo.add(this.stadio.gruppo); } }
   arredo() { const r = this.w.rioni; this.w.rioni = []; super.arredo(); this.w.rioni = r; }
   binari() { const l = [], w = this.w; for (const p of this.m.binari) for (let i = 0; i + 1 < p.length; i++) { const [a, b] = [p[i], p[i + 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.ceil(L / 8), an = Math.atan2(b[0] - a[0], b[1] - a[1]), px = Math.cos(an), pz = -Math.sin(an); for (let k = 0; k < n; k++) { const x = a[0] + (b[0] - a[0]) * (k + .5) / n, z = a[1] + (b[1] - a[1]) * (k + .5) / n; if (x < w.x0 || x > w.x1 || z < w.z0 || z > w.z1) continue; const y = w.quota(x, z); l.push({ x, z, y: y + .06, sx: 2.6, sy: .12, sz: L / n, a: an, c: '#6f675c' }); for (const s of [-1, 1]) l.push({ x: x + px * s * .72, z: z + pz * s * .72, y: y + .2, sx: .08, sy: .16, sz: L / n, a: an, c: '#8b8f93' }); } } if (l.length) this.scatole(l, materiale({}, { taglio: false })); }
 
   // Ridisegna suolo, tetti e alberi per l'anno chiesto
   async epoca(a, via) {
-    this.stadio?.epoca(a); if (this.m.stadio) this.m.stadio.via = a < ANNO; this.giro = (this.giro || 0) + 1; const g = this.giro, w = this.w, tolti = new Set(via), vivi = this.m.edifici.filter((_, i) => !tolti.has(i)); this.togli(via); this.mappaTetti(vivi); uni.uPeriferia.value = 1;
+    for (const n in this.parti) this.parti[n].visible = vede(n, a); this.stadio?.epoca(a); if (this.m.stadio) this.m.stadio.via = a < ANNO; this.giro = (this.giro || 0) + 1; const g = this.giro, w = this.w, tolti = new Set(via), vivi = this.m.edifici.filter((_, i) => !tolti.has(i)); this.togli(via); this.mappaTetti(vivi); uni.uPeriferia.value = 1;
     for (const o of this.lampioni) this.filtra(o, (_, x, z) => a > 2000 || (a > 1960 && vivi.some(e => Math.abs(e.p[0][0] - x) < 40 && Math.abs(e.p[0][1] - z) < 40)));
     const S = 2, W = Math.round((w.x1 - w.x0) * S), c = document.createElement('canvas'); c.width = c.height = W; const k = c.getContext('2d'), poli = (l, f) => { k.beginPath(); for (const p of l) this.traccia(k, p, true, S); k.fillStyle = f; k.fill('evenodd'); };
     const strade = this.m.strade.filter(s => a > 2000 || this.stradaViva(s, vivi)); this.suolo(strade, '#00f', vivi, a > 2000);

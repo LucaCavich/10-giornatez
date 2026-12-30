@@ -1,13 +1,13 @@
 // Costruisce Brescia in 3D dai dati della mappa. Facciate, tetti e selciati sono disegnati dagli shader:
 // nessuna immagine presa da Google o da altri servizi.
 import * as T from 'three';
-import { Verde } from './verde.js?my8nvceo';
-import { hash, RIONI } from './mondo.js?my8nvceo';
-import { Cantiere, MATERIA } from './piazze.js?my8nvceo';
-import { ALTEZZE } from './sanfaustino.js?my8nvceo';
-import { MURI_CHIESE } from './chiese-dati.js?my8nvceo';
-import { MURO, TESTA, famiglia, griglia, h21, insegne, quanto, spezza, tinta } from './stili.js?my8nvceo';
-import { PORTICI, fascia, METRO_VITTORIA, RAMPA } from './piazze-dati.js?my8nvceo';
+import { Verde } from './verde.js?my9yvn57';
+import { hash, RIONI } from './mondo.js?my9yvn57';
+import { Cantiere, MATERIA } from './piazze.js?my9yvn57';
+import { ALTEZZE } from './sanfaustino.js?my9yvn57';
+import { MURI_CHIESE } from './chiese-dati.js?my9yvn57'; import { NOTEVOLI } from './notevoli-dati.js?my9yvn57';
+import { MURO, TESTA, famiglia, griglia, h21, insegne, quanto, spezza, tinta } from './stili.js?my9yvn57';
+import { PORTICI, fascia, METRO_VITTORIA, RAMPA } from './piazze-dati.js?my9yvn57';
 
 function strisciaVuota() { const t = new T.DataArrayTexture(new Uint8Array(7 * 4).fill(148), 1, 1, 7); t.needsUpdate = true; return t; }
 // Grana fotografica dei muri (dati/materiali.webp, Poly Haven CC0): 0 intonaco, 1 mattoni, 2 sassi, 3 conci, 4 marmo e granito, 5 coppi, 6 ciottoli
@@ -79,7 +79,7 @@ function tela(w, h) { const c = document.createElement('canvas'); c.width = w; c
 // e = edificio, l = i due vertici della parete, y = da che a che altezza (m), w = larghezza se diversa dalla parete
 // colore e tipo dei muri che non hanno una facciata su misura: 2 conci, 3 moderno, 5 sassi
 const STILI = { 643: ['#ded8ca', 3], 645: ['#ded8ca', 3], 644: ['#b5a48c', 5], 642: ['#b5a48c', 3], 1040: ['#b5a48c', 5], 56: ['#e0dacc', 3], 1535: ['#e0dacc', 3], 1536: ['#e0dacc', 3], 62: ['#dcd6c8', 3], 1043: ['#dcd6c8', 5], 314: ['#ddd6c6', 3], 1047: ['#d8d0bf', 3], 1046: ['#d8d0bf', 3], 1041: ['#d8d0bf', 3], 68: ['#d99a62', 0], 270: ['#e9e4d8', 3], 756: ['#ddd3bf', 3], 758: ['#c47a48', 0], 282: ['#e3b552', 0], 455: ['#b9a88c', 5], 1428: ['#a8977c', 5], 4: ['#d2c6a8', 2], 74: ['#d3c4a0', 2], 116: ['#b3a486', 5], 41: ['#e2dccd', 3], 740: ['#e2dccd', 3], 1337: ['#d3ccbd', 3], 3: ['#ddd0b0', 0], 75: ['#ecd9a4', 5], 369: ['#ddd0b0', 0], 1388: ['#b9ad92', 5] };
-for (const n in MURI_CHIESE) STILI[n] ??= [MURI_CHIESE[n], 1];
+for (const n in MURI_CHIESE) STILI[n] ??= [MURI_CHIESE[n], 1]; for (const q of Object.values(NOTEVOLI)) if (q.centro && q.tinta) STILI[q.n] = [q.tinta, 1];
 const FACCIATE = { orologio: { e: 1361, l: [5, 0], y: [9.4, 20.8], w: 6.3 }, miracoli: { e: 452, l: [0, 1], y: [-.2, 24] }, pallata: { e: 121, l: [0, 2], y: [0, 31.9] } };
 export class Citta {
   constructor(mondo) {
@@ -201,7 +201,7 @@ export class Citta {
         for (const [k, t] of [[0, 0], [0, 1], [1, 1], [0, 0], [1, 1], [1, 0]]) { const p = k ? b : a, y = t ? cima : base; pos.push(p[0] - nx * .008, y, p[1] - nz * .008); nor.push(nx, 0, nz); /* 8 mm in dentro: due case attaccate non hanno più la parete sullo stesso piano, che sfarfallava */ col.push(C.r, C.g, C.b); uv.push(k * L, y - q); inf.push(L, e.h, sc, tipo); fam.push(fa); }
       }
       const V = e.p.map(p => new T.Vector2(p[0], p[1])), B = (e.b || []).map(b => b.map(p => new T.Vector2(p[0], p[1]))), tutti = [V, ...B].flat();
-      const D = e.m === 'torre-littoria' || tipo === 3 || (e.t === 'pietra' && !/^(torre|mastio|haynau)$/.test(e.m || '')) ? 1 : e.m === 'duomo-nuovo' || e.m === 'loggia' ? 2 : 0; const piatto = !e.m && hash(n * 7) < .05 && e.h > 12 ? 1 : D;
+      const D = e.liscio || e.m === 'torre-littoria' || tipo === 3 || (e.t === 'pietra' && !/^(torre|mastio|haynau)$/.test(e.m || '')) ? 1 : e.m === 'duomo-nuovo' || e.m === 'loggia' ? 2 : 0; const piatto = !e.m && hash(n * 7) < .05 && e.h > 12 ? 1 : D;
       let ax = [1, 0], lm = 0; const lungo = dividi ? 2 : 0; e.p.forEach((a, i) => { const b = e.p[(i + 1) % e.p.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l > lm) { lm = l; ax = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; } }); // asse del palazzo
       let f; try { f = T.ShapeUtils.triangulateShape(V, B); } catch { return; }
       for (const t of f) {
@@ -252,7 +252,7 @@ ${MURO}
     this.m.edifici.forEach((e, n) => {
       ig[n] = pos.length; if (e.m || e.h < 5 || n === FACCIATE.miracoli.e || (!this.m.zona && (n === 75 || n === 1388))) return; const y = this.cime[n], P = e.p, N = P.length, nor = P.map((a, i) => { const b = P[(i + 1) % N], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[1] - a[1]) / L, -(b[0] - a[0]) / L, L]; }), tg = ['#8a5238', '#7d4a34', '#96603f'][n % 3];
       const fu = P.map((p, i) => { const a = nor[(i + N - 1) % N], b = nor[i], x = a[0] + b[0], z = a[1] + b[1], d = Math.max(.5, (x * x + z * z) / 2); return [p[0] + x / d * S, p[1] + z / d * S]; });
-      for (let i = 0; i < N; i++) { const a = P[i], b = P[(i + 1) % N], q = nor[i], A = fu[i], B = fu[(i + 1) % N]; if (q[2] < .8 || (n in MURI_CHIESE && !this.m.zona && this.cantiere.coperta(a, b)) || Math.hypot(A[0] - a[0], A[1] - a[1]) > 1.6 || Math.hypot(B[0] - b[0], B[1] - b[1]) > 1.6) continue; const c = w.i((a[0] + b[0]) / 2 + q[0], (a[1] + b[1]) / 2 + q[1]); if (c < 0 || w.g[c] === 1) continue;
+      for (let i = 0; i < N; i++) { const a = P[i], b = P[(i + 1) % N], q = nor[i], A = fu[i], B = fu[(i + 1) % N]; if (q[2] < .8 || ((e.nota || (n in MURI_CHIESE && !this.m.zona)) && this.cantiere.coperta(a, b)) || Math.hypot(A[0] - a[0], A[1] - a[1]) > 1.6 || Math.hypot(B[0] - b[0], B[1] - b[1]) > 1.6) continue; const c = w.i((a[0] + b[0]) / 2 + q[0], (a[1] + b[1]) / 2 + q[1]); if (c < 0 || w.g[c] === 1) continue;
         quad([a[0], y + .03, a[1]], [b[0], y + .03, b[1]], [B[0], y - .16, B[1]], [A[0], y - .16, A[1]], tg); quad([A[0], y - .16, A[1]], [B[0], y - .16, B[1]], [B[0], y - .32, B[1]], [A[0], y - .32, A[1]], '#5d4a3a'); quad([A[0], y - .32, A[1]], [B[0], y - .32, B[1]], [b[0], y - .3, b[1]], [a[0], y - .3, a[1]], '#4a3a2c'); }
       const giri = Math.min(6, 1 + Math.floor(N / 9)); for (let g = 0; g < giri; g++) if (hash(n * 23 + g * 7) < .75) { const [x, z] = P[Math.floor(hash(n * 29 + g * 13) * N)], cx = P.reduce((t, p) => t + p[0], 0) / N, cz = P.reduce((t, p) => t + p[1], 0) / N, k = .16 + hash(n * 31 + g * 5) * .4, alt_ = 1.3 + hash(n * 37 + g) * .9, X = x + (cx - x) * k, Z = z + (cz - z) * k; if (w.g[w.i(X, Z)] === 1) di.push(n, n), com.push({ x: X, z: Z, y: y + alt_ / 2 - .15, sx: .5 + hash(g + n * 3) * .5, sy: alt_, sz: .55, a: hash(n) * 3, c: ['#a8765a', '#c9bda4', '#8d6a55', '#b98d6c'][(n + g) % 4] }, { x: X, z: Z, y: y + alt_ - .1, sx: 1.05, sy: .14, sz: .85, a: hash(n) * 3, c: '#6b4636' }); }
     });
@@ -383,8 +383,7 @@ ${MURO}
       else if (e.m === 'tonda') { const R = r / 2, basso = R > 7; for (let i = 0, N = Math.round(R * 4.2); i < N; i++) { const t = i / N * 6.283; const b = M(sca(.45, 1.5, .8), marmo, x + Math.cos(t) * (R + .3), y - 2.4, z + Math.sin(t) * (R + .3)); b.rotation.y = -t + 1.57; } M(new T.CylinderGeometry(R + .8, R + .8, 2, 36, 1, true), marmo, x, y - .8, z); if (basso) M(cyl(R + .7, R + .7, .2, 36), marmo, x, y - .3, z); else M(cyl(.3, R + 1.2, 2.6, 36), cotto, x, y + 1.4, z); }
       
     });
-    const w = this.w, mS = mat('#ddd6c6', false), bS = mat('#3f5248', false), aS = mat('#4f8a96', false), statua = (lat, lon, h, m, spada) => { const [x, z] = w.xy({ lat, lon }), y = w.quota(x, z); M(sca(3.6, .5, 3.6), mS, x, y + .2, z); M(sca(2.1, h, 2.1), mS, x, y + h / 2, z); M(cyl(.35, .6, 2, 9), m, x, y + h + 1, z); M(new T.SphereGeometry(.32, 10, 8), m, x, y + h + 2.25, z); const b = M(sca(.2, 1.7, .2), m, x + .7, y + h + 2, z); b.rotation.z = spada ? -.7 : -.35; };
-    statua(45.5362277, 10.2311954, 5, bS); statua(45.54005, 10.22172, 3, bS, 1); statua(45.53995, 10.22045, 3.4, mS); // Arnaldo, Tito Speri, la Bella Italia
+    const w = this.w, mS = mat('#ddd6c6', false), bS = mat('#3f5248', false), aS = mat('#4f8a96', false); // le statue stanno in quartieri.js
     { // la locomotiva della Brescia-Edolo, sul bastione
       const [x, z] = w.xy({ lat: 45.54235, lon: 10.2234 }), y = w.quota(x, z), nero = mat('#1c1f22', false), rosso = mat('#b3261e', false), o = M(cyl(.85, .85, 5, 16), nero, x, y + 2.1, z); o.rotation.z = Math.PI / 2; M(sca(7.4, .35, 2), rosso, x - .4, y + 1.15, z); M(sca(2.2, 2.4, 2.2), nero, x - 3, y + 2.5, z); M(cyl(.3, .22, 1.7, 10), nero, x + 1.9, y + 3.6, z); M(cyl(.45, .45, .9, 12), nero, x + .2, y + 3.1, z);
       for (let i = 0; i < 3; i++) for (const s of [-.95, .95]) { const q = M(cyl(.62, .62, .18, 16), rosso, x - 1.8 + i * 1.7, y + .65, z + s); q.rotation.x = Math.PI / 2; }

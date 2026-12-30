@@ -218,3 +218,5 @@ body.santuario #hud>*:not(#tPausa){visibility:hidden}
 .capo{background:var(--inchiostro);display:flex;gap:6px 18px;align-items:baseline;flex-wrap:wrap}.capo strong{font:400 38px/1 var(--serif);color:#ffd27a;font-variant-numeric:tabular-nums}.capo span{flex:1 1 260px}.capo b{font:inherit;color:#ffd27a;margin:0}.tocco .capo b{font-size:inherit}
 @media(min-width:900px){#conto.piccolo{left:32%}}
 @media(orientation:landscape){.tocco #conto.piccolo{left:calc(var(--l) + 86px);top:41px;bottom:auto;transform:none;padding:0 8px;font-size:13px;line-height:20px}.tocco #conto.piccolo b{font-size:15px}}
+
+.viaggi details{border-top:1px solid #15130f33;padding:2px 0}.viaggi details:last-of-type{border-bottom:1px solid #15130f33}.viaggi summary{font:400 19px/1.3 var(--serif);padding:11px 2px;min-height:44px;box-sizing:border-box;cursor:pointer}.viaggi summary small{font:500 14px var(--sans);opacity:.7;margin-left:9px}.viaggi summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}.viaggi details .mete{padding:2px 0 14px}

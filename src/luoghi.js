@@ -1,5 +1,6 @@
 // I posti della passeggiata nel tempo. Quelli "fuori" si caricano dai riquadri di tutta la città (src/zone.js); le coordinate vengono da OpenStreetMap.
 // x = metri a est, z = metri a sud del centro mappa; a = direzione dello sguardo
+import { CENTO } from './cento.js?my9yvn57';
 const c = (nome, x, z, a = 0) => ({ nome, x, z, sx: x, sz: z, a });
 export const CENTRO = {
   loggia: { nome: 'Piazza della Loggia', x: -112, z: -68, sx: -98, sz: -64, a: -Math.PI / 2 - .15 },
@@ -8,11 +9,11 @@ export const CENTRO = {
   foro: c('Piazza del Foro', 320, 0, Math.PI), capitolium: c('Capitolium', 330, -45, Math.PI), castello: c('Castello', 260, -422, 0), speri: c('Piazzetta Tito Speri', 16, -100, .8), pallata: c('Torre della Pallata', -450, -151, 1.95), sanfaustino: c('San Faustino', -141, -482, 2.55), carmine: c('Carmine', -335, -422, Math.PI), zanardelli: c('Corso Zanardelli', -31, 278, 1.6), miracoli: c('Santa Maria dei Miracoli', -490, 233, -2.16), brusato: c('Piazza Tebaldo Brusato', 616, 167, Math.PI), torrelunga: c('Porta Torrelunga', 720, 325, 1.6),
 };
 export const FUORI = {
-  stazione: c('Stazione', -673, 700, .01), brescia2: c('Brescia Due e Crystal Palace', -430, 1590, -1.2), sanpolo: { ...c('San Polo, le torri', 2920, 2567, 3.12), qui: true }, sanpolovecchio: c('San Polo Vecchio', 3147, 2822, 0), cimabue: c('San Polo Cimabue', 2587, 2296, 0), sanpolino: c('Sanpolino', 3458, 2419, 0), mompiano: { ...c('Mompiano, lo stadio', 1196, -3436, 3.0), qui: true }, prealpino: c('Villaggio Prealpino', 957, -4927, 0), casazza: c('Casazza', 425, -3841, 0), sanbartolomeo: c('San Bartolomeo', -131, -3373, 0),
+  stazione: { ...c('Stazione', -647, 695, -.333), qui: true }, brescia2: c('Brescia Due e Crystal Palace', -430, 1590, -1.2), sanpolo: { ...c('San Polo, le torri', 2920, 2567, 3.12), qui: true }, sanpolovecchio: c('San Polo Vecchio', 3147, 2822, 0), cimabue: c('San Polo Cimabue', 2587, 2296, 0), sanpolino: c('Sanpolino', 3458, 2419, 0), mompiano: { ...c('Mompiano, lo stadio', 1196, -3436, 3.0), qui: true }, prealpino: c('Villaggio Prealpino', 957, -4927, 0), casazza: c('Casazza', 425, -3841, 0), sanbartolomeo: c('San Bartolomeo', -131, -3373, 0),
   ospedale: c('Spedali Civili', 800, -1760, Math.PI), borgotrento: c('Borgo Trento', 92, -1664, 0), costalunga: c('Costalunga', 1415, -1758, 0), santeustacchio: c('Sant\'Eustacchio', -818, -1575, 0), urago: c('Urago Mella', -1586, -2975, 0), badia: c('Villaggio Badia', -4633, -1215, 0), violino: c('Villaggio Violino', -4160, -324, 0), chiusure: c('Chiusure', -2818, -1636, 0), fiumicello: c('Fiumicello', -2075, -876, 0), vantiniano: c('Cimitero Vantiniano', -1400, -380, Math.PI), portamilano: c('Porta Milano', -1215, -353, 0),
   venezia: c('Viale Venezia', 1628, 713, 1.4), santeufemia: c('Sant\'Eufemia della Fonte', 3935, 1893, 0), caionvico: c('Caionvico', 5228, 1544, 0), buffalora: c('Buffalora', 4353, 4703, 0), volta: c('Porta Cremona e Volta', 335, 2071, 0), lamarmora: c('Lamarmora', -916, 1981, 0), donbosco: c('Don Bosco', -1246, 1232, 0), primomaggio: c('Primo Maggio', -2010, 328, 0), chiesanuova: c('Chiesanuova', -2721, 1437, 0), sereno: c('Villaggio Sereno', -2462, 3172, 0), fornaci: c('Fornaci', -4109, 4314, 0), folzano: c('Folzano', -1251, 4702, 0),
 };
-export const TUTTI = { ...CENTRO, ...FUORI };
+export const TUTTI = { ...CENTRO, ...FUORI, ...CENTO };
 // Tutte le foto e le stampe. p = dove si mise più o meno chi la fece e dove guardava (stima nostra); d = quando fu fatta, se non coincide con l'anno in cui la mostriamo
 export const FOTO = [
   { f: 'loggia-1849', posto: 'loggia', anno: 1849, t: 'La folla in piazza Vecchia nel 1849', c: 'Dipinto attribuito a Faustino Joli, pubblico dominio', p: [-72, -56, -1.72] },

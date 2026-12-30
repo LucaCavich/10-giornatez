@@ -1,37 +1,38 @@
 import * as T from 'three';
-import { Mondo } from './mondo.js?my8nvceo';
-import { Sim, DT } from './sim.js?my8nvceo';
-import { Bot } from './bot.js?my8nvceo';
-import { Citta, uni, caricaMateriali } from './citta.js?my8nvceo';
-import { Attori, TINTE } from './attori.js?my8nvceo';
-import { Tocco, TOCCO, inPiedi, schermoIntero as intero } from './tocco.js?my8nvceo';
-import { accendi, muto, suona } from './suoni.js?my8nvceo';
-import { TeleRutto, FACCE, UMORE, TEMPO_TG, pezzo, inizio } from './telerutto.js?my8nvceo';
-import { CIVILI, TEMPO_SCELTA, ARMI, BANDE, BARRICATE, DIFESE, DIFFICOLTA, PERSONAGGI, RACCONTI } from './regole.js?my8nvceo';
-import { Opzioni } from './opzioni.js?my8nvceo';
-import { ottica, Vista } from './vista.js?my8nvceo';
-import { Sotto } from './sotto.js?my8nvceo';
-import { Santuario, TESTI } from './santuario.js?my8nvceo';
-import { PORTA } from './foro-dati.js?my8nvceo';
-import { LEZIONI } from './scuola.js?my8nvceo';
-import { RELIQUIA, RELIQUIE } from './reliquie.js?my8nvceo';
-import { bravo, codiceBuono, Rete } from './rete.js?my8nvceo';
-import { GARE, ORDINE, SCENARI } from './scenari.js?my8nvceo';
-import { conta, condivisa, esc, linkSfida, migliori, nome, pulisci, reclama, registra, riga, salva, sfida, tesori } from './classifica.js?my8nvceo';
-import { Clima } from './clima.js?my8nvceo';
-import { Arena, BotArena, CAMPO, Duello, RIPARI, SFIDANTI, Sfidante, nelMondo } from './arena.js?my8nvceo';
-import { CampoGara } from './campo.js?my8nvceo';
-import { EPOCHE, Passeggiata } from './tempo.js?my8nvceo';
-import { CENTRO, FOTO, FUORI, MAPPE, SUOLO, TUTTI } from './luoghi.js?my8nvceo';
-import { fotoAerea, indice, Trasloco } from './zone.js?my8nvceo';
-import { Epoche } from './epoche.js?my8nvceo';
-import { vesti } from './guardaroba.js?my8nvceo';
-import { POTERI } from './poteri.js?my8nvceo';
-import { profilo, registraPartita, salvaProfilo, giocabili, scopri } from './profilo.js?my8nvceo';
-import { NUOVO, novita, spogliatoio } from './spogliatoio.js?my8nvceo';
-import { Addobbi, AUGURI, eNatale } from './natale.js?my8nvceo';
-import { Capodanno, firma as firmaCapodanno, riquadro } from './capodanno.js?my8nvceo';
-import { invito, pieno } from './schermo.js?my8nvceo';
+import { Mondo } from './mondo.js?my9yvn57';
+import { Sim, DT } from './sim.js?my9yvn57';
+import { Bot } from './bot.js?my9yvn57';
+import { Citta, uni, caricaMateriali } from './citta.js?my9yvn57';
+import { Attori, TINTE } from './attori.js?my9yvn57';
+import { Tocco, TOCCO, inPiedi, schermoIntero as intero } from './tocco.js?my9yvn57';
+import { accendi, muto, suona } from './suoni.js?my9yvn57';
+import { TeleRutto, FACCE, UMORE, TEMPO_TG, pezzo, inizio } from './telerutto.js?my9yvn57';
+import { CIVILI, TEMPO_SCELTA, ARMI, BANDE, BARRICATE, DIFESE, DIFFICOLTA, PERSONAGGI, RACCONTI } from './regole.js?my9yvn57';
+import { Opzioni } from './opzioni.js?my9yvn57';
+import { ottica, Vista } from './vista.js?my9yvn57';
+import { Sotto } from './sotto.js?my9yvn57';
+import { Santuario, TESTI } from './santuario.js?my9yvn57';
+import { PORTA } from './foro-dati.js?my9yvn57';
+import { LEZIONI } from './scuola.js?my9yvn57';
+import { RELIQUIA, RELIQUIE } from './reliquie.js?my9yvn57';
+import { bravo, codiceBuono, Rete } from './rete.js?my9yvn57';
+import { GARE, ORDINE, SCENARI } from './scenari.js?my9yvn57';
+import { conta, condivisa, esc, linkSfida, migliori, nome, pulisci, reclama, registra, riga, salva, sfida, tesori } from './classifica.js?my9yvn57';
+import { Clima } from './clima.js?my9yvn57';
+import { Arena, BotArena, CAMPO, Duello, RIPARI, SFIDANTI, Sfidante, nelMondo } from './arena.js?my9yvn57';
+import { CampoGara } from './campo.js?my9yvn57';
+import { EPOCHE, Passeggiata } from './tempo.js?my9yvn57';
+import { CENTRO, FOTO, FUORI, MAPPE, SUOLO, TUTTI } from './luoghi.js?my9yvn57';
+import { CENTO, GRUPPI } from './cento.js?my9yvn57';
+import { fotoAerea, indice, Trasloco } from './zone.js?my9yvn57';
+import { Epoche } from './epoche.js?my9yvn57';
+import { vesti } from './guardaroba.js?my9yvn57';
+import { POTERI } from './poteri.js?my9yvn57';
+import { profilo, registraPartita, salvaProfilo, giocabili, scopri } from './profilo.js?my9yvn57';
+import { NUOVO, novita, spogliatoio } from './spogliatoio.js?my9yvn57';
+import { Addobbi, AUGURI, eNatale } from './natale.js?my9yvn57';
+import { Capodanno, firma as firmaCapodanno, riquadro } from './capodanno.js?my9yvn57';
+import { invito, pieno } from './schermo.js?my9yvn57';
 
 const $ = id => document.getElementById(id), Q = new URLSearchParams(location.search), foglio = $('foglio');
 const CREDITI = 'Facciate da foto su Wikimedia Commons: Torre dell\'Orologio di Gianluca Cogoli (CC BY 3.0), Santa Maria dei Miracoli di Allan Parsons (CC BY 2.0), Torre della Pallata di Photo2023 (CC BY 4.0), raddrizzate e ritagliate.';
@@ -157,7 +158,7 @@ function inizia() {
   schermoIntero(); prepara(new (sc === 'passeggiata' ? Passeggiata : inGara() ? Arena : Sim)(mondo, { anno: annoP, posto: CENTRO[Q.get('posto')] ? Q.get('posto') : undefined, difficolta: diff, personaggio: pg, aspetto: mioAsp(), oggetto: oggettoOra(), scenario: sc, seme: seme = gara?.seme || +Q.get('seme') || (Date.now() & 0xffffff) || 1 }));
   if (sc === 'passeggiata' && !linkUsato) { // link diretto a un quartiere o a una foto
     linkUsato = true; const k = Q.get('posto'), i = FOTO.findIndex(f => f.f === Q.get('foto')), apriFoto = () => { if (i < 0 || !sim?.passeggio) return; if (FOTO[i].p) comeFotografo(i); else mostraFoto(i); };
-    if (FUORI[k]) parti(FUORI[k], k).then(apriFoto); else apriFoto();
+    if (FUORI[k] || CENTO[k]) parti(TUTTI[k], k).then(apriFoto); else apriFoto();
   }
 }
 const contaPartita = e => { if (!Q.has('bot') && !regia && !(rete && !rete.ospite)) conta(e, sc); }; // in compagnia conta solo chi ospita
@@ -276,9 +277,10 @@ function altraFoto() { const v = fotoVicine(); if (!v.length) { avviso('Qui non 
 const uso54 = c => !c ? 'terreno senza dati' : /^11/.test(c) ? 'case e cortili' : /^12[34]/.test(c) ? 'strade e ferrovia' : /^12/.test(c) ? 'fabbriche, scuole o caserme' : /^13/.test(c) ? 'cave e cantieri' : /^14/.test(c) ? 'giardini' : /^211[2]|^2112/.test(c) ? 'campi con filari di alberi' : /^221/.test(c) ? 'vigne' : /^222/.test(c) ? 'frutteti' : /^223/.test(c) ? 'ulivi' : /^22/.test(c) ? 'piantagioni di alberi' : /^23/.test(c) ? 'prati' : /^2/.test(c) ? 'campi coltivati' : /^31/.test(c) ? 'boschi' : /^3/.test(c) ? 'cespugli e incolti' : 'acqua';
 function testoZona(a, q, us, via) { const v = via && via !== mondo.m.nome ? esc(via) + '. ' : ''; return a < 1960 ? `Dove sei ora c'erano ${uso54(us)}. ${q.c54 ? `Delle ${q.n} case di oggi qui attorno, circa ${q.c54} c'erano già.` : `Delle ${q.n} case di oggi qui attorno non ce n'era nessuna.`}${q.cascine ? ` ${q.cascine === 1 ? 'Una cascina di allora è sparita' : q.cascine + ' cascine di allora sono sparite'}: il posto è quello della carta del 1954, la forma è immaginata.` : ''}` : a < 2000 ? `${v}Il terreno è la foto aerea vera del 1975. Delle ${q.n} case di oggi ce n'erano circa ${q.c75}.` : `${v}${q.n} case qui attorno. Torna indietro e guarda quali spariscono.`; }
 const nelCentro = (x, z) => x > -840 && x < 840 && z > -640 && z < 640; let inViaggio = false;
+let meta_ = null; // il luogo scelto dal menu: finché ci sei vicino, il titolo porta il suo nome
 async function parti(p, k) { // p = { nome, x, z, a }
-  if (inViaggio) return; inViaggio = true; fermaPasseggio(); const L = $('lampo'), anno = sim?.passeggio ? sim.E.anno : annoP; foglio.innerHTML = `<div class="proclama" style="max-width:520px"><h2>${esc(p.nome)}</h2><p>Preparo le strade…</p></div>`; L.style.opacity = 1; await new Promise(r => setTimeout(r, 200));
-  try { mostraFoto(-1); epoche.imposta(null); mondo.ripristina(); if (nelCentro(p.x, p.z)) trasloco.torna(); else await trasloco.va(p.x, p.z, p.nome, k); vista.lati = null; mondo.case = []; delete mondo.tolti; postoP = ''; prepara(new Passeggiata(mondo, { anno, posto: CENTRO[k] ? k : undefined, punto: CENTRO[k] ? undefined : { x: p.x, z: p.z, a: p.a || 0, via: p.via, qui: p.qui }, difficolta: diff, personaggio: pg, scenario: 'passeggiata', seme: 7 })); }
+  if (inViaggio) return; inViaggio = true; avviso('', 0); fermaPasseggio(); const L = $('lampo'), anno0 = sim?.passeggio ? sim.E.anno : annoP, anno = p.dal > anno0 ? 2026 : anno0; foglio.innerHTML = `<div class="proclama" style="max-width:520px"><h2>${esc(p.nome)}</h2><p>Preparo le strade…</p></div>`; L.style.opacity = 1; await new Promise(r => setTimeout(r, 200));
+  try { mostraFoto(-1); epoche.imposta(null); mondo.ripristina(); if (p.centro || nelCentro(p.x, p.z)) trasloco.torna(); else await trasloco.va(p.x, p.z, p.nome, k); vista.lati = null; mondo.case = []; delete mondo.tolti; postoP = ''; prepara(new Passeggiata(mondo, { anno, posto: CENTRO[k] ? k : undefined, punto: CENTRO[k] ? undefined : { x: p.x, z: p.z, a: p.a || 0, via: p.via, qui: p.qui }, difficolta: diff, personaggio: pg, scenario: 'passeggiata', seme: 7 })); meta_ = p.luogo ? { nome: p.nome, x: p.x, z: p.z } : null; if (p.p) vista.p0 = p.p; if (anno !== anno0) avviso(`${p.nome} nel ${anno0} non c'era ancora: ti porto a oggi`, 6); }
   catch (e) { console.error(e); foglio.innerHTML = ''; stato = 'pausa'; viaggi(); $('esitoVia').innerHTML = '<p>Non riesco a caricare questa zona. Controlla la connessione e riprova.</p>'; }
   L.style.opacity = 0; inViaggio = false;
 }
@@ -286,11 +288,12 @@ const piano_ = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCa
 function fermaPasseggio() { stato = 'pausa'; tasti.clear(); if (document.pointerLockElement) document.exitPointerLock(); dita?.lascia(); }
 function riprendi() { if (stato === 'pausa') { stato = 'gioco'; foglio.innerHTML = ''; blocca(); } }
 function viaggi() {
-  fermaPasseggio(); const lista = (o, t) => `<h3>${t}</h3><div class="mete">${Object.entries(o).map(([k, p]) => { const n = FOTO.filter(f => f.posto === k).length; return `<button data-v="${k}">${esc(p.nome)}${n ? `<small>${n} ${n === 1 ? 'foto' : 'foto'}</small>` : ''}</button>`; }).join('')}</div>`;
-  foglio.innerHTML = `<div class="proclama viaggi"><div class="testa"><h2>Dove andiamo</h2><button class="link" id="vChiudi">Resta qui</button></div><div class="riga cerca"><label for="cercaVia">La tua via</label><input id="cercaVia" autocomplete="off" placeholder="Scrivi il nome di una via"></div><div id="esitoVia"></div>${lista(CENTRO, 'Nel centro, dal 1849 a oggi')}${lista(FUORI, 'Fuori dal centro, 1954, 1975 e oggi')}<h3>Le piante antiche</h3><div class="mete">${MAPPE.map((m, i) => `<button data-m="${i}">${m.t}<small>${m.anno}</small></button>`).join('')}</div></div>`;
+  fermaPasseggio(); const mete = o => `<div class="mete">${Object.entries(o).map(([k, p]) => { const n = FOTO.filter(f => f.posto === k).length; return `<button data-v="${k}">${esc(p.nome)}${n ? `<small>${n} foto</small>` : ''}</button>`; }).join('')}</div>`, lista = (o, t, nota = '') => `<details name="mete"><summary>${t}<small>${nota || Object.keys(o).length}</small></summary>${mete(o)}</details>`;
+  foglio.innerHTML = `<div class="proclama viaggi"><div class="testa"><h2>Dove andiamo</h2><button class="link" id="vChiudi">Resta qui</button></div><div class="riga cerca"><label for="cercaVia">Cerca</label><input id="cercaVia" autocomplete="off" placeholder="Un luogo o una via"></div><div id="esitoVia"></div><h3>Le piazze e i simboli</h3>${mete(CENTRO)}<h3>Tutti gli altri luoghi</h3>${Object.entries(GRUPPI).map(([g, o]) => lista(o, g)).join('')}${lista(FUORI, 'Quartieri', '1954, 1975 e oggi')}<details name="mete"><summary>Le piante antiche<small>${MAPPE.length}</small></summary><div class="mete">${MAPPE.map((m, i) => `<button data-m="${i}">${m.t}<small>${m.anno}</small></button>`).join('')}</div></details></div>`;
   $('vChiudi').onclick = riprendi; foglio.querySelectorAll('[data-v]').forEach(b => b.onclick = () => parti(TUTTI[b.dataset.v], b.dataset.v)); foglio.querySelectorAll('[data-m]').forEach(b => b.onclick = () => pianta(+b.dataset.m));
-  const I = $('cercaVia'); I.onkeydown = e => { if (e.key === 'Escape') riprendi(); if (e.key === 'Enter') $('esitoVia').querySelector('button')?.click(); }; I.oninput = async () => { let d; try { d = await indice(); } catch { $('esitoVia').innerHTML = '<p>L\'elenco delle vie non si carica. Controlla la connessione.</p>'; return; } const q = piano_(I.value.trim()).split(/\s+/).filter(Boolean), E = $('esitoVia'); if (q.join('').length < 2) { E.innerHTML = ''; return; }
-    const l = d.vie.filter(v => { const n = piano_(v[0]); return q.every(p => n.includes(p)); }).sort((a, b) => a[0].length - b[0].length).slice(0, 8); E.innerHTML = l.length ? l.map((v, i) => `<button data-i="${i}"><b>${esc(v[0])}</b><small>${storiaVia(v)}</small></button>`).join('') : '<p>Nessuna via con questo nome nel comune di Brescia.</p>'; E.querySelectorAll('button').forEach(b => b.onclick = () => { const v = l[b.dataset.i]; parti({ nome: v[0], via: v[0], x: v[1], z: v[2] }); }); };
+  const I = $('cercaVia'); I.onkeydown = e => { if (e.key === 'Escape') riprendi(); if (e.key === 'Enter') $('esitoVia').querySelector('button')?.click(); }; I.oninput = async () => { const q = piano_(I.value.trim()).split(/[^a-z0-9]+/).filter(Boolean), E = $('esitoVia'), scritto = I.value; if (q.join('').length < 2) { E.innerHTML = ''; return; }
+    const vicini = Object.entries(TUTTI).filter(([, p]) => { const n = piano_(p.nome); return q.every(t => n.includes(t)); }).sort((a, b) => a[1].nome.length - b[1].nome.length).slice(0, 8), LU = vicini.map(([k, p]) => `<button data-l="${k}"><b>${esc(p.nome)}</b></button>`).join(''), aggancia = () => E.querySelectorAll('[data-l]').forEach(b => b.onclick = () => parti(TUTTI[b.dataset.l], b.dataset.l)); let d; try { d = await indice(); } catch { E.innerHTML = LU + '<p>L\'elenco delle vie non si carica. Controlla la connessione.</p>'; aggancia(); return; } if (I.value !== scritto) return;
+    const l = d.vie.filter(v => { const n = piano_(v[0]); return q.every(p => n.includes(p)); }).sort((a, b) => a[0].length - b[0].length).slice(0, 8); E.innerHTML = LU + (l.length ? l.map((v, i) => `<button data-i="${i}"><b>${esc(v[0])}</b><small>${storiaVia(v)}</small></button>`).join('') : LU ? '' : '<p>Nessun luogo o via con questo nome nel comune di Brescia.</p>'); aggancia(); E.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const v = l[b.dataset.i]; parti({ nome: v[0], via: v[0], x: v[1], z: v[2] }); }); };
   if (!dita) I.focus();
 }
 // v = [nome, x, z, case oggi, nel 1954, nel 1975, uso del suolo 1954 prevalente, % di via già abitata]
@@ -310,7 +313,7 @@ function tastiPasseggio(k) {
 $('tempo').addEventListener(TOCCO ? 'pointerdown' : 'click', e => { const b = e.target.closest('button'); if (!b || stato !== 'gioco') return; e.preventDefault(); if (b.dataset.a) cambiaAnno(+b.dataset.a); else if (b.dataset.t) viaggi(); else if (b.dataset.g) dallAlto(); else if (b.dataset.f) altraFoto(); });
 $('fotona').addEventListener(TOCCO ? 'pointerdown' : 'click', e => { const k = e.target.closest('button')?.dataset.k; if (!k) return; e.preventDefault(); if (k === 'x') mostraFoto(-1); else if (k === 'n') altraFoto(); else comeFotografo(); }); $('fumetto').addEventListener('pointerdown', e => { e.preventDefault(); if (sim?.passeggio) sim.parla(); });
 function hudTempo(dt) {
-  if ((avT -= dt) < 0) $('avviso').style.opacity = 0; $('tg').hidden = true; if ((hudT -= dt) > 0) return; hudT = .1; tFum -= .1; const k = sim.qui(), E = sim.E, Z = sim.zona, via = mondo.nomeVia(sim.g.x, sim.g.z), us = Z && E.anno < 1960 ? sim.uso(sim.g.x, sim.g.z) : '', ch = E.anno + k + (Z || !k ? via : '') + us; if (ch !== postoP) { postoP = ch; if (us[0] === '2' && scopri('nonno')) { suona('giorno'); avviso('Aveva ragione: proprio qui c\'erano i campi! Hai sbloccato un personaggio segreto: Il Nonno', 8); } const q = Z && sim.conta(); $('tempo').innerHTML = `<strong>${E.anno}</strong><b>${k === 'vittoria' && mondo.case?.length ? 'Le Pescherie' : Z ? esc(mondo.m.nome) : k ? CENTRO[k].nome : esc(via) || 'Centro storico'}</b><p>${Z ? testoZona(E.anno, q, us, via) : k && E.n[k] || E.titolo}</p><nav><div class="linea">${sim.epoche.map((e, i) => `<button data-a="${i}" class="${i === sim.ie ? 'on' : ''}"><kbd>${i + 1}</kbd>${e.anno}</button>`).join('')}</div><div class="posti"><button data-t="1"><kbd>T</kbd>Dove andiamo</button><button data-g="1"><kbd>G</kbd>Dall'alto</button>${fotoVicine().length ? '<button data-f="1"><kbd>F</kbd>Foto d\'epoca</button>' : ''}</div></nav>`; }
+  if ((avT -= dt) < 0) $('avviso').style.opacity = 0; $('tg').hidden = true; if ((hudT -= dt) > 0) return; hudT = .1; tFum -= .1; const E = sim.E, M_ = meta_ && Math.hypot(sim.g.x - meta_.x, sim.g.z - meta_.z) < 45 ? meta_.nome : '', k = M_ && !sim.zona ? null : sim.qui(), Z = sim.zona, via = mondo.nomeVia(sim.g.x, sim.g.z), us = Z && E.anno < 1960 ? sim.uso(sim.g.x, sim.g.z) : '', ch = E.anno + M_ + k + (Z || !k ? via : '') + us; if (ch !== postoP) { postoP = ch; if (us[0] === '2' && scopri('nonno')) { suona('giorno'); avviso('Aveva ragione: proprio qui c\'erano i campi! Hai sbloccato un personaggio segreto: Il Nonno', 8); } const q = Z && sim.conta(); $('tempo').innerHTML = `<strong>${E.anno}</strong><b>${M_ ? esc(M_) : k === 'vittoria' && mondo.case?.length ? 'Le Pescherie' : Z ? esc(mondo.m.nome) : k ? CENTRO[k].nome : esc(via) || 'Centro storico'}</b><p>${Z ? testoZona(E.anno, q, us, via) : k && E.n[k] || E.titolo}</p><nav><div class="linea">${sim.epoche.map((e, i) => `<button data-a="${i}" class="${i === sim.ie ? 'on' : ''}"><kbd>${i + 1}</kbd>${e.anno}</button>`).join('')}</div><div class="posti"><button data-t="1"><kbd>T</kbd>Dove andiamo</button><button data-g="1"><kbd>G</kbd>Dall'alto</button>${fotoVicine().length ? '<button data-f="1"><kbd>F</kbd>Foto d\'epoca</button>' : ''}</div></nav>`; }
   const v = tFum > 0 ? null : sim.vicino(), f = $('fumetto'); if (tFum <= 0) { f.hidden = !v || fotoI >= 0; if (v) { f.className = 'invito'; f.innerHTML = dita ? 'Tocca per ascoltare' : '<kbd>E</kbd> Ascolta'; } }
 }
 
@@ -321,7 +324,7 @@ function eventi() {
     case 'giorno': { foglio.innerHTML = ''; const G = sim.sc.giornate[e.n]; $('gData').textContent = G.data; $('gTit').textContent = `${sim.sc.unita} ${e.n + 1} di ${sim.sc.giornate.length}. ${G.titolo}`; avviso(G.testo, 6); tele.apri(sim); if (!e.n) notizia(G.tg, 13); /* poi la legge il telegiornale */ suona(festa ? 'natale' : 'giorno'); break; }
     case 'sparo': { suona('sparo' + e.arma); const sx = e.x + Math.sin(e.a) * .9 + Math.cos(e.a) * .37, sz = e.z + Math.cos(e.a) * .9 - Math.sin(e.a) * .37, Y = y(e.x, e.z) + 1; for (const [X, Z, h] of e.tr) { attori.traccia(sx, Y, sz, X, y(X, Z) + 1.1, Z, COL_ARMA[e.arma]); attori.spruzza(X, y(X, Z) + 1.1, Z, h ? 2 : 1, sim.arena === 'fame' ? '#ff5fa2' : h ? '#5f7a2a' : '#c8bca4', { v: 2, s: .16, t: .35 }); } attori.spruzza(sx, Y, sz, 2, '#ffd27a', { v: 1, su: .5, s: .4, t: .07, g: 0 }); if (io) { scossa = Math.max(scossa, [.05, .22, .05][e.arma]); vista.sparo(e.arma); } break; }
     case 'epoca': epoche.imposta(sim); vista.lati = null; for (const o of [...sim.gente, ...sim.mezzi]) o.ox = undefined; $('fumetto').hidden = true; tFum = 0; annoP = sim.E.anno; suona('giorno'); break;
-    case 'posto': vista.a = e.a; vista.p = 0; vista.occhio.set(1e5, 0, 0); fuoco.set(sim.g.x, y(sim.g.x, sim.g.z), sim.g.z); break;
+    case 'posto': vista.a = e.a; vista.p = vista.p0 || 0; vista.p0 = 0; vista.occhio.set(1e5, 0, 0); fuoco.set(sim.g.x, y(sim.g.x, sim.g.z), sim.g.z); break;
     case 'campana': suona('tram', vol(e.x, e.z)); break;
     case 'parla': tFum = 5.5; $('fumetto').hidden = false; $('fumetto').className = ''; $('fumetto').textContent = e.t; break;
     case 'conta': suona(e.n ? 'cassa' : 'giorno'); avviso(e.n ? String(e.n) : 'Via!', e.n ? 1 : 1.2); break;

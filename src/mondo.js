@@ -1,8 +1,8 @@
 // Mondo di gioco: trasforma la mappa in una griglia calpestabile. Nessuna dipendenza dalla grafica.
-import { RELIQUIE } from './reliquie.js?my8nvceo';
-import { grigliaForo, quotaForo } from './foro-dati.js?my8nvceo';
-import { solidiChiese } from './chiese-dati.js?my8nvceo';
-import { ritocca, PORTICI, fascia, METRO_VITTORIA, RAMPA, FONTANA, CENTRO_FONTANA, ARENGARIO, allarga } from './piazze-dati.js?my8nvceo';
+import { RELIQUIE } from './reliquie.js?my9yvn57';
+import { grigliaForo, quotaForo } from './foro-dati.js?my9yvn57';
+import { solidiChiese } from './chiese-dati.js?my9yvn57';
+import { ritocca, PORTICI, fascia, METRO_VITTORIA, RAMPA, FONTANA, CENTRO_FONTANA, ARENGARIO, allarga } from './piazze-dati.js?my9yvn57';
 export const CELLA = 1.5;
 export const hash = n => { let h = Math.imul(n | 0, 2654435761) >>> 0; h ^= h >>> 15; h = Math.imul(h, 2246822519) >>> 0; return ((h ^ (h >>> 13)) >>> 0) / 4294967296; };
 
@@ -158,6 +158,7 @@ export class Mondo {
       else { this.linea(s.p, .8, c => { g[c] = 0; }); this.linea(s.p, s.l / 2, c => { if (g[c] === 2 || g[c] === 3) g[c] = 0; }); }
     }
     for (const s of m.stadio?.solidi || []) this.riempi([s.p], c => { g[c] = 1; }); // gli spalti; i varchi agli angoli restano aperti
+    for (const s of m.fissi || []) this.riempi([s.p], c => { g[c] = 1; }); // treni, basamenti e altri pezzi dei luoghi rifatti
     const nomi = new Map();
     for (const giro of [0, 1]) for (const s of m.strade) if (s.n) {
       if (!nomi.has(s.n)) { nomi.set(s.n, this.nomi.length); this.nomi.push(s.n); }
