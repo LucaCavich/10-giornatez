@@ -1,11 +1,11 @@
 // Personaggi, zombie, bandiere, barricate ed effetti.
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { hash } from './mondo.js?my9yvn57';
-import { POTERI } from './poteri.js?my9yvn57';
-import { costumi } from './modelli.js?my9yvn57';
-import { DIFESE, PERSONAGGI } from './regole.js?my9yvn57';
-import { RELIQUIA } from './reliquie.js?my9yvn57';
+import { hash } from './mondo.js?myau3f4y';
+import { POTERI } from './poteri.js?myau3f4y';
+import { costumi } from './modelli.js?myau3f4y';
+import { DIFESE, PERSONAGGI } from './regole.js?myau3f4y';
+import { RELIQUIA } from './reliquie.js?myau3f4y';
 
 // Un corpo è un elenco di pezzi [parte, colore, sx, sy, sz, x, y, z, forma, fino]. parte: 0 busto, 1-2 gambe, 3-4 braccia.
 // "fino" = si vede solo col dettaglio alto. Da qui il montaggio ricava ginocchia, gomiti e ciò che sta in mano (lo anima lo shader).
@@ -248,4 +248,4 @@ const ORO = '#e8c14a', RAME = '#a8743a', SEGNI = {
 function reliquia(id) { const g = new T.Group(), o = new T.Mesh(monta(corpo(SEGNI[RELIQUIA[id].segno] || [[0, RAME, .4, .4, .4, 0, 0, 0]], true), 1), new T.MeshLambertMaterial({ vertexColors: true, emissive: '#fff', emissiveIntensity: .12 })), l = new T.Mesh(new T.SphereGeometry(.95, 16, 12), new T.MeshBasicMaterial({ color: '#ffe08a', transparent: true, opacity: .4, blending: T.AdditiveBlending, depthWrite: false, side: T.BackSide })); o.rotation.z = .25; o.castShadow = true; g.add(o, l); return g; }
 
 export const TINTE = ['#e5332a', '#1c62b7', '#1f9a55', '#f2b21b', '#8a3fb0', '#f06a1e'];
-export { base, chioma, eroe, Folla, CIVILI };
+export { base, chioma, eroe, Folla, CIVILI, MODELLI, VESTI };

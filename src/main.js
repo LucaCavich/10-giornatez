@@ -1,38 +1,39 @@
 import * as T from 'three';
-import { Mondo } from './mondo.js?my9yvn57';
-import { Sim, DT } from './sim.js?my9yvn57';
-import { Bot } from './bot.js?my9yvn57';
-import { Citta, uni, caricaMateriali } from './citta.js?my9yvn57';
-import { Attori, TINTE } from './attori.js?my9yvn57';
-import { Tocco, TOCCO, inPiedi, schermoIntero as intero } from './tocco.js?my9yvn57';
-import { accendi, muto, suona } from './suoni.js?my9yvn57';
-import { TeleRutto, FACCE, UMORE, TEMPO_TG, pezzo, inizio } from './telerutto.js?my9yvn57';
-import { CIVILI, TEMPO_SCELTA, ARMI, BANDE, BARRICATE, DIFESE, DIFFICOLTA, PERSONAGGI, RACCONTI } from './regole.js?my9yvn57';
-import { Opzioni } from './opzioni.js?my9yvn57';
-import { ottica, Vista } from './vista.js?my9yvn57';
-import { Sotto } from './sotto.js?my9yvn57';
-import { Santuario, TESTI } from './santuario.js?my9yvn57';
-import { PORTA } from './foro-dati.js?my9yvn57';
-import { LEZIONI } from './scuola.js?my9yvn57';
-import { RELIQUIA, RELIQUIE } from './reliquie.js?my9yvn57';
-import { bravo, codiceBuono, Rete } from './rete.js?my9yvn57';
-import { GARE, ORDINE, SCENARI } from './scenari.js?my9yvn57';
-import { conta, condivisa, esc, linkSfida, migliori, nome, pulisci, reclama, registra, riga, salva, sfida, tesori } from './classifica.js?my9yvn57';
-import { Clima } from './clima.js?my9yvn57';
-import { Arena, BotArena, CAMPO, Duello, RIPARI, SFIDANTI, Sfidante, nelMondo } from './arena.js?my9yvn57';
-import { CampoGara } from './campo.js?my9yvn57';
-import { EPOCHE, Passeggiata } from './tempo.js?my9yvn57';
-import { CENTRO, FOTO, FUORI, MAPPE, SUOLO, TUTTI } from './luoghi.js?my9yvn57';
-import { CENTO, GRUPPI } from './cento.js?my9yvn57';
-import { fotoAerea, indice, Trasloco } from './zone.js?my9yvn57';
-import { Epoche } from './epoche.js?my9yvn57';
-import { vesti } from './guardaroba.js?my9yvn57';
-import { POTERI } from './poteri.js?my9yvn57';
-import { profilo, registraPartita, salvaProfilo, giocabili, scopri } from './profilo.js?my9yvn57';
-import { NUOVO, novita, spogliatoio } from './spogliatoio.js?my9yvn57';
-import { Addobbi, AUGURI, eNatale } from './natale.js?my9yvn57';
-import { Capodanno, firma as firmaCapodanno, riquadro } from './capodanno.js?my9yvn57';
-import { invito, pieno } from './schermo.js?my9yvn57';
+import { Mondo } from './mondo.js?myau3f4y';
+import { Sim, DT } from './sim.js?myau3f4y';
+import { Bot } from './bot.js?myau3f4y';
+import { Citta, uni, caricaMateriali } from './citta.js?myau3f4y';
+import { Attori, TINTE } from './attori.js?myau3f4y';
+import { Tocco, TOCCO, inPiedi, schermoIntero as intero } from './tocco.js?myau3f4y';
+import { accendi, muto, suona } from './suoni.js?myau3f4y';
+import { TeleRutto, FACCE, UMORE, TEMPO_TG, pezzo, inizio } from './telerutto.js?myau3f4y';
+import { CIVILI, TEMPO_SCELTA, ARMI, BANDE, BARRICATE, DIFESE, DIFFICOLTA, PERSONAGGI, RACCONTI } from './regole.js?myau3f4y';
+import { Opzioni } from './opzioni.js?myau3f4y';
+import { ottica, Vista } from './vista.js?myau3f4y';
+import { Sotto } from './sotto.js?myau3f4y';
+import { Santuario, TESTI } from './santuario.js?myau3f4y';
+import { PORTA } from './foro-dati.js?myau3f4y';
+import { LEZIONI } from './scuola.js?myau3f4y';
+import { RELIQUIA, RELIQUIE } from './reliquie.js?myau3f4y';
+import { bravo, codiceBuono, Rete } from './rete.js?myau3f4y';
+import { GARE, ORDINE, SCENARI } from './scenari.js?myau3f4y';
+import { conta, condivisa, esc, linkSfida, migliori, nome, pulisci, reclama, registra, riga, salva, sfida, tesori } from './classifica.js?myau3f4y';
+import { Clima } from './clima.js?myau3f4y';
+import { Arena, BotArena, CAMPO, Duello, RIPARI, SFIDANTI, Sfidante, nelMondo } from './arena.js?myau3f4y';
+import { CampoGara } from './campo.js?myau3f4y';
+import { EPOCHE, Passeggiata } from './tempo.js?myau3f4y';
+import { CENTRO, FOTO, FUORI, MAPPE, SUOLO, TUTTI } from './luoghi.js?myau3f4y';
+import { CENTO, GRUPPI } from './cento.js?myau3f4y';
+import { fotoAerea, indice, Trasloco } from './zone.js?myau3f4y';
+import { Epoche } from './epoche.js?myau3f4y';
+import { vesti } from './guardaroba.js?myau3f4y';
+import { POTERI } from './poteri.js?myau3f4y';
+import { profilo, registraPartita, salvaProfilo, giocabili, scopri } from './profilo.js?myau3f4y';
+import { NUOVO, novita, spogliatoio } from './spogliatoio.js?myau3f4y';
+import { Addobbi, AUGURI, eNatale } from './natale.js?myau3f4y';
+import { Capodanno, concertoAperto, partita as partitaCapodanno, riquadro } from './capodanno.js?myau3f4y';
+import { Concerto } from './concerto.js?myau3f4y';
+import { invito, pieno } from './schermo.js?myau3f4y';
 
 const $ = id => document.getElementById(id), Q = new URLSearchParams(location.search), foglio = $('foglio');
 const CREDITI = 'Facciate da foto su Wikimedia Commons: Torre dell\'Orologio di Gianluca Cogoli (CC BY 3.0), Santa Maria dei Miracoli di Allan Parsons (CC BY 2.0), Torre della Pallata di Photo2023 (CC BY 4.0), raddrizzate e ritagliate.';
@@ -103,7 +104,8 @@ const PAGINE = {
   <div class="porte"><button data-v="passeggio"><b>A passeggio nel tempo</b><small>Brescia com'era, dal 1849 a oggi. Nessuno zombie.</small></button><button id="mInsieme"><b>Gioca con gli amici</b><small>Fino a sei nella stessa città.</small></button><button data-v="storie"><b>Altre storie e sfide</b><small>Santa Lucia, il Sacco, l'elefante, l'arena, il duello.</small></button></div>
   <div class="piede"><span>Mappa © OpenStreetMap contributors. TELE RUTTO è una parodia.</span><nav><button class="link" id="cla">Classifica</button><button class="link" data-v="altro">Guida, opzioni e crediti</button></nav></div>`,
   storie: () => `${testata('Altre storie e sfide')}<h2>Quattro assedi, quattro secoli</h2><div class="secoli">${ORDINE.map(k => `<button data-s="${k}" class="s-${k}"><i class="anno">${SCENARI[k].anno}</i><b>${SCENARI[k].nome}</b><small>${SCENARI[k].breve}</small></button>`).join('')}</div>
-  <h2>Partite brevi</h2><div class="porte">${GARE.map(k => `<button data-s="${k}"><b>${SCENARI[k].nome}</b><small>${SCENARI[k].breve}</small></button>`).join('')}<button id="mDuello"><b>${SCENARI.duello.nome}</b><small>${SCENARI.duello.breve}</small></button></div>`,
+  <h2>Partite brevi</h2><div class="porte">${GARE.map(k => `<button data-s="${k}"><b>${SCENARI[k].nome}</b><small>${SCENARI[k].breve}</small></button>`).join('')}<button id="mDuello"><b>${SCENARI.duello.nome}</b><small>${SCENARI.duello.breve}</small></button></div>
+  <h2>In piazza della Loggia</h2><div class="porte"><button data-concerto${concertoAperto() ? '' : ' disabled'}><b>Concerto di Capodanno</b><small>${concertoAperto() ? 'C\'eri. Rivedilo quando vuoi: dura un minuto e mezzo.' : 'Bloccato. Si apre a chi è collegato alla mezzanotte del 31 dicembre.'}</small></button></div>`,
   prepara: () => { const X = S(), rec = record()[chiave()]; return `${testata(daStorie || Q.has('scenario') ? X.nome : 'La tua partita')}<p>${X.intro} <b class="dur">${X.durataTxt[0].toUpperCase() + X.durataTxt.slice(1)}.</b></p><h2>Chi sei</h2>
   <div class="eroi"><button data-p="mio" class="mio${conMio() ? ' on' : ''}">${prof ? '<canvas id="rit-mio" width="320" height="256"></canvas>' : '<i class="vuoto">+</i>'}<b>${prof ? esc(nome() || 'Il tuo personaggio') : 'Crea il tuo'}</b><small>${prof ? `Doti di ${PERSONAGGI[prof.base].nome}. Tocca di nuovo per cambiarlo.` : 'Volto, vestiti e abiti da sbloccare giocando.'}</small></button>${Object.entries(PERSONAGGI).map(([k, p]) => p.u && !giocabili().includes(k) ? `<button class="segreto" id="ignoto"><canvas id="rit-${k}" width="320" height="256"></canvas><b>?</b><small>${p.u.t}</small></button>` : `<button data-p="${k}" class="${p.u ? 'segreto ' : ''}${k === pg && !conMio() ? 'on' : ''}"><canvas id="rit-${k}" width="320" height="256"></canvas><b>${p.nome}</b><small>${p.chi}</small><small class="d">${p.dote.nome}: ${p.dote.desc}</small></button>`).join('')}</div>
   <div class="riga"><div class="seg">${Object.entries(DIFFICOLTA).map(([k, d]) => `<button data-d="${k}" class="${k === diff ? 'on' : ''}">${d.nome}</button>`).join('')}</div><span>${rec ? `Il tuo record: ${rec.punti.toLocaleString('it')} punti` : ''}</span><button class="via" id="gioca">${X.modo === 'asino' ? 'In cammino' : inGara() ? 'In campo' : 'Alle barricate'}</button></div>`; },
@@ -176,18 +178,19 @@ function fine(ok) {
   const v = { scenario: sc, livello: diff, punti, eroe: pg, vinta: ok, giorno: sim.giorno + 1, salvi: s.salvi, uccisi: s.uccisi, durata: Math.round(sim.t), seme }, trovate = [...sim.g.reliquie], voci = [[punti.toLocaleString('it'), 'punti'], ...(sim.asino ? [[s.doni, 'doni consegnati']] : []), ...(sc === 'federico' ? [[s.macchine, 'mangani smontati']] : []), [s.salvi, 'bresciani in salvo'], [s.persi, 'persi'], [s.uccisi, sim.sc.nemico + ' rimandati sotto'], [s.serie, 'serie più lunga'], [s.barricate, 'barricate'], [s.difese, 'difese montate'], [s.piatti, 'piatti mangiati']], g = gara; if (sim.arena) voci.splice(1, 99, ...(sim.posto ? [[`${sim.posto}°`, 'posto su 12']] : [[sim.onda, 'ondate']]), [s.uccisi && sim.arena === 'fame' ? sim.g.uccisi : s.uccisi, sim.arena === 'fame' ? 'eliminati da te' : 'zombie battuti'], [s.serie, 'serie più lunga'], [`${Math.floor(sim.t / 60)}:${String(Math.floor(sim.t % 60)).padStart(2, '0')}`, 'durata']);
   if (sim.duello) voci.splice(0, 99, [segna(), 'round'], [sim.g.uccisi, 'volte che hai preso l\'altro'], [`${Math.floor(sim.t / 60)}:${String(Math.floor(sim.t % 60)).padStart(2, '0')}`, 'durata']);
   const nuovi = bot ? [] : registraPartita({ scenario: sc, livello: diff, vinta: ok, stat: s, uccisi: sim.gio.length > 1 || sim.arena ? sim.g.uccisi : s.uccisi, reliquie: trovate.length });
+  const capo = bot ? '' : partitaCapodanno();
   setTimeout(() => {
     if (stato !== 'fine') return;
     foglio.innerHTML = `<div class="proclama fin" style="max-width:820px"><h1>${sim.sc.titoli ? sim.sc.titoli[ok ? 0 : 1] : ok ? 'Brescia è salva' : 'Brescia è caduta'}</h1><p>${sim.duello && sim.solo ? 'Lo sfidante se n\'è andato: vittoria a tavolino.' : ok ? sim.sc.vinta : `${esc(sim.perche)}${sim.arena ? '' : ` ${U} ${sim.giorno + 1} di ${N}.`}`}</p>${g ? `<p class="gara">${punti > g.punti ? `Hai battuto <b>${esc(g.nome)}</b> di ${(punti - g.punti).toLocaleString('it')} punti.` : `<b>${esc(g.nome)}</b> resta davanti di ${(g.punti - punti).toLocaleString('it')} punti.`}</p>` : ''}${bot || sim.duello || (sim.gio.length > 1 && !trovate.length) ? '' : `<form id="firma" class="riga"><label for="chi">Firma il risultato</label><input id="chi" maxlength="16" autocomplete="off" placeholder="Il tuo soprannome" value="${esc(nome())}"><button class="via">${sim.gio.length > 1 ? 'Reclama' : 'In classifica'}</button></form><div id="esito"></div>`}<div class="tab">${voci.map(([a, b]) => `<div><b>${a}</b>${b}</div>`).join('')}</div>
     ${trovate.length ? `<div class="trovate"><b>Hai trovato ${trovate.length === 1 ? 'un oggetto unico' : trovate.length + ' oggetti unici'}</b>${trovate.map(id => `<span>${RELIQUIA[id].nome}</span>`).join('')}<em>Firma il risultato per reclamarl${trovate.length === 1 ? 'o' : 'i'}.</em></div>` : ''}${sim.gio.length > 1 && !sim.duello ? `<p class="squadra">${sim.gio.map(g => `<b>${esc(g.nome || PERSONAGGI[g.idP].nome)}</b> ${g.uccisi} battuti`).join(', ')}. Le partite in compagnia non entrano nella classifica dei singoli.</p>` : ''}
-    ${novita(nuovi)}<div class="riga"><button class="via" id="anc">Ancora</button><div class="seg"><button id="men">Cambia storia</button></div></div></div>`;
+    ${capo}${novita(nuovi)}<div class="riga"><button class="via" id="anc">Ancora</button><div class="seg"><button id="men">Cambia storia</button></div></div></div>`;
     foglio.scrollTop = 0; // Chi se ne va senza firmare perde il posto in classifica (e gli oggetti): prima si chiede
     const uscendo = f => () => { const m = $('firma'); if (!m || m.hidden) return f(); $('senza')?.remove(); const d = document.createElement('div'); d.id = 'senza'; d.setAttribute('role', 'alertdialog'); d.innerHTML = `<div><h2>Vuoi andare via senza lasciare il nome?</h2><p>${sim.gio.length > 1 ? '' : `I tuoi <b>${punti.toLocaleString('it')} punti</b> non entreranno in classifica${trovate.length ? ' e ' : '.'}`}${trovate.length ? `${sim.gio.length > 1 ? 'P' : 'p'}erderai ${trovate.map(id => `<b>${RELIQUIA[id].nome}</b>`).join(' e ')}: potrà prenderl${trovate.length === 1 ? 'o' : 'i'} qualcun altro.` : ''}</p><div class="riga"><button class="via" id="resto">Lascio il nome</button><div class="seg"><button id="vado">Vado senza firmare</button></div></div></div>`; foglio.append(d); $('resto').onclick = () => { d.remove(); $('chi').scrollIntoView({ block: 'center' }); $('chi').focus(); }; $('vado').onclick = () => { d.remove(); m.hidden = true; f(); }; $('resto').focus(); };
     $('anc').onclick = uscendo(() => rete && !rete.ospite ? ($('anc').textContent = 'Decide chi ospita') : inizia()); if (sim.arena) $('men').textContent = 'Torna al menu'; $('men').onclick = uscendo(() => { if (rete) lascia(); menu(); }); if (!$('firma')) return;
     $('firma').onsubmit = async e => {
       e.preventDefault(); const n = pulisci($('chi').value); if (n.length < 2) { $('esito').textContent = 'Servono almeno due lettere o numeri.'; $('chi').focus(); return; }
-      v.nome = n; $('chi').blur(); $('esito').textContent = 'Registro…'; const mia = await registra(n); if (!$('esito')) return; if (mia.errore) { $('esito').textContent = mia.errore; $('chi').focus(); return; } $('firma').hidden = true; const mie = trovate.length ? await reclama(n, trovate) : null, tx = mie ? `<p>${mie.tue.length ? `Da oggi ${mie.tue.length === 1 ? 'è tuo di diritto' : 'sono tuoi di diritto'}: <b>${mie.tue.map(id => RELIQUIA[id].nome).join(', ')}</b>.` : ''} ${mie.altrui.map(([id, o]) => `${RELIQUIA[id].nome} era già di ${esc(o)}.`).join(' ')}</p>` : ''; if (rete || sim.gio.length > 1) { nome(n); if ($('esito')) $('esito').innerHTML = tx; return; } const q = await salva(v), capo = firmaCapodanno(); if (!$('esito')) return;
-      $('esito').innerHTML = `${tx}${capo}<p>${esc(n)}, sei al posto <b>${q.posto}</b> ${q.dove === 'tutti' ? 'della classifica di tutti' : 'su questo dispositivo'}.${q.errore ? ` La classifica condivisa non ha accettato il punteggio: ${esc(q.errore)}.` : ''}</p><div class="riga"><button class="link" id="vedi">Vedi la classifica</button><button class="link" id="manda">Sfida un amico</button></div>`;
+      v.nome = n; $('chi').blur(); $('esito').textContent = 'Registro…'; const mia = await registra(n); if (!$('esito')) return; if (mia.errore) { $('esito').textContent = mia.errore; $('chi').focus(); return; } $('firma').hidden = true; const mie = trovate.length ? await reclama(n, trovate) : null, tx = mie ? `<p>${mie.tue.length ? `Da oggi ${mie.tue.length === 1 ? 'è tuo di diritto' : 'sono tuoi di diritto'}: <b>${mie.tue.map(id => RELIQUIA[id].nome).join(', ')}</b>.` : ''} ${mie.altrui.map(([id, o]) => `${RELIQUIA[id].nome} era già di ${esc(o)}.`).join(' ')}</p>` : ''; if (rete || sim.gio.length > 1) { nome(n); if ($('esito')) $('esito').innerHTML = tx; return; } const q = await salva(v); if (!$('esito')) return;
+      $('esito').innerHTML = `${tx}<p>${esc(n)}, sei al posto <b>${q.posto}</b> ${q.dove === 'tutti' ? 'della classifica di tutti' : 'su questo dispositivo'}.${q.errore ? ` La classifica condivisa non ha accettato il punteggio: ${esc(q.errore)}.` : ''}</p><div class="riga"><button class="link" id="vedi">Vedi la classifica</button><button class="link" id="manda">Sfida un amico</button></div>`;
       $('vedi').onclick = () => tabellone(v); $('manda').onclick = async () => { const url = linkSfida(v), testo = `${punti.toLocaleString('it')} punti a 10 GiornateZ, «${sim.sc.nome}». Fai di meglio.`; try { if (navigator.share) await navigator.share({ title: '10 GiornateZ', text: testo, url }); else { await navigator.clipboard.writeText(`${testo} ${url}`); $('manda').textContent = 'Link copiato'; } } catch (e) { if (e.name !== 'AbortError') $('manda').outerHTML = `<input readonly value="${esc(url)}">`; } };
     };
   }, 1300);
@@ -535,6 +538,16 @@ function qualita(ms) {
   if (gradi < 4) { R.setPixelRatio(PR * [1, .8, .65, .5][gradi]); misura(); } else { sole.castShadow = false; }
 }
 
+// ---------- il concerto di Capodanno ----------
+const concerto = new Concerto({ scena, cam, mondo, citta, vista, lampada, uni, suona, ottica, luci: [sole, cielo, sole.target], punti: attori.punti, tocco: TOCCO, audio: accendi, calmo: matchMedia('(prefers-reduced-motion: reduce)').matches });
+// Ferma tutto e lo fa partire. false: qui non si può (partita in compagnia). null: adesso no, riprova
+function inConcerto(anno, dopo) {
+  if (concerto.on || inViaggio) return null; if (rete || stato === 'sala') return false; if (mapAperta) mappa(false); const giocando = stato !== 'menu' && sim, passo = giocando && sim.passeggio ? { nome: meta_?.nome || $('tempo').querySelector('b')?.textContent || 'Brescia', x: sim.g.x, z: sim.g.z, a: vista.a, qui: true } : null;
+  if (stato === 'gioco') pausa(true); tasti.clear(); mouse.sx = mouse.dx = false; if (passo) { if (santuario.dentro) risali(); mostraFoto(-1); epoche.imposta(null); mondo.ripristina(); trasloco.torna(); }
+  concerto.finito = () => { prima = performance.now(); if (passo) parti(passo); else if (stato === 'menu' && foglio.querySelector('.p-storie')) menu('storie'); dopo?.(); }; accendi(); concerto.avvia({ anno, veste: giocando ? sim.g.veste : conMio() ? vesti(prof.asp) : PERSONAGGI[pg].veste, titolo: `Buon ${anno}, Brescia!` }); return true;
+}
+foglio.addEventListener('click', e => { if (e.target.closest('[data-concerto]') && concertoAperto()) { schermoIntero(); inConcerto(concertoAperto()); } });
+
 // ---------- ciclo ----------
 function comandi() {
   if (dita) return dita.comandi(sim);
@@ -544,7 +557,7 @@ function comandi() {
   if (rete && stato === 'pausa') { I.mx = I.mz = 0; I.fuoco = I.sciabola = I.azione = false; return; } I.scatto = T_('ShiftLeft', 'ShiftRight'); I.fuoco = mouse.sx && !mapAperta; I.sciabola = mouse.dx || T_('Space'); I.azione = T_('KeyE'); I.smonta = T_('KeyX');
 }
 function giro(ora, nascosto) {
-  if (!regia && nascosto !== true) requestAnimationFrame(giro); const dt = Math.min(.1, (ora - prima) / 1000); if (stato === 'gioco' && !regia) qualita(ora - prima); prima = ora; uni.uT.value += dt;
+  if (!regia && nascosto !== true) requestAnimationFrame(giro); const dt = Math.min(.1, (ora - prima) / 1000); if (stato === 'gioco' && !regia) qualita(ora - prima); prima = ora; uni.uT.value += dt; if (concerto.on) { concerto.passo(R); return; }
   if (!sim || stato === 'menu' || stato === 'sala') { // dietro al menu la città gira piano
     const a = ora / 16000; fuoco.set(L0.x + 45, mondo.quota(L0.x, L0.z), L0.z + 10); uni.uGio.value.set(1e6, 1e6, 1e6); cam.position.set(fuoco.x + Math.sin(a) * 120, fuoco.y + 85, fuoco.z + Math.cos(a) * 120); cam.lookAt(fuoco); luce(.8, false); opz.misura(dt * 1000); clima.aggiorna(fuoco, 90, dt); addobbi.aggiorna(dt, attori.punti.material.uniforms.k.value, uni.uNotte.value); R.render(scena, cam); return;
   }
@@ -564,7 +577,7 @@ function giro(ora, nascosto) {
 }
 // Con ?regia il tempo avanza solo a comando: serve a riprendere il gioco fotogramma per fotogramma (strumenti/reel.mjs)
 if (regia) { let ora = prima; regia.passo = ms => giro(ora += ms); regia.salta = n => { while (n-- > 0) { if (bot) bot.passo(); sim.passo(); eventi(); } }; regia.zoom = z => { zoom = z; }; regia.ritratti = () => ritratti(); window.regia = regia; }
-if (!regia && !VISITA) { const capodanno = new Capodanno(suona); setInterval(() => capodanno.passo(stato), 200); }
+if (!regia && !VISITA) { const capodanno = new Capodanno(suona, inConcerto); setInterval(() => capodanno.passo(stato), 200); }
 // chi tiene il menu aperto a cavallo della mezzanotte lo vede cambiare da solo
 setInterval(() => { if (stato === 'menu' && foglio.querySelector('.menu') && (eNatale() && !VISITA) !== festa) { const y = foglio.scrollTop; menu(pag); foglio.scrollTop = y; } }, 5000);
 document.addEventListener('fullscreenchange', () => { if (stato === 'menu' && $('mPieno')) $('mPieno').hidden = pieno(); });

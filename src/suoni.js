@@ -4,6 +4,7 @@ export function accendi() {
   if (A) { A.resume(); return; } A = new AudioContext(); const c = A.createDynamicsCompressor(); out = A.createGain(); out.gain.value = .5; out.connect(c).connect(A.destination);
   rumore = A.createBuffer(1, A.sampleRate, A.sampleRate); const d = rumore.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
 }
+export const banco = () => A && { A, out }; // per chi suona con strumenti suoi (il concerto)
 export function muto(m) { if (out) out.gain.value = m ? 0 : .5; }
 const env = (v, t, a = .003) => { const g = A.createGain(), n = A.currentTime; g.gain.setValueAtTime(0, n); g.gain.linearRampToValueAtTime(v, n + a); g.gain.exponentialRampToValueAtTime(.0008, n + t); g.connect(out); return g; };
 const fruscio = (v, t, f, tipo = 'lowpass', f2 = f) => { const s = A.createBufferSource(), b = A.createBiquadFilter(); s.buffer = rumore; s.loop = true; b.type = tipo; b.frequency.setValueAtTime(f, A.currentTime); b.frequency.exponentialRampToValueAtTime(f2, A.currentTime + t); s.connect(b).connect(env(v, t)); s.start(0, Math.random()); s.stop(A.currentTime + t); };

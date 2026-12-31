@@ -1,13 +1,13 @@
 // Costruisce Brescia in 3D dai dati della mappa. Facciate, tetti e selciati sono disegnati dagli shader:
 // nessuna immagine presa da Google o da altri servizi.
 import * as T from 'three';
-import { Verde } from './verde.js?my9yvn57';
-import { hash, RIONI } from './mondo.js?my9yvn57';
-import { Cantiere, MATERIA } from './piazze.js?my9yvn57';
-import { ALTEZZE } from './sanfaustino.js?my9yvn57';
-import { MURI_CHIESE } from './chiese-dati.js?my9yvn57'; import { NOTEVOLI } from './notevoli-dati.js?my9yvn57';
-import { MURO, TESTA, famiglia, griglia, h21, insegne, quanto, spezza, tinta } from './stili.js?my9yvn57';
-import { PORTICI, fascia, METRO_VITTORIA, RAMPA } from './piazze-dati.js?my9yvn57';
+import { Verde } from './verde.js?myau3f4y';
+import { hash, RIONI } from './mondo.js?myau3f4y';
+import { Cantiere, MATERIA } from './piazze.js?myau3f4y';
+import { ALTEZZE } from './sanfaustino.js?myau3f4y';
+import { MURI_CHIESE } from './chiese-dati.js?myau3f4y'; import { NOTEVOLI } from './notevoli-dati.js?myau3f4y';
+import { MURO, TESTA, famiglia, griglia, h21, insegne, quanto, spezza, tinta } from './stili.js?myau3f4y';
+import { PORTICI, fascia, METRO_VITTORIA, RAMPA } from './piazze-dati.js?myau3f4y';
 
 function strisciaVuota() { const t = new T.DataArrayTexture(new Uint8Array(7 * 4).fill(148), 1, 1, 7); t.needsUpdate = true; return t; }
 // Grana fotografica dei muri (dati/materiali.webp, Poly Haven CC0): 0 intonaco, 1 mattoni, 2 sassi, 3 conci, 4 marmo e granito, 5 coppi, 6 ciottoli

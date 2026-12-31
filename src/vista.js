@@ -1,9 +1,9 @@
 // Prima persona: sguardo, mani con l'arma, cielo. La simulazione non cambia, cambia solo da dove si guarda.
 import * as T from 'three';
-import { PORTICI } from './piazze-dati.js?my9yvn57';
-import { corpo, monta } from './attori.js?my9yvn57';
-import { uni } from './citta.js?my9yvn57';
-import { inPiedi } from './tocco.js?my9yvn57';
+import { PORTICI } from './piazze-dati.js?myau3f4y';
+import { corpo, monta } from './attori.js?myau3f4y';
+import { uni } from './citta.js?myau3f4y';
+import { inPiedi } from './tocco.js?myau3f4y';
 const LIM = 1.25;
 // Ampiezza dell'inquadratura. Col telefono in piedi si allarga, e dall'alto il personaggio sale un po': sotto ci sono i pollici
 export function ottica(cam) {
