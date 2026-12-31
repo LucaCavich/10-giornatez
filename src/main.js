@@ -1,39 +1,39 @@
 import * as T from 'three';
-import { Mondo } from './mondo.js?myau3f4y';
-import { Sim, DT } from './sim.js?myau3f4y';
-import { Bot } from './bot.js?myau3f4y';
-import { Citta, uni, caricaMateriali } from './citta.js?myau3f4y';
-import { Attori, TINTE } from './attori.js?myau3f4y';
-import { Tocco, TOCCO, inPiedi, schermoIntero as intero } from './tocco.js?myau3f4y';
-import { accendi, muto, suona } from './suoni.js?myau3f4y';
-import { TeleRutto, FACCE, UMORE, TEMPO_TG, pezzo, inizio } from './telerutto.js?myau3f4y';
-import { CIVILI, TEMPO_SCELTA, ARMI, BANDE, BARRICATE, DIFESE, DIFFICOLTA, PERSONAGGI, RACCONTI } from './regole.js?myau3f4y';
-import { Opzioni } from './opzioni.js?myau3f4y';
-import { ottica, Vista } from './vista.js?myau3f4y';
-import { Sotto } from './sotto.js?myau3f4y';
-import { Santuario, TESTI } from './santuario.js?myau3f4y';
-import { PORTA } from './foro-dati.js?myau3f4y';
-import { LEZIONI } from './scuola.js?myau3f4y';
-import { RELIQUIA, RELIQUIE } from './reliquie.js?myau3f4y';
-import { bravo, codiceBuono, Rete } from './rete.js?myau3f4y';
-import { GARE, ORDINE, SCENARI } from './scenari.js?myau3f4y';
-import { conta, condivisa, esc, linkSfida, migliori, nome, pulisci, reclama, registra, riga, salva, sfida, tesori } from './classifica.js?myau3f4y';
-import { Clima } from './clima.js?myau3f4y';
-import { Arena, BotArena, CAMPO, Duello, RIPARI, SFIDANTI, Sfidante, nelMondo } from './arena.js?myau3f4y';
-import { CampoGara } from './campo.js?myau3f4y';
-import { EPOCHE, Passeggiata } from './tempo.js?myau3f4y';
-import { CENTRO, FOTO, FUORI, MAPPE, SUOLO, TUTTI } from './luoghi.js?myau3f4y';
-import { CENTO, GRUPPI } from './cento.js?myau3f4y';
-import { fotoAerea, indice, Trasloco } from './zone.js?myau3f4y';
-import { Epoche } from './epoche.js?myau3f4y';
-import { vesti } from './guardaroba.js?myau3f4y';
-import { POTERI } from './poteri.js?myau3f4y';
-import { profilo, registraPartita, salvaProfilo, giocabili, scopri } from './profilo.js?myau3f4y';
-import { NUOVO, novita, spogliatoio } from './spogliatoio.js?myau3f4y';
-import { Addobbi, AUGURI, eNatale } from './natale.js?myau3f4y';
-import { Capodanno, concertoAperto, partita as partitaCapodanno, riquadro } from './capodanno.js?myau3f4y';
-import { Concerto } from './concerto.js?myau3f4y';
-import { invito, pieno } from './schermo.js?myau3f4y';
+import { Mondo } from './mondo.js?myc7gjv8';
+import { Sim, DT } from './sim.js?myc7gjv8';
+import { Bot } from './bot.js?myc7gjv8';
+import { Citta, uni, caricaMateriali } from './citta.js?myc7gjv8';
+import { Attori, TINTE } from './attori.js?myc7gjv8';
+import { Tocco, TOCCO, inPiedi, schermoIntero as intero } from './tocco.js?myc7gjv8';
+import { accendi, muto, suona } from './suoni.js?myc7gjv8';
+import { TeleRutto, FACCE, UMORE, TEMPO_TG, pezzo, inizio } from './telerutto.js?myc7gjv8';
+import { CIVILI, TEMPO_SCELTA, ARMI, BANDE, BARRICATE, DIFESE, DIFFICOLTA, PERSONAGGI, RACCONTI } from './regole.js?myc7gjv8';
+import { Opzioni } from './opzioni.js?myc7gjv8';
+import { ottica, Vista } from './vista.js?myc7gjv8';
+import { Sotto } from './sotto.js?myc7gjv8';
+import { Santuario, TESTI } from './santuario.js?myc7gjv8';
+import { PORTA } from './foro-dati.js?myc7gjv8';
+import { LEZIONI } from './scuola.js?myc7gjv8';
+import { RELIQUIA, RELIQUIE } from './reliquie.js?myc7gjv8';
+import { bravo, codiceBuono, Rete } from './rete.js?myc7gjv8';
+import { GARE, ORDINE, SCENARI } from './scenari.js?myc7gjv8';
+import { conta, condivisa, esc, linkSfida, migliori, nome, pulisci, reclama, registra, riga, salva, sfida, tesori } from './classifica.js?myc7gjv8';
+import { Clima } from './clima.js?myc7gjv8';
+import { Arena, BotArena, CAMPO, Duello, RIPARI, SFIDANTI, Sfidante, nelMondo } from './arena.js?myc7gjv8';
+import { CampoGara } from './campo.js?myc7gjv8';
+import { EPOCHE, Passeggiata } from './tempo.js?myc7gjv8';
+import { CENTRO, FOTO, FUORI, MAPPE, SUOLO, TUTTI } from './luoghi.js?myc7gjv8';
+import { CENTO, GRUPPI } from './cento.js?myc7gjv8';
+import { fotoAerea, indice, Trasloco } from './zone.js?myc7gjv8';
+import { Epoche } from './epoche.js?myc7gjv8';
+import { vesti } from './guardaroba.js?myc7gjv8';
+import { POTERI } from './poteri.js?myc7gjv8';
+import { profilo, registraPartita, salvaProfilo, giocabili, scopri } from './profilo.js?myc7gjv8';
+import { NUOVO, novita, spogliatoio } from './spogliatoio.js?myc7gjv8';
+import { Addobbi, AUGURI, eNatale } from './natale.js?myc7gjv8';
+import { Capodanno, concertoAperto, partita as partitaCapodanno, riquadro, vistoConcerto } from './capodanno.js?myc7gjv8';
+import { Concerto } from './concerto.js?myc7gjv8';
+import { invito, pieno } from './schermo.js?myc7gjv8';
 
 const $ = id => document.getElementById(id), Q = new URLSearchParams(location.search), foglio = $('foglio');
 const CREDITI = 'Facciate da foto su Wikimedia Commons: Torre dell\'Orologio di Gianluca Cogoli (CC BY 3.0), Santa Maria dei Miracoli di Allan Parsons (CC BY 2.0), Torre della Pallata di Photo2023 (CC BY 4.0), raddrizzate e ritagliate.';
@@ -105,7 +105,7 @@ const PAGINE = {
   <div class="piede"><span>Mappa © OpenStreetMap contributors. TELE RUTTO è una parodia.</span><nav><button class="link" id="cla">Classifica</button><button class="link" data-v="altro">Guida, opzioni e crediti</button></nav></div>`,
   storie: () => `${testata('Altre storie e sfide')}<h2>Quattro assedi, quattro secoli</h2><div class="secoli">${ORDINE.map(k => `<button data-s="${k}" class="s-${k}"><i class="anno">${SCENARI[k].anno}</i><b>${SCENARI[k].nome}</b><small>${SCENARI[k].breve}</small></button>`).join('')}</div>
   <h2>Partite brevi</h2><div class="porte">${GARE.map(k => `<button data-s="${k}"><b>${SCENARI[k].nome}</b><small>${SCENARI[k].breve}</small></button>`).join('')}<button id="mDuello"><b>${SCENARI.duello.nome}</b><small>${SCENARI.duello.breve}</small></button></div>
-  <h2>In piazza della Loggia</h2><div class="porte"><button data-concerto${concertoAperto() ? '' : ' disabled'}><b>Concerto di Capodanno</b><small>${concertoAperto() ? 'C\'eri. Rivedilo quando vuoi: dura un minuto e mezzo.' : 'Bloccato. Si apre a chi è collegato alla mezzanotte del 31 dicembre.'}</small></button></div>`,
+  <h2>In piazza della Loggia</h2><div class="porte"><button data-concerto${concertoAperto() ? '' : ' disabled'}><b>Concerto di Capodanno</b><small>${concertoAperto() ? 'C\'eri. Rivedilo quando vuoi: dura un minuto e mezzo.' : 'Bloccato. Si apre a chi si collega il 1° gennaio.'}</small></button></div>`,
   prepara: () => { const X = S(), rec = record()[chiave()]; return `${testata(daStorie || Q.has('scenario') ? X.nome : 'La tua partita')}<p>${X.intro} <b class="dur">${X.durataTxt[0].toUpperCase() + X.durataTxt.slice(1)}.</b></p><h2>Chi sei</h2>
   <div class="eroi"><button data-p="mio" class="mio${conMio() ? ' on' : ''}">${prof ? '<canvas id="rit-mio" width="320" height="256"></canvas>' : '<i class="vuoto">+</i>'}<b>${prof ? esc(nome() || 'Il tuo personaggio') : 'Crea il tuo'}</b><small>${prof ? `Doti di ${PERSONAGGI[prof.base].nome}. Tocca di nuovo per cambiarlo.` : 'Volto, vestiti e abiti da sbloccare giocando.'}</small></button>${Object.entries(PERSONAGGI).map(([k, p]) => p.u && !giocabili().includes(k) ? `<button class="segreto" id="ignoto"><canvas id="rit-${k}" width="320" height="256"></canvas><b>?</b><small>${p.u.t}</small></button>` : `<button data-p="${k}" class="${p.u ? 'segreto ' : ''}${k === pg && !conMio() ? 'on' : ''}"><canvas id="rit-${k}" width="320" height="256"></canvas><b>${p.nome}</b><small>${p.chi}</small><small class="d">${p.dote.nome}: ${p.dote.desc}</small></button>`).join('')}</div>
   <div class="riga"><div class="seg">${Object.entries(DIFFICOLTA).map(([k, d]) => `<button data-d="${k}" class="${k === diff ? 'on' : ''}">${d.nome}</button>`).join('')}</div><span>${rec ? `Il tuo record: ${rec.punti.toLocaleString('it')} punti` : ''}</span><button class="via" id="gioca">${X.modo === 'asino' ? 'In cammino' : inGara() ? 'In campo' : 'Alle barricate'}</button></div>`; },
@@ -168,9 +168,9 @@ function prepara(nuova) {
   contaPartita('inizio');
   tele = new TeleRutto(); tgSalta = 0; rivale = null; $('dita').hidden = !dita; dita?.lascia(); accendi(); ambiente(); attori.pulisci(); if (santuario.dentro) risali(); sim = nuova; attori.segna(null); chiudi(); visti.clear(); bot = Q.has('bot') && !sim.passeggio && !(sim.duello && rete && !rete.ospite) ? new (sim.arena ? BotArena : Bot)(sim, sim.duello ? { bravura: +Q.get('bravura') || .8 } : undefined) : null; campo.mostra(!!sim.arena); attori.segnali(!sim.arena && !sim.passeggio); document.body.classList.toggle('passeggio', !!sim.passeggio); if (!sim.passeggio) epoche.imposta(null); document.body.classList.toggle('arena', !!sim.arena);
   fuoco.set(sim.g.x, mondo.quota(sim.g.x, sim.g.z), sim.g.z); citta.zone(sim.rioni); foglio.innerHTML = ''; $('hud').hidden = false; stato = 'gioco'; mappa(false); bandaSel = null; superato = false; acc = 0; tasti.clear(); mouse.sx = mouse.dx = false;
-  $('eNome').textContent = sim.g.asp && nome() || PERSONAGGI[sim.idP].nome; $('lezione').hidden = true; for (const g of sim.gio) { g.rx = g.x; g.rz = g.z; } vista.arma = -1; guarda((opz.o.vista === 'prima' || !!sim.passeggio) && !regia); if (sim.passeggio) { vista.a = sim.g.a; $('tempo').hidden = false; } window.gioco = { volto, modella, vesti, sim, mondo, attori, bot, uni, R, cam, scena, vista, opz, rete, guarda, apri, citta, parti, viaggi, dallAlto, trasloco };
+  $('eNome').textContent = sim.g.asp && nome() || PERSONAGGI[sim.idP].nome; $('lezione').hidden = true; for (const g of sim.gio) { g.rx = g.x; g.rz = g.z; } vista.arma = -1; guarda((opz.o.vista === 'prima' || !!sim.passeggio) && !regia); if (sim.passeggio) { vista.a = sim.g.a; $('tempo').hidden = false; } window.gioco = { concerto, volto, modella, vesti, sim, mondo, attori, bot, uni, R, cam, scena, vista, opz, rete, guarda, apri, citta, parti, viaggi, dallAlto, trasloco };
 }
-function pausa(si) { if (si && stato === 'gioco') { stato = 'pausa'; chiudi(); if (document.pointerLockElement) document.exitPointerLock(); dita?.lascia(); foglio.innerHTML = `<div class="proclama" style="max-width:520px"><h2>Pausa</h2><p>${sim.passeggio ? 'Il tempo aspetta. Per una volta.' : `${S().nemico[0].toUpperCase() + S().nemico.slice(1)} in attesa. Con puntualità.`}</p><div class="riga"><button class="via" id="rip">Riprendi</button><div class="seg"><button id="pOpz">Grafica e visuale</button><button id="esci">${rete ? 'Lascia la partita' : VISITA ? 'Finisci la visita' : 'Torna al menu'}</button></div></div>${rete ? '<p>Gli altri continuano a giocare: fai in fretta.</p>' : ''}</div>`; $('rip').onclick = () => { accendi(); schermoIntero(); pausa(false); }; $('esci').onclick = () => { if (rete) lascia(); menu(); }; $('pOpz').onclick = () => pannello(() => { stato = 'gioco'; pausa(true); }); } else if (!si && stato === 'pausa') { stato = 'gioco'; foglio.innerHTML = ''; if (sim.fase === 'scelta') scelta(); if (!sim.passeggio && vista.on !== (opz.o.vista === 'prima')) guarda(opz.o.vista === 'prima'); else blocca(); } }
+function pausa(si) { if (si && stato === 'gioco') { stato = 'pausa'; chiudi(); if (document.pointerLockElement) document.exitPointerLock(); dita?.lascia(); foglio.innerHTML = `<div class="proclama" style="max-width:520px"><h2>Pausa</h2><p>${sim.passeggio ? 'Il tempo aspetta. Per una volta.' : `${S().nemico[0].toUpperCase() + S().nemico.slice(1)} in attesa. Con puntualità.`}</p><div class="riga"><button class="via" id="rip">Riprendi</button><div class="seg"><button id="pOpz">Grafica e visuale</button>${concerto.sf ? '<button id="pConc">Spegni il concerto</button>' : ''}<button id="esci">${rete ? 'Lascia la partita' : VISITA ? 'Finisci la visita' : 'Torna al menu'}</button></div></div>${rete ? '<p>Gli altri continuano a giocare: fai in fretta.</p>' : ''}</div>`; $('rip').onclick = () => { accendi(); schermoIntero(); pausa(false); }; $('esci').onclick = () => { if (rete) lascia(); menu(); }; if ($('pConc')) $('pConc').onclick = () => { concerto.fine(); $('pConc').remove(); }; $('pOpz').onclick = () => pannello(() => { stato = 'gioco'; pausa(true); }); } else if (!si && stato === 'pausa') { stato = 'gioco'; foglio.innerHTML = ''; if (sim.fase === 'scelta') scelta(); if (!sim.passeggio && vista.on !== (opz.o.vista === 'prima')) guarda(opz.o.vista === 'prima'); else blocca(); } }
 function fine(ok) {
   contaPartita('fine'); stato = 'fine'; chiudi(); if (document.pointerLockElement) document.exitPointerLock();
   if (sc === 'scuola') { try { localStorage.setItem('giornatez-scuola', '1'); } catch { /* niente memoria nel browser */ } const nuovi = registraPartita({ scenario: 'scuola', vinta: ok }); setTimeout(() => { if (stato !== 'fine') return; foglietto('Sei pronto', `<p>${sim.sc.vinta}</p>${novita(nuovi)}<div class="riga"><button class="via" id="pronto">Scegli la tua storia</button></div>`); $('chiudi').onclick = $('pronto').onclick = menu; }, 1200); return; }
@@ -544,7 +544,8 @@ const concerto = new Concerto({ scena, cam, mondo, citta, vista, lampada, uni, s
 function inConcerto(anno, dopo) {
   if (concerto.on || inViaggio) return null; if (rete || stato === 'sala') return false; if (mapAperta) mappa(false); const giocando = stato !== 'menu' && sim, passo = giocando && sim.passeggio ? { nome: meta_?.nome || $('tempo').querySelector('b')?.textContent || 'Brescia', x: sim.g.x, z: sim.g.z, a: vista.a, qui: true } : null;
   if (stato === 'gioco') pausa(true); tasti.clear(); mouse.sx = mouse.dx = false; if (passo) { if (santuario.dentro) risali(); mostraFoto(-1); epoche.imposta(null); mondo.ripristina(); trasloco.torna(); }
-  concerto.finito = () => { prima = performance.now(); if (passo) parti(passo); else if (stato === 'menu' && foglio.querySelector('.p-storie')) menu('storie'); dopo?.(); }; accendi(); concerto.avvia({ anno, veste: giocando ? sim.g.veste : conMio() ? vesti(prof.asp) : PERSONAGGI[pg].veste, titolo: `Buon ${anno}, Brescia!` }); return true;
+  vistoConcerto(); const continua = giocando && !passo && stato === 'pausa' ? () => { concerto.sfondo(); prima = performance.now(); acc = 0; accendi(); schermoIntero(); riprendi(); } : null;
+  concerto.finito = () => { prima = performance.now(); if (passo) parti(passo); else if (stato === 'menu' && foglio.querySelector('.p-storie')) menu('storie'); dopo?.(); }; accendi(); concerto.avvia({ anno, veste: giocando ? sim.g.veste : conMio() ? vesti(prof.asp) : PERSONAGGI[pg].veste, titolo: `Buon ${anno}, Brescia!`, continua }); return true;
 }
 foglio.addEventListener('click', e => { if (e.target.closest('[data-concerto]') && concertoAperto()) { schermoIntero(); inConcerto(concertoAperto()); } });
 
@@ -557,8 +558,8 @@ function comandi() {
   if (rete && stato === 'pausa') { I.mx = I.mz = 0; I.fuoco = I.sciabola = I.azione = false; return; } I.scatto = T_('ShiftLeft', 'ShiftRight'); I.fuoco = mouse.sx && !mapAperta; I.sciabola = mouse.dx || T_('Space'); I.azione = T_('KeyE'); I.smonta = T_('KeyX');
 }
 function giro(ora, nascosto) {
-  if (!regia && nascosto !== true) requestAnimationFrame(giro); const dt = Math.min(.1, (ora - prima) / 1000); if (stato === 'gioco' && !regia) qualita(ora - prima); prima = ora; uni.uT.value += dt; if (concerto.on) { concerto.passo(R); return; }
-  if (!sim || stato === 'menu' || stato === 'sala') { // dietro al menu la città gira piano
+  if (!regia && nascosto !== true) requestAnimationFrame(giro); const dt = Math.min(.1, (ora - prima) / 1000); if (stato === 'gioco' && !regia) qualita(ora - prima); prima = ora; uni.uT.value += dt; if (concerto.on && !concerto.sf) { concerto.passo(R); return; }
+  if (!sim || stato === 'menu' || stato === 'sala') { if (concerto.sf) concerto.fine(); // dietro al menu la città gira piano
     const a = ora / 16000; fuoco.set(L0.x + 45, mondo.quota(L0.x, L0.z), L0.z + 10); uni.uGio.value.set(1e6, 1e6, 1e6); cam.position.set(fuoco.x + Math.sin(a) * 120, fuoco.y + 85, fuoco.z + Math.cos(a) * 120); cam.lookAt(fuoco); luce(.8, false); opz.misura(dt * 1000); clima.aggiorna(fuoco, 90, dt); addobbi.aggiorna(dt, attori.punti.material.uniforms.k.value, uni.uNotte.value); R.render(scena, cam); return;
   }
   if (santuario.dentro) { if (stato === 'gioco') { comandi(); santuario.muovi(sim.inp, dt); } santuario.disegna(R, cam, vista); return; } invitoPorta();
@@ -573,11 +574,11 @@ function giro(ora, nascosto) {
     const f = attori.fant, p = (tasti.has('KeyB') || dita?.barr) && !g.morto ? sim.progetto() : null; f.visible = !!p; if (p) { f.position.set(p.x, mondo.quota(p.x, p.z) + .8, p.z); f.rotation.y = -Math.atan2(p.dz, p.dx); f.scale.set(p.len, 1.6, 1.2); f.material.color.set(p.ok ? '#6fd3ff' : '#ff4a2a'); } else if (elenco === 'difese') { const p = sim.postoDifesa(); f.visible = true; f.position.set(p.x, mondo.quota(p.x, p.z) + .8, p.z); f.rotation.y = 0; f.scale.set(1.5, 1.6, 1.5); f.material.color.set(p.ok ? '#6fd3ff' : '#ff4a2a'); }
     luce(sim.passeggio ? sim.E.luce : sim.arena ? .3 : sim.sc.cielo === 'notte' ? (sim.giorno + sim.tg / sim.sc.durata) / sim.sc.giornate.length : sim.tg / sim.sc.durata, !!sim.G.nebbia); clima.aggiorna(fuoco, vista.on ? 26 : 34 * Z, dt); hud(dt); if (sim.g.viaggio && !(sim.g.viaggio.attesa > 0)) { sotto.disegna(R, scena, cam, sim.g.viaggio, sim.g, vista, dt, partito); return; }
   }
-  addobbi.aggiorna(dt, attori.punti.material.uniforms.k.value, uni.uNotte.value, !sim.passeggio || sim.E.anno >= 1955); regia?.cam?.(cam, sim, fuoco); citta.verde.vicino(cam.position); citta.filari?.vicino(cam.position, citta.verde.liv); R.render(scena, cam);
+  if (concerto.sf) concerto.passo(R); addobbi.aggiorna(dt, attori.punti.material.uniforms.k.value, uni.uNotte.value, !sim.passeggio || sim.E.anno >= 1955); regia?.cam?.(cam, sim, fuoco); citta.verde.vicino(cam.position); citta.filari?.vicino(cam.position, citta.verde.liv); R.render(scena, cam);
 }
 // Con ?regia il tempo avanza solo a comando: serve a riprendere il gioco fotogramma per fotogramma (strumenti/reel.mjs)
 if (regia) { let ora = prima; regia.passo = ms => giro(ora += ms); regia.salta = n => { while (n-- > 0) { if (bot) bot.passo(); sim.passo(); eventi(); } }; regia.zoom = z => { zoom = z; }; regia.ritratti = () => ritratti(); window.regia = regia; }
-if (!regia && !VISITA) { const capodanno = new Capodanno(suona, inConcerto); setInterval(() => capodanno.passo(stato), 200); }
+if (!regia && !VISITA) { const capodanno = new Capodanno(suona, inConcerto); setInterval(() => capodanno.passo(stato, stato === 'gioco' && sim && !rete && !sim.passeggio && sc !== 'scuola' && sim.t > 2), 200); }
 // chi tiene il menu aperto a cavallo della mezzanotte lo vede cambiare da solo
 setInterval(() => { if (stato === 'menu' && foglio.querySelector('.menu') && (eNatale() && !VISITA) !== festa) { const y = foglio.scrollTop; menu(pag); foglio.scrollTop = y; } }, 5000);
 document.addEventListener('fullscreenchange', () => { if (stato === 'menu' && $('mPieno')) $('mPieno').hidden = pieno(); });

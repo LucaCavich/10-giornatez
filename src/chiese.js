@@ -1,7 +1,7 @@
 // Le chiese del centro, una per una: pianta e lato della facciata da OpenStreetMap, disegno e proporzioni dalle foto (elenco in dati/facciate/CREDITI.md).
 // Le altezze sono stime. Nessuna foto è usata come texture.
-import { MAT, MARMO, BIANCO } from './piazze.js?myau3f4y';
-import { piastra, trave } from './sanfaustino.js?myau3f4y';
+import { MAT, MARMO, BIANCO } from './piazze.js?myc7gjv8';
+import { piastra, trave } from './sanfaustino.js?myc7gjv8';
 const COTTO = '#a8654a', TEGOLE = '#a3664a', LEGNO = '#4a2f20', VERDE = '#3f5f55', FERRO = '#2b2d2b';
 
 // --- pezzi comuni (f = lato della facciata, x da sinistra, y dal suolo, w in fuori)

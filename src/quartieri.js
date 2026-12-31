@@ -1,6 +1,6 @@
 // Luoghi notevoli dei quartieri e pezzi unici del centro: teatri, torri, mercato, monumenti. Piante da OpenStreetMap, disegno dalle foto libere (dati/facciate/CREDITI.md).
 // Altezze da OpenStreetMap per Crystal Palace, CAP Tower e ciminiere; le altre sono stime.
-import { lato, facciata, portale } from './palazzi.js?myau3f4y';
+import { lato, facciata, portale } from './palazzi.js?myc7gjv8';
 const BIA = '#ece8de', PIE = '#d9d3c5', CEM = '#b4b3ae', TEG = '#a1674b', BRO = '#4d5a4c', SCU = '#2b3036';
 const alto = (c, n, f) => c.cima(n) - f.y, tutti = (c, n) => c.w.m.edifici[n].p.map((_, i) => i), len = (c, n, i) => { const P = c.w.m.edifici[n].p, a = P[i], b = P[(i + 1) % P.length]; return Math.hypot(b[0] - a[0], b[1] - a[1]); };
 const centro = P => [P.reduce((s, q) => s + q[0], 0) / P.length, P.reduce((s, q) => s + q[1], 0) / P.length];

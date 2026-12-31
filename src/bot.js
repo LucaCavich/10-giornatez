@@ -1,5 +1,5 @@
 // Giocatore automatico: serve a misurare la difficoltà (npm run prova) e a mostrare il gioco da solo (?bot).
-import { Campo } from './mondo.js?myau3f4y';
+import { Campo } from './mondo.js?myc7gjv8';
 
 export class Bot {
   constructor(sim, { bravura = 1, rioni = ['vittoria', 'speri', 'sanfaustino', 'duomo', 'pallata'] } = {}) {

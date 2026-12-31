@@ -1,6 +1,6 @@
 // I posti della passeggiata nel tempo. Quelli "fuori" si caricano dai riquadri di tutta la città (src/zone.js); le coordinate vengono da OpenStreetMap.
 // x = metri a est, z = metri a sud del centro mappa; a = direzione dello sguardo
-import { CENTO } from './cento.js?myau3f4y';
+import { CENTO } from './cento.js?myc7gjv8';
 const c = (nome, x, z, a = 0) => ({ nome, x, z, sx: x, sz: z, a });
 export const CENTRO = {
   loggia: { nome: 'Piazza della Loggia', x: -112, z: -68, sx: -98, sz: -64, a: -Math.PI / 2 - .15 },

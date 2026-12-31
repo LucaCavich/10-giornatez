@@ -1,8 +1,8 @@
 // Mondo di gioco: trasforma la mappa in una griglia calpestabile. Nessuna dipendenza dalla grafica.
-import { RELIQUIE } from './reliquie.js?myau3f4y';
-import { grigliaForo, quotaForo } from './foro-dati.js?myau3f4y';
-import { solidiChiese } from './chiese-dati.js?myau3f4y';
-import { ritocca, PORTICI, fascia, METRO_VITTORIA, RAMPA, FONTANA, CENTRO_FONTANA, ARENGARIO, allarga } from './piazze-dati.js?myau3f4y';
+import { RELIQUIE } from './reliquie.js?myc7gjv8';
+import { grigliaForo, quotaForo } from './foro-dati.js?myc7gjv8';
+import { solidiChiese } from './chiese-dati.js?myc7gjv8';
+import { ritocca, PORTICI, fascia, METRO_VITTORIA, RAMPA, FONTANA, CENTRO_FONTANA, ARENGARIO, allarga } from './piazze-dati.js?myc7gjv8';
 export const CELLA = 1.5;
 export const hash = n => { let h = Math.imul(n | 0, 2654435761) >>> 0; h ^= h >>> 15; h = Math.imul(h, 2246822519) >>> 0; return ((h ^ (h >>> 13)) >>> 0) / 4294967296; };
 

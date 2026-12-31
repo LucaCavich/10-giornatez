@@ -1,6 +1,6 @@
 // I palazzi storici del centro, disegnati sulle foto libere elencate in dati/facciate/CREDITI.md.
 // Ogni palazzo è una scheda: quali lati della pianta hanno la facciata, piani e finestre, portale, colori. Misure in metri; le altezze sono stimate dalle foto.
-import { hash } from './mondo.js?myau3f4y';
+import { hash } from './mondo.js?myc7gjv8';
 const PIE = '#dcd6c8', BIA = '#ece7db', FERRO = '#33353a', LEG = '#5a3f2a', TEG = '#a1674b';
 let A; // gli attrezzi di chiese.js, passati da notevoli.js
 

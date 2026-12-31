@@ -1,47 +1,46 @@
 // La notte di Capodanno: conto alla rovescia, fuochi e il bastoncino di stelline.
 // Qui vale l'orologio di chi gioca, non l'ora di Brescia: ognuno festeggia la sua mezzanotte. Vale ogni anno.
-import { progressi, scopri } from './profilo.js?myau3f4y';
+import { progressi, scopri } from './profilo.js?myc7gjv8';
 const BR = typeof location === 'undefined', Q = new URLSearchParams(BR ? '' : location.search), QUI = !BR && ['127.0.0.1', 'localhost'].includes(location.hostname);
 const SPOSTA = QUI && Q.get('ora') ? Date.parse(Q.get('ora')) - Date.now() : 0; // ?ora=2026-12-31T23:59:40 sposta l'orologio, solo sul PC di sviluppo
 export const adesso = () => new Date(Date.now() + SPOSTA);
-const VIC = 6e5, VISTO = 'giornatez-vigilia';
+const VEDERE = 'giornatez-concerto'; // l'anno del concerto ancora da vedere
 // L'anno che si festeggia, se siamo tra le 22 del 31 e le 3 dell'1. Altrimenti 0
 export function notte(d = adesso()) { const m = d.getMonth(), g = d.getDate(), h = d.getHours(); return m === 11 && g === 31 && h >= 22 ? d.getFullYear() + 1 : m === 0 && g === 1 && h < 3 ? d.getFullYear() : 0; }
+export const primo = (d = adesso()) => d.getMonth() === 0 && d.getDate() === 1 ? d.getFullYear() : 0;
 export const vigilia = (d = adesso()) => d.getMonth() === 11 && d.getDate() === 31;
 export const manca = (d = adesso()) => new Date(d.getFullYear() + 1, 0, 1) - d;
 const orologio = ms => { const s = Math.ceil(ms / 1000), p = n => String(n).padStart(2, '0'); return `${Math.floor(s / 3600)}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`; };
-const visto = v => { try { if (v === undefined) return +localStorage.getItem(VISTO) || 0; localStorage.setItem(VISTO, v); } catch { /* niente memoria nel browser */ } return 0; };
+const daVedere = v => { try { if (v === undefined) return +localStorage.getItem(VEDERE) || 0; localStorage.setItem(VEDERE, v); } catch { /* niente memoria nel browser */ } return 0; };
+export const vistoConcerto = () => daVedere(0);
 const DOVE = 'Lo prendi in mano da «Il tuo personaggio», alla voce Oggetti.';
 
 // Il bastoncino: basta finire una partita nella notte di Capodanno, com'è andata non conta
 export function partita(d = adesso()) { return notte(d) && scopri('capodanno') ? `<p class="novita"><b>Bastoncino di stelline sbloccato.</b> ${DOVE}</p>` : ''; }
-// Il concerto: si apre a chi era collegato a mezzanotte, e da lì in poi si rivede quando si vuole. Restituisce l'anno, oppure 0
+// Il concerto: si apre a chi si collega il 1° gennaio, a qualunque ora, e da lì in poi si rivede quando si vuole. Restituisce l'anno, oppure 0
 export const concertoAperto = (p = progressi()) => Math.max(0, ...Object.keys(p).map(k => +/^cap_m(\d{4})$/.exec(k)?.[1] || 0));
-// Chi c'era: la pagina aperta da prima di mezzanotte (nata), oppure il gioco aperto negli ultimi dieci minuti dell'anno e di nuovo nei primi dieci. Così non perde il concerto chi blocca il telefono per il brindisi
-export function presenza(d = adesso(), nata = Infinity) {
-  const t = d.getTime(); if (vigilia(d)) { if (manca(d) <= VIC && t - visto() > 2000) visto(t); return 0; }
-  const a = notte(d), m = a && new Date(a, 0, 1).getTime(); return a && (nata < m || (t - m < VIC && visto() >= m - VIC && visto() < m)) && scopri('cap_m' + a) ? a : 0;
-}
+// Il 1° gennaio lo sblocca chiunque. Chi aveva la pagina aperta da prima di mezzanotte (nata) lo vede partire subito, ovunque sia: restituisce l'anno. Per chi arriva dopo resta «da vedere»: parte alla prima partita
+export function presenza(d = adesso(), nata = Infinity) { const a = primo(d); if (!a || !scopri('cap_m' + a)) return 0; if (nata < new Date(a, 0, 1).getTime()) return a; daVedere(a); return 0; }
 // Il riquadro nella pagina iniziale
 export function riquadro(d = adesso()) {
-  const a = notte(d), p = progressi(); if (!a && !vigilia(d)) return ''; const prima = d.getMonth(), n = a || d.getFullYear() + 1, mio = concertoAperto(p) === n;
-  const stelle = p.capodanno ? 'Il bastoncino di stelline è già tuo.' : `Finisci una partita ${prima ? 'tra le 22 e le 3' : 'entro le 3'}: il <b>bastoncino di stelline</b> è tuo.`;
-  return `<div class="auguri capo">${prima ? `<strong>${orologio(manca(d))}</strong><span>al ${n}. A mezzanotte <b>concerto in piazza della Loggia</b>: chi è collegato, poi lo rivede quando vuole. ${stelle}</span>` : `<strong>Buon ${n}!</strong><span>${stelle}${mio ? ' <button class="link" data-concerto>Rivedi il concerto</button>' : ''}</span>`}</div>`;
+  const a = notte(d) || primo(d), p = progressi(); if (!a && !vigilia(d)) return ''; const prima = d.getMonth(), n = a || d.getFullYear() + 1, mio = concertoAperto(p) === n;
+  const stelle = !prima && !notte(d) ? '' : p.capodanno ? 'Il bastoncino di stelline è già tuo.' : `Finisci una partita ${prima ? 'tra le 22 e le 3' : 'entro le 3'}: il <b>bastoncino di stelline</b> è tuo.`;
+  return `<div class="auguri capo">${prima ? `<strong>${orologio(manca(d))}</strong><span>al ${n}. A mezzanotte <b>concerto in piazza della Loggia</b>: chi si collega entro il 1° gennaio, poi lo rivede quando vuole. ${stelle}</span>` : `<strong>Buon ${n}!</strong><span>${mio ? 'Oggi c\'è il <b>concerto in piazza della Loggia</b>. <button class="link" data-concerto>Guarda il concerto</button> ' : ''}${stelle}</span>`}</div>`;
 }
 
 // ---------- quello che si vede ----------
 const TINTE = ['#ffd27a', '#ff5a3c', '#7fd0ff', '#8be08a', '#ff8fd0', '#ffffff'];
 export class Capodanno {
   constructor(suona, concerto) { this.suona = suona; this.concerto = concerto; this.nata = adesso().getTime(); this.ult = -1; this.fine = 0; const c = this.c = document.createElement('div'); c.id = 'conto'; c.hidden = true; c.setAttribute('aria-live', 'polite'); document.body.append(c); this.scrivi = (t, k) => { if (this.t !== t) { this.t = t; c.innerHTML = t; } if (c.className !== k) c.className = k; c.hidden = !t; }; }
-  passo(stato) { // cinque volte al secondo
+  passo(stato, inPartita) { // cinque volte al secondo. inPartita: si sta giocando da soli, quindi si può interrompere
     const d = adesso(), a = presenza(d, this.nata), r = document.getElementById('capo'); if (r) { const h = riquadro(d); if (r._h !== h) { r._h = h; r.innerHTML = h; } }
-    if (a) this.daFare = a; if (this.daFare && !document.hidden) { const n = this.daFare; if (!notte(d)) this.daFare = 0; else { const c = this.concerto(n, () => this.saluta(n, true)); if (c === null) return; /* sta cambiando quartiere: si riprova tra poco */ this.daFare = 0; if (c) { this.scrivi('', ''); return; } return this.festeggia(n); } }
+    if (a) this.daFare = a; else if (inPartita && primo(d) && daVedere() === primo(d)) this.daFare = primo(d); if (this.daFare && !document.hidden) { const n = this.daFare; if (!primo(d)) this.daFare = 0; else { const c = this.concerto(n, () => this.saluta(n, true)); if (c === null) return; /* sta cambiando quartiere: si riprova tra poco */ this.daFare = 0; if (c) { this.scrivi('', ''); return; } return this.festeggia(n); } }
     if (performance.now() < this.fine) return;
     if (!vigilia(d)) return this.scrivi('', ''); const ms = manca(d), s = Math.ceil(ms / 1000), n = d.getFullYear() + 1;
     if (s <= 10) { if (s !== this.ult) { this.ult = s; this.suona('cassa'); } this.scrivi(`<b>${s}</b>`, 'ultimi'); } else if (notte(d) && (stato === 'gioco' || stato === 'pausa')) this.scrivi(`<b>${orologio(ms)}</b> al ${n}`, 'piccolo'); else this.scrivi('', '');
   }
   // dopo il concerto, oppure al suo posto se si gioca in compagnia: lì la partita degli altri non si può fermare
-  saluta(a, fatto) { this.fine = performance.now() + 12000; this.scrivi(`<b>Buon ${a}!</b><span>${fatto ? 'Il concerto è tuo: lo rivedi quando vuoi' : 'In piazza della Loggia c\'è il concerto: te lo godi dopo la partita'}, da «Altre storie e sfide». ${progressi().capodanno ? '' : 'Finisci una partita entro le 3 e ricevi il bastoncino di stelline.'}</span>`, fatto ? 'auguroni dopo' : 'auguroni'); }
+  saluta(a, fatto) { this.fine = performance.now() + 12000; this.scrivi(`<b>Buon ${a}!</b><span>${fatto ? 'Il concerto è tuo: lo rivedi quando vuoi' : 'In piazza della Loggia c\'è il concerto: te lo godi dopo la partita'}, da «Altre storie e sfide». ${progressi().capodanno || !notte() ? '' : 'Finisci una partita entro le 3 e ricevi il bastoncino di stelline.'}</span>`, fatto ? 'auguroni dopo' : 'auguroni'); }
   festeggia(a) {
     this.saluta(a, false); this.suona('capodanno'); this.fuochi();
   }
