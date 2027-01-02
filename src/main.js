@@ -1,39 +1,39 @@
 import * as T from 'three';
-import { Mondo } from './mondo.js?myc7gjv8';
-import { Sim, DT } from './sim.js?myc7gjv8';
-import { Bot } from './bot.js?myc7gjv8';
-import { Citta, uni, caricaMateriali } from './citta.js?myc7gjv8';
-import { Attori, TINTE } from './attori.js?myc7gjv8';
-import { Tocco, TOCCO, inPiedi, schermoIntero as intero } from './tocco.js?myc7gjv8';
-import { accendi, muto, suona } from './suoni.js?myc7gjv8';
-import { TeleRutto, FACCE, UMORE, TEMPO_TG, pezzo, inizio } from './telerutto.js?myc7gjv8';
-import { CIVILI, TEMPO_SCELTA, ARMI, BANDE, BARRICATE, DIFESE, DIFFICOLTA, PERSONAGGI, RACCONTI } from './regole.js?myc7gjv8';
-import { Opzioni } from './opzioni.js?myc7gjv8';
-import { ottica, Vista } from './vista.js?myc7gjv8';
-import { Sotto } from './sotto.js?myc7gjv8';
-import { Santuario, TESTI } from './santuario.js?myc7gjv8';
-import { PORTA } from './foro-dati.js?myc7gjv8';
-import { LEZIONI } from './scuola.js?myc7gjv8';
-import { RELIQUIA, RELIQUIE } from './reliquie.js?myc7gjv8';
-import { bravo, codiceBuono, Rete } from './rete.js?myc7gjv8';
-import { GARE, ORDINE, SCENARI } from './scenari.js?myc7gjv8';
-import { conta, condivisa, esc, linkSfida, migliori, nome, pulisci, reclama, registra, riga, salva, sfida, tesori } from './classifica.js?myc7gjv8';
-import { Clima } from './clima.js?myc7gjv8';
-import { Arena, BotArena, CAMPO, Duello, RIPARI, SFIDANTI, Sfidante, nelMondo } from './arena.js?myc7gjv8';
-import { CampoGara } from './campo.js?myc7gjv8';
-import { EPOCHE, Passeggiata } from './tempo.js?myc7gjv8';
-import { CENTRO, FOTO, FUORI, MAPPE, SUOLO, TUTTI } from './luoghi.js?myc7gjv8';
-import { CENTO, GRUPPI } from './cento.js?myc7gjv8';
-import { fotoAerea, indice, Trasloco } from './zone.js?myc7gjv8';
-import { Epoche } from './epoche.js?myc7gjv8';
-import { vesti } from './guardaroba.js?myc7gjv8';
-import { POTERI } from './poteri.js?myc7gjv8';
-import { profilo, registraPartita, salvaProfilo, giocabili, scopri } from './profilo.js?myc7gjv8';
-import { NUOVO, novita, spogliatoio } from './spogliatoio.js?myc7gjv8';
-import { Addobbi, AUGURI, eNatale } from './natale.js?myc7gjv8';
-import { Capodanno, concertoAperto, partita as partitaCapodanno, riquadro, vistoConcerto } from './capodanno.js?myc7gjv8';
-import { Concerto } from './concerto.js?myc7gjv8';
-import { invito, pieno } from './schermo.js?myc7gjv8';
+import { Mondo } from './mondo.js?mye31681';
+import { Sim, DT } from './sim.js?mye31681';
+import { Bot } from './bot.js?mye31681';
+import { Citta, uni, caricaMateriali } from './citta.js?mye31681';
+import { Attori, TINTE } from './attori.js?mye31681';
+import { Tocco, TOCCO, inPiedi, schermoIntero as intero } from './tocco.js?mye31681';
+import { accendi, muto, suona } from './suoni.js?mye31681';
+import { TeleRutto, FACCE, UMORE, TEMPO_TG, pezzo, inizio } from './telerutto.js?mye31681';
+import { CIVILI, TEMPO_SCELTA, ARMI, BANDE, BARRICATE, DIFESE, DIFFICOLTA, PERSONAGGI, RACCONTI } from './regole.js?mye31681';
+import { Opzioni } from './opzioni.js?mye31681';
+import { ottica, Vista } from './vista.js?mye31681';
+import { Sotto } from './sotto.js?mye31681';
+import { Santuario, TESTI } from './santuario.js?mye31681';
+import { PORTA } from './foro-dati.js?mye31681';
+import { LEZIONI } from './scuola.js?mye31681';
+import { RELIQUIA, RELIQUIE } from './reliquie.js?mye31681';
+import { bravo, codiceBuono, Rete } from './rete.js?mye31681';
+import { GARE, ORDINE, SCENARI } from './scenari.js?mye31681';
+import { conta, condivisa, esc, linkSfida, migliori, nome, pulisci, reclama, registra, riga, salva, sfida, tesori } from './classifica.js?mye31681';
+import { Clima } from './clima.js?mye31681';
+import { Arena, BotArena, CAMPO, Duello, RIPARI, SFIDANTI, Sfidante, nelMondo } from './arena.js?mye31681';
+import { CampoGara } from './campo.js?mye31681';
+import { EPOCHE, Passeggiata } from './tempo.js?mye31681';
+import { CENTRO, FOTO, FUORI, MAPPE, SUOLO, TUTTI } from './luoghi.js?mye31681';
+import { CENTO, GRUPPI } from './cento.js?mye31681';
+import { fotoAerea, indice, Trasloco } from './zone.js?mye31681';
+import { Epoche } from './epoche.js?mye31681';
+import { vesti } from './guardaroba.js?mye31681';
+import { POTERI } from './poteri.js?mye31681';
+import { profilo, registraPartita, salvaProfilo, giocabili, scopri } from './profilo.js?mye31681';
+import { NUOVO, novita, spogliatoio } from './spogliatoio.js?mye31681';
+import { Addobbi, AUGURI, eNatale } from './natale.js?mye31681';
+import { Capodanno, concertoAperto, partita as partitaCapodanno, riquadro, vistoConcerto } from './capodanno.js?mye31681';
+import { Concerto } from './concerto.js?mye31681';
+import { invito, pieno } from './schermo.js?mye31681';
 
 const $ = id => document.getElementById(id), Q = new URLSearchParams(location.search), foglio = $('foglio');
 const CREDITI = 'Facciate da foto su Wikimedia Commons: Torre dell\'Orologio di Gianluca Cogoli (CC BY 3.0), Santa Maria dei Miracoli di Allan Parsons (CC BY 2.0), Torre della Pallata di Photo2023 (CC BY 4.0), raddrizzate e ritagliate.';
@@ -41,7 +41,7 @@ const IERI = [['zanardelli-1949', 'Corso Zanardelli nel 1949, con i filobus', 'C
 const COL_ARMA = ['#ffe2a0', '#ffc070', '#fff0b0'];
 foglio.innerHTML = '<div class="proclama"><h2>Sto alzando Brescia dalle mappe…</h2><p>Pochi secondi.</p></div>';
 
-const mondo = new Mondo(await (await fetch('dati/mappa.json')).json());
+const [dMappa, dCorpi] = await Promise.all(['dati/mappa.json', 'dati/citta/corpi.json'].map(u => fetch(u).then(r => r.json()))); dMappa.corpi = dCorpi.e; const mondo = new Mondo(dMappa);
 await new Promise(r => setTimeout(r, 30));
 const R = new T.WebGLRenderer({ canvas: $('scena'), antialias: true, powerPreference: 'high-performance' });
 let PR = Math.min(devicePixelRatio, TOCCO ? 1.3 : 1.5); R.setPixelRatio(PR); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap; R.toneMapping = T.ACESFilmicToneMapping;
@@ -111,9 +111,9 @@ const PAGINE = {
   <div class="riga"><div class="seg">${Object.entries(DIFFICOLTA).map(([k, d]) => `<button data-d="${k}" class="${k === diff ? 'on' : ''}">${d.nome}</button>`).join('')}</div><span>${rec ? `Il tuo record: ${rec.punti.toLocaleString('it')} punti` : ''}</span><button class="via" id="gioca">${X.modo === 'asino' ? 'In cammino' : inGara() ? 'In campo' : 'Alle barricate'}</button></div>`; },
   passeggio: () => `${VISITA ? `<div class="testa"><h1>Brescia nel tempo</h1>${document.referrer ? '<button class="link" id="alSito">Torna al sito</button>' : ''}</div>` : testata(SCENARI.passeggiata.nome)}<p>${SCENARI.passeggiata.intro}</p><h2>Da che anno parti</h2><div class="anni">${EPOCHE.map(e => `<button data-y="${e.anno}" class="${e.anno === annoP ? 'on' : ''}"><strong>${e.anno}</strong><small>${e.titolo}</small></button>`).join('')}</div><div class="riga"><span></span><button class="via" id="gioca">A passeggio</button></div>${VISITA ? FONTI_VISITA : ''}`,
   altro: () => `${testata('Guida, opzioni e crediti')}<div class="porte lista"><button id="mGuida"><b>Come si gioca</b><small>Obiettivi, risorse e comandi.</small></button><button id="mScuola"><b>Addestramento</b><small>12 lezioni brevi, cinque minuti, nessuna fretta.</small></button><button id="mIo"><b>Il tuo personaggio</b><small>Volto, vestiti e abiti da sbloccare.</small></button><button id="mTes"><b>Oggetti nascosti e foto d'epoca</b><small>Dodici oggetti unici da trovare in città.</small></button><button id="mOpz"><b>Grafica e visuale</b><small>Qualità, prima persona, verso del telefono.</small></button>${TOCCO && !pieno() ? '<button id="mPieno"><b>Schermo intero</b><small>Come togliere le barre del browser.</small></button>' : ''}</div><h2>Crediti</h2>
-  <p class="fonte">TELE RUTTO è una parodia, senza legami con emittenti vere. Mappa © OpenStreetMap contributors (ODbL). Quote: Terrain Tiles, AWS Open Data. Alberi: Canopy Height Maps v2, Meta e World Resources Institute (CC BY 4.0, immagini © 2016 Vantor), rielaborati. Foto aerea 1975 e uso del suolo 1954: Regione Lombardia, CC BY 4.0, rielaborati; quali case c'erano è una stima nostra. ${CREDITI} Personaggi e notiziario sono inventati. Contiamo quante volte si apre il gioco e quante partite si giocano: solo totali per giorno, senza cookie e senza sapere chi sei.</p>`,
+  <p class="fonte">TELE RUTTO è una parodia, senza legami con emittenti vere. Mappa © OpenStreetMap contributors (ODbL). Quote: Terrain Tiles, AWS Open Data. Corpi di fabbrica, altezze, tetti, cortili, prati e parte degli alberi: Database Geo-Topografico del comune di Brescia, Regione Lombardia (CC BY 4.0, rilievo 2007), rielaborato. Alberi: Canopy Height Maps v2, Meta e World Resources Institute (CC BY 4.0, immagini © 2016 Vantor), rielaborati. Foto aerea 1975 e uso del suolo 1954: Regione Lombardia, CC BY 4.0, rielaborati; quali case c'erano è una stima nostra. ${CREDITI} Personaggi e notiziario sono inventati. Contiamo quante volte si apre il gioco e quante partite si giocano: solo totali per giorno, senza cookie e senza sapere chi sei.</p>`,
 };
-const FONTI_VISITA = `<h2>Quanto è precisa</h2><p class="fonte">Strade ed edifici vengono dalla mappa di oggi: per gli anni passati li correggiamo dove foto, stampe e carte lo permettono. Forma dei vicoli scomparsi, colori e interni sono spesso immaginati, e quando è così lo scriviamo sul posto.</p><p class="fonte">Mappa © OpenStreetMap contributors (ODbL). Quote: Terrain Tiles, AWS Open Data. Alberi: Canopy Height Maps v2, Meta e World Resources Institute (CC BY 4.0, immagini © 2016 Vantor), rielaborati. Foto aerea 1975 e uso del suolo 1954: Regione Lombardia, CC BY 4.0, rielaborati. ${CREDITI}</p>`;
+const FONTI_VISITA = `<h2>Quanto è precisa</h2><p class="fonte">Strade ed edifici vengono dalla mappa di oggi: per gli anni passati li correggiamo dove foto, stampe e carte lo permettono. Altezze e tetti del centro sono quelli misurati nel 2007; fino al 1955 i palazzi più alti, quasi tutti del dopoguerra, li abbassiamo noi: è un'ipotesi, non un dato. Forma dei vicoli scomparsi, colori e interni sono spesso immaginati, e quando è così lo scriviamo sul posto.</p><p class="fonte">Mappa © OpenStreetMap contributors (ODbL). Quote: Terrain Tiles, AWS Open Data. Corpi di fabbrica, altezze, tetti, cortili, prati e parte degli alberi: Database Geo-Topografico del comune di Brescia, Regione Lombardia (CC BY 4.0, rilievo 2007), rielaborato. Alberi: Canopy Height Maps v2, Meta e World Resources Institute (CC BY 4.0, immagini © 2016 Vantor), rielaborati. Foto aerea 1975 e uso del suolo 1954: Regione Lombardia, CC BY 4.0, rielaborati. ${CREDITI}</p>`;
 const testata = t => `<div class="testa"><h1>${t}</h1><button class="link" id="chiudi">Indietro</button></div>`;
 function menu(p) {
   pag = VISITA ? 'passeggio' : PAGINE[p] ? p : 'home'; const era = sc; sc = pag === 'passeggio' ? 'passeggiata' : storia;

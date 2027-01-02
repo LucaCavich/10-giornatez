@@ -1,0 +1,1 @@
+export const ALTEZZE = { 75: 11.6, 3: 10.6, 369: 11, 365: 9.4, 1388: 29, 1361: 16.8 /* Torre dell'Orologio: il corpo finisce al cornicione, sopra c'è solo la cima della foto */ }; // numero dell'edificio nella mappa -> altezza corretta

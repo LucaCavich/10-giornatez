@@ -1,7 +1,7 @@
 // I cento luoghi di Brescia: qui si disegnano quelli che non sono chiese del centro o piazze (src/chiese.js, src/piazze.js, src/capitolium.js...).
 // Piante da OpenStreetMap; disegno, proporzioni e colori dalle foto libere elencate in dati/facciate/CREDITI.md. Le altezze sono stime, salvo dove è indicata la fonte.
-import * as K from './chiese.js?myc7gjv8'; import { MAT } from './piazze.js?myc7gjv8'; import { piastra, trave } from './sanfaustino.js?myc7gjv8';
-import { NOTEVOLI } from './notevoli-dati.js?myc7gjv8'; import { stazione } from './stazione.js?myc7gjv8'; import { FAI_PALAZZI } from './palazzi.js?myc7gjv8'; import { LUOGHI } from './quartieri.js?myc7gjv8';
+import * as K from './chiese.js?mye31681'; import { MAT } from './piazze.js?mye31681'; import { piastra, trave } from './sanfaustino.js?mye31681';
+import { NOTEVOLI } from './notevoli-dati.js?mye31681'; import { stazione } from './stazione.js?mye31681'; import { FAI_PALAZZI } from './palazzi.js?mye31681'; import { LUOGHI } from './quartieri.js?mye31681';
 const attrezzi = () => ({ ...K, MAT, piastra, trave }); // presi al momento dell'uso: i moduli si importano a vicenda
 const FAI = { stazione, ...FAI_PALAZZI, ...LUOGHI };
 export function notevoli(c) { const A = attrezzi(); for (const { k, n } of c.w.m.note || []) { if (!FAI[k]) continue; c.parte(c.w.m.zona || NOTEVOLI[k].solo ? 'nota-' + k : 'palazzi' + (NOTEVOLI[k].gruppo ?? (n % 4))); FAI[k](c, A, n); } }

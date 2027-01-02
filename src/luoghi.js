@@ -1,12 +1,12 @@
 // I posti della passeggiata nel tempo. Quelli "fuori" si caricano dai riquadri di tutta la città (src/zone.js); le coordinate vengono da OpenStreetMap.
 // x = metri a est, z = metri a sud del centro mappa; a = direzione dello sguardo
-import { CENTO } from './cento.js?myc7gjv8';
+import { CENTO } from './cento.js?mye31681';
 const c = (nome, x, z, a = 0) => ({ nome, x, z, sx: x, sz: z, a });
 export const CENTRO = {
   loggia: { nome: 'Piazza della Loggia', x: -112, z: -68, sx: -98, sz: -64, a: -Math.PI / 2 - .15 },
   vittoria: { nome: 'Piazza della Vittoria', x: -168, z: 108, sx: -165, sz: 128, a: Math.PI },
   duomo: { nome: 'Piazza del Duomo', x: -16, z: 48, sx: -29, sz: 72, a: 2.1 },
-  foro: c('Piazza del Foro', 320, 0, Math.PI), capitolium: c('Capitolium', 330, -45, Math.PI), castello: c('Castello', 260, -422, 0), speri: c('Piazzetta Tito Speri', 16, -100, .8), pallata: c('Torre della Pallata', -450, -151, 1.95), sanfaustino: c('San Faustino', -141, -482, 2.55), carmine: c('Carmine', -335, -422, Math.PI), zanardelli: c('Corso Zanardelli', -31, 278, 1.6), miracoli: c('Santa Maria dei Miracoli', -490, 233, -2.16), brusato: c('Piazza Tebaldo Brusato', 616, 167, Math.PI), torrelunga: c('Porta Torrelunga', 720, 325, 1.6),
+  foro: c('Piazza del Foro', 320, 0, Math.PI), capitolium: c('Capitolium', 330, -45, Math.PI), castello: c('Castello', 260, -422, 0), speri: c('Piazzetta Tito Speri', 16, -100, .8), pallata: c('Torre della Pallata', -450, -151, 1.95), sanfaustino: c('San Faustino', -141, -482, 2.55), carmine: c('Carmine', -341, -421, Math.PI), zanardelli: c('Corso Zanardelli', -31, 278, 1.6), miracoli: c('Santa Maria dei Miracoli', -490, 233, -2.16), brusato: c('Piazza Tebaldo Brusato', 616, 167, Math.PI), torrelunga: c('Porta Torrelunga', 720, 325, 1.6),
 };
 export const FUORI = {
   stazione: { ...c('Stazione', -647, 695, -.333), qui: true }, brescia2: c('Brescia Due e Crystal Palace', -430, 1590, -1.2), sanpolo: { ...c('San Polo, le torri', 2920, 2567, 3.12), qui: true }, sanpolovecchio: c('San Polo Vecchio', 3147, 2822, 0), cimabue: c('San Polo Cimabue', 2587, 2296, 0), sanpolino: c('Sanpolino', 3458, 2419, 0), mompiano: { ...c('Mompiano, lo stadio', 1196, -3436, 3.0), qui: true }, prealpino: c('Villaggio Prealpino', 957, -4927, 0), casazza: c('Casazza', 425, -3841, 0), sanbartolomeo: c('San Bartolomeo', -131, -3373, 0),

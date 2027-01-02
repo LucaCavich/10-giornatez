@@ -1,7 +1,7 @@
 // Il Capitolium e il teatro romano. Pianta da OpenStreetMap, proporzioni misurate sulle foto (dati/facciate/CREDITI.md); altezze e parti in rovina sono stime.
-import { Lato } from './piazze.js?myc7gjv8';
-import { piastra, trave } from './sanfaustino.js?myc7gjv8';
-import { O, U, N, LUN, ASSE, PIANO, W1, P0, P1, WP, S0, S1, WS, GR, sw, xz, COL, WC, ALTRE, TE, R0, FILE, A0, A1, RM, h1, fila } from './foro-dati.js?myc7gjv8';
+import { Lato } from './piazze.js?mye31681';
+import { piastra, trave } from './sanfaustino.js?mye31681';
+import { O, U, N, LUN, ASSE, PIANO, W1, P0, P1, WP, S0, S1, WS, GR, sw, xz, COL, WC, ALTRE, TE, R0, FILE, A0, A1, RM, h1, fila } from './foro-dati.js?mye31681';
 
 const BIANCA = '#ece8de', COTTO = '#cfae98', PIETRA = '#d9ccb0', FASCIA = '#e2d6bb', MATT = '#c2a78f', RUDERE = '#a89c84';
 // colonna scanalata: pezzi = [altezza di fine, rifatta in mattone?]

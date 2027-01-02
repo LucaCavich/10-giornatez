@@ -1,10 +1,10 @@
 // Le piazze di Brescia costruite pezzo per pezzo: portici, cornici, colonne e finestre in vero rilievo,
 // con proporzioni prese dalle foto (dati/facciate/CREDITI.md). Tutto finisce in un'unica mesh.
 import * as T from 'three';
-import { METRO_VITTORIA, RAMPA, FONTANA, CENTRO_FONTANA, ARENGARIO, allarga } from './piazze-dati.js?myc7gjv8';
-import { sanFaustino } from './sanfaustino.js?myc7gjv8';
-import { capitolium } from './capitolium.js?myc7gjv8';
-import { chiese } from './chiese.js?myc7gjv8'; import { notevoli } from './notevoli.js?myc7gjv8';
+import { METRO_VITTORIA, RAMPA, FONTANA, CENTRO_FONTANA, ARENGARIO, allarga } from './piazze-dati.js?mye31681';
+import { sanFaustino } from './sanfaustino.js?mye31681';
+import { capitolium } from './capitolium.js?mye31681';
+import { chiese } from './chiese.js?mye31681'; import { notevoli } from './notevoli.js?mye31681';
 const MAT = { marmo: 0, mattone: 1, ceppo: 2, sasso: 3, conci: 4, intonaco: 5, vetro: 6, tapparella: 7, persiana: 8, vetrina: 9, metallo: 10, buio: 11, rame: 12, piombo: 13, poste: 14, legno: 15, griglia: 16, tegole: 17, soffitto: 18, cristallo: 19 };
 const LETTERE = { A: '75755', V: '55552', U: '55557', P: '75744', O: '75557', S: '74717', T: '72222', E: '74647', L: '44447', G: '74557', R: '75765', F: '74644', I: '22222', C: '74447', M: '57755', N: '57755', D: '65556', Z: '71247', B: '65656', H: '55755', Q: '75571', K: '55655' };
 const BIANCO = '#e6e0d2', MARMO = '#dcd6c8', GRIGIO = '#a9a79f', CEPPO = '#a08f78', ROSSO = '#6a3029', VERDE = '#2f5a48';

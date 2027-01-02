@@ -1,10 +1,10 @@
 // Il concerto di Capodanno in piazza della Loggia. A mezzanotte la partita si ferma e per un minuto e mezzo vale la tregua.
 // Musica suonata al momento: il «Valzer delle candele» (Auld Lang Syne, melodia tradizionale) e «Mòla mia», scritta per il gioco.
 import * as T from 'three';
-import { eroe, Folla, CIVILI, MODELLI, VESTI } from './attori.js?myc7gjv8';
-import { banco } from './suoni.js?myc7gjv8';
-import { PERSONAGGI } from './regole.js?myc7gjv8';
-import { hash } from './mondo.js?myc7gjv8';
+import { eroe, Folla, CIVILI, MODELLI, VESTI } from './attori.js?mye31681';
+import { banco } from './suoni.js?mye31681';
+import { PERSONAGGI } from './regole.js?mye31681';
+import { hash } from './mondo.js?mye31681';
 const $ = id => document.getElementById(id), B = 60 / 126, BAR = B * 4, CX = -146.4, CZ = -69.6, F = [.985, .175], ANG = Math.atan2(F[0], F[1]);
 const M1 = 4 * BAR, PAUSA = M1 + 16 * BAR, M2 = PAUSA + 2 * BAR, RIT = M2 + 8 * BAR, FIN = RIT + 8 * BAR; export const DURATA = FIN + 4 * BAR + 3.2;
 

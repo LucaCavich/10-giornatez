@@ -1,15 +1,15 @@
 // Giocare insieme. Un giocatore ospita: nel suo browser gira la partita vera. Gli altri mandano posizione e comandi e ricevono lo stato.
 // Ciò che arriva dalla rete è sempre dato da controllare: nomi ripuliti, numeri forzati, testi presi dalle tabelle locali.
-import { buono } from './guardaroba.js?myc7gjv8';
-import { POTERI } from './poteri.js?myc7gjv8';
-import { INCONTRI, PONTI } from './config.js?myc7gjv8';
-import { Sim, DT } from './sim.js?myc7gjv8';
-import { BANDE, DIFFICOLTA, PERSONAGGI, PREMI, TEMPO_SCELTA } from './regole.js?myc7gjv8';
-import { TEMPO_TG } from './telerutto.js?myc7gjv8';
-import { SCENARI } from './scenari.js?myc7gjv8';
-import { Arena, Duello } from './arena.js?myc7gjv8';
-import { pulisci } from './classifica.js?myc7gjv8';
-const VERS = 'bs60a', MASSIMO = 6, LOCALE = ['127.0.0.1', 'localhost'].includes(location.hostname), DOVE = LOCALE && new URLSearchParams(location.search).get('incontri') === 'prova' ? 'ws://127.0.0.1:5861/peerjs' : INCONTRI;
+import { buono } from './guardaroba.js?mye31681';
+import { POTERI } from './poteri.js?mye31681';
+import { INCONTRI, PONTI } from './config.js?mye31681';
+import { Sim, DT } from './sim.js?mye31681';
+import { BANDE, DIFFICOLTA, PERSONAGGI, PREMI, TEMPO_SCELTA } from './regole.js?mye31681';
+import { TEMPO_TG } from './telerutto.js?mye31681';
+import { SCENARI } from './scenari.js?mye31681';
+import { Arena, Duello } from './arena.js?mye31681';
+import { pulisci } from './classifica.js?mye31681';
+const VERS = 'bs70a', MASSIMO = 6, LOCALE = ['127.0.0.1', 'localhost'].includes(location.hostname), DOVE = LOCALE && new URLSearchParams(location.search).get('incontri') === 'prova' ? 'ws://127.0.0.1:5861/peerjs' : INCONTRI;
 const LETTERE = 'ABCDEFGHJKLMNPQRSTUVWXYZ', caso = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => LETTERE[b % 24]).join(''), N = v => Number.isFinite(+v) ? +v : 0, R1 = v => Math.round(v * 10) / 10, R2 = v => Math.round(v * 100) / 100;
 const VIETATI = /(cazz|merd|stronz|puttan|troi[ae]|vaffa|porco ?d|dio ?(can|porc|bo)|nazi|hitler|negr|froci|ricchion)/i;
 export const bravo = n => { const p = pulisci(n); return p.length < 2 || VIETATI.test(p.replace(/[ ._'-]/g, '')) ? 'Bresciano' : p; };

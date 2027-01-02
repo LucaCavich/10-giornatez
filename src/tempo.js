@@ -1,10 +1,10 @@
 // Passeggiata nel tempo: la stessa Brescia in cinque anni diversi, senza nemici. Qui i dati e la vita della gente, in src/epoche.js l'aspetto.
-import { Sim, DT } from './sim.js?myc7gjv8';
-import { hash } from './mondo.js?myc7gjv8';
-import { METRO_VITTORIA, RAMPA } from './piazze-dati.js?myc7gjv8';
+import { Sim, DT } from './sim.js?mye31681';
+import { hash } from './mondo.js?mye31681';
+import { METRO_VITTORIA, RAMPA } from './piazze-dati.js?mye31681';
 
-import { CENTRO, FOTO, SUOLO } from './luoghi.js?myc7gjv8';
-import { EPOCHE_ZONA } from './zone.js?myc7gjv8';
+import { CENTRO, FOTO, SUOLO } from './luoghi.js?mye31681';
+import { EPOCHE_ZONA } from './zone.js?mye31681';
 // n = com'era il posto in quell'anno. "libera" = ricostruzione nostra, senza una foto a cui appoggiarsi
 export const EPOCHE = [
   { anno: 1849, titolo: 'Vigilia delle Dieci Giornate', filtro: 'sepia(.25) saturate(.9) brightness(.94)', luce: .3, n: {

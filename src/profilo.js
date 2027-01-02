@@ -1,6 +1,6 @@
 // Il profilo salvato su questo dispositivo: personaggio creato e progressi.
-import { ABITI, aperto, BASE, buono, OGGETTI, somma, TESTE } from './guardaroba.js?myc7gjv8';
-import { PERSONAGGI } from './regole.js?myc7gjv8';
+import { ABITI, aperto, BASE, buono, OGGETTI, somma, TESTE } from './guardaroba.js?mye31681';
+import { PERSONAGGI } from './regole.js?mye31681';
 const leggi = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, scrivi = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* niente memoria nel browser */ } };
 const PR = 'giornatez-progressi', PF = 'giornatez-profilo';
 // La prima volta si parte da quello che il dispositivo ricorda già: partite firmate, record vinti, addestramento

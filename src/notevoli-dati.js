@@ -1,6 +1,6 @@
 // I luoghi rifatti su misura fuori dal gruppo "chiese e piazze": dove sono, quanto sono alti, da quando esistono (niente three qui dentro).
 // x, z = un punto dentro l'edificio; h = altezza del corpo; dal = anno di costruzione (decide in quali epoche si vede); pianta = contorno corretto
-import { dentroStazione, H as HS, PENSILINE, pianoBinari, PIANTA, solidi as solidiStazione } from './stazione.js?myc7gjv8';
+import { dentroStazione, H as HS, PENSILINE, pianoBinari, PIANTA, solidi as solidiStazione } from './stazione.js?mye31681';
 const quadro = (x, z, l, p = l) => () => [{ p: [[x - l / 2, z - p / 2], [x + l / 2, z - p / 2], [x + l / 2, z + p / 2], [x - l / 2, z + p / 2]] }], mon = (x, z, l, dal, o) => ({ x, z, solo: 1, dal, fissi: quadro(x, z, l), ...o });
 export const NOTEVOLI = {
   // quartieri: x, z = un punto dentro l'edificio; dal = anno (dopo il 1954 non compare nelle epoche più vecchie)
